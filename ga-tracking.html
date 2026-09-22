@@ -234,7 +234,7 @@ table.matrix td.hit .none { color: var(--rule-strong); font-weight: 400; }
 <header class="hero" style="padding-top:60px">
   <p class="eyebrow">Module reference</p>
   <h1>What each Platter module holds</h1>
-  <p class="lede">19 modules, 274 merchandiser settings between them, and 15 GA4 events pushed from 31 places. Every field, event, value and file path below is read out of the schemas and the markup that ship, so this is an inventory of what is there rather than a summary of what was planned.</p>
+  <p class="lede">19 modules, 275 merchandiser settings between them, and 15 GA4 events pushed from 31 places. Every field, event, value and file path below is read out of the schemas and the markup that ship, so this is an inventory of what is there rather than a summary of what was planned.</p>
   <p class="lede">Each module names the file it lives in, lists the settings a merchandiser fills in, and prints every analytics payload it sends. Use it to fill in a content item, to build a GTM trigger, or to find the exact line in the exact file behind either.</p>
 </header>
 
@@ -1863,7 +1863,7 @@ window.dataLayer.push({ event: 'select_item', ecommerce: { … } });</pre>
 <h2>stat-highlights</h2>
 <div class="scroll"><table class="file"><tbody>
 <tr><th>Written in</th><td><code>sections/stat-highlights/stat-highlights.html</code></td></tr>
-<tr><th>Contains</th><td>14 merchandiser settings &middot; no dataLayer event</td></tr>
+<tr><th>Contains</th><td>15 merchandiser settings &middot; no dataLayer event</td></tr>
 
 <tr><th>Reference</th><td><a href="https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights/" target="_blank" rel="noopener">sample content and captures</a></td></tr>
 </tbody></table></div>
@@ -1899,6 +1899,10 @@ window.dataLayer.push({ event: 'select_item', ecommerce: { … } });</pre>
 <td>string<br /><span class="req">required</span></td>
 <td>max 160</td>
 <td>What the figure measures, e.g. &quot;would recommend Growth Pep to a friend&quot;. Write it to follow on from the number, so the two read as one sentence. Around 50 characters is the design; past about 90 the tile grows taller than the others in its row and the module stretches to match. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting, so a footnote marker like <code>20%*</code> is safe.</td></tr>
+<tr><td><code>stats[].tooltip</code><br /><strong>Info tooltip</strong></td>
+<td>string</td>
+<td></td>
+<td>Optional disclaimer behind an info icon in the tile's top-right corner, e.g. &quot;*Based on a 2025 survey of 1,200 Growth Pep customers.&quot; Hovering the icon opens it on desktop and tapping it opens it on phones; it closes when the shopper moves away, taps elsewhere or presses Escape. There is no length limit: the box stays 280px wide and grows taller to fit, so a long disclaimer is still read in full, but a sentence or two is what a tooltip is for. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting, so a footnote marker like <code>20%*</code> is safe. Leave empty and the tile shows no icon.</td></tr>
 <tr><td><code>image</code><br /><strong>Photograph</strong></td>
 <td>string<br /><span class="req">required</span></td>
 <td></td>
