@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Stat Highlights (New Branding) — Platter × TVS</title>
+<meta name="description" content="Reference page for the Stat Highlights (New Branding) section: spec, screenshots, fields and sample content." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --page: #f1f1f1;
+  --page-deep: #e7e7e7;
+  --surface: #ffffff;
+  --surface-sub: #f7f7f7;
+  --ink: #303030;
+  --ink-soft: #616161;
+  --ink-faint: #8a8a8a;
+  --rule: #e3e3e3;
+  --rule-strong: #d1d1d1;
+  --brand: #0458AD;
+  --brand-deep: #012169;
+  --brand-tint: #e8f1fa;
+  --brand-line: #c3ddf3;
+  --success: #1A9E48;
+  --success-deep: #0E7A36;
+  --success-tint: #eafbf1;
+  --critical: #EE2737;
+  --critical-tint: #fdeaec;
+  --display: "Lato", sans-serif;
+  --body: "Lato", sans-serif;
+  --mono: "Geist Mono", Consolas, ui-monospace, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.shell { display: flex; min-height: 100vh; }
+.sidenav { width: 244px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--rule); padding: 28px 0 28px 26px; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; background: linear-gradient(180deg, var(--page) 0%, var(--page-deep) 100%); }
+.sidenav .brand { font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
+.sidenav .brand em { font-style: italic; color: var(--brand); }
+.sidenav .brand-sub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 4px 0 24px; }
+.sidenav a { display: flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-decoration: none; padding: 7px 14px 7px 10px; border-radius: 6px 0 0 6px; border-right: 2px solid transparent; }
+.sidenav a .n { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); width: 16px; flex-shrink: 0; }
+.sidenav a:hover { color: var(--ink); background: rgba(4,88,173,0.08); }
+.sidenav .group { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 22px 0 6px; padding-right: 20px; }
+.sidenav a[aria-current] { color: var(--brand-deep); background: rgba(4,88,173,0.10); border-right-color: var(--brand); }
+.sidenav a[aria-current] .n { color: var(--brand); }
+.sidenav a.up { font-weight: 400; font-family: var(--mono); font-size: 11px; margin-top: 10px; }
+.sidenav .foot { margin-top: auto; padding-top: 24px; padding-right: 20px; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.8; }
+
+main { flex: 1; min-width: 0; max-width: 1080px; padding: 0 52px 120px; }
+section { padding-top: 68px; }
+
+/* The drawer. Above 980 the burger and the scrim are simply absent and the
+   sidenav is the sticky column it has always been; below it the same nav slides
+   in over the page. Two states on <body> rather than :target or a checkbox,
+   because a link inside the drawer has to close it and CSS alone cannot. */
+.burger { display: none; position: fixed; top: 12px; left: 12px; z-index: 45; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.12); cursor: pointer; transition: left 220ms ease; }
+.burger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.burger span { position: relative; display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 220ms ease, top 220ms ease; }
+.burger span::before { top: -5px; }
+.burger span::after { top: 5px; }
+body.nav-open .burger span { background: transparent; }
+body.nav-open .burger span::before { top: 0; transform: rotate(45deg); }
+body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
+.scrim { display: none; position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+
+@media (max-width: 980px) {
+  main { padding: 0 20px 80px; }
+  .burger, .scrim { display: block; }
+  .burger { display: flex; }
+  /* 100dvh, not the inherited 100vh: on iOS the toolbar covers the last ~60px,
+     which is where the switcher's tail and the gallery link sit. */
+  .sidenav { position: fixed; top: 0; left: 0; z-index: 40; width: 280px; max-width: 86vw; height: 100dvh; padding-right: 12px; transform: translateX(-100%); transition: transform 220ms ease; box-shadow: 0 0 40px rgba(0,0,0,0.25); }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .sidenav { transform: none; }
+  body.nav-open .scrim { opacity: 1; pointer-events: auto; }
+  /* Clear of the drawer's own edge, so the close affordance is never under it. */
+  body.nav-open .burger { left: min(292px, calc(86vw + 12px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav, .scrim, .burger, .burger span::before, .burger span::after { transition: none; }
+}
+
+h1 { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.05; letter-spacing: -0.028em; }
+h2 { font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -0.022em; line-height: 1.15; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+p { color: var(--ink-soft); max-width: 74ch; }
+p + p { margin-top: 12px; }
+p strong { color: var(--ink); font-weight: 700; }
+ul, ol { color: var(--ink-soft); max-width: 74ch; padding-left: 22px; margin-top: 10px; }
+li + li { margin-top: 6px; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-sub); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+a { color: var(--brand); }
+blockquote { border-left: 3px solid var(--brand-line); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--brand); font-weight: 600; margin-bottom: 12px; }
+.lede { font-size: 17px; line-height: 1.62; color: var(--ink-soft); max-width: 68ch; margin-top: 16px; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 18px 20px; margin-top: 14px; }
+.card h3 { margin-top: 0; }
+.badge { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.badge.built { background: var(--success-tint); color: var(--success-deep); }
+.badge.missing { background: var(--critical-tint); color: var(--critical); }
+.badge.corrected { background: var(--brand-tint); color: var(--brand-deep); }
+.badge.open { background: var(--critical-tint); color: var(--critical); }
+.badge.closed { background: var(--success-tint); color: var(--success-deep); }
+
+.scroll { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--surface); }
+th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--surface-sub); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 600; }
+td.req { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+
+.compare { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 16px; }
+.compare-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--rule); background: var(--surface-sub); }
+.compare-bar button { font-family: var(--mono); font-size: 11px; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+.compare-bar button:hover:not(:disabled) { background: var(--page); }
+.compare-bar button.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.compare-bar button:disabled { opacity: 0.38; cursor: not-allowed; }
+.compare-bar .rule { width: 1px; height: 20px; background: var(--rule-strong); margin: 0 4px; }
+.compare-bar .hint { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-left: auto; }
+
+/* Sidenav plus main's two gutters — what 1:1 has to escape to reach 1512px.
+   The +2px is the block's own border, which box-sizing would otherwise take
+   out of the frame's width and leave it scrolling by two pixels. */
+.compare.actual { width: min(calc(100vw - 348px), calc(var(--compare-width) + 2px)); max-width: none; }
+.compare.actual .compare-stage { overflow-x: auto; }
+.compare.actual .compare-frame { width: var(--compare-width); max-width: none; margin: 0; }
+.compare-frame { position: relative; width: 100%; max-width: var(--compare-width); margin: 0 auto; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.compare-frame:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.compare-frame img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.compare-build { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+.compare-frame.fade .compare-build { clip-path: none; opacity: calc((100 - var(--p)) / 100); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.compare-grip { position: absolute; top: 50%; left: calc(var(--p) * 1%); transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); pointer-events: none; }
+.compare-frame.fade .compare-line, .compare-frame.fade .compare-grip { display: none; }
+.compare-tag { position: absolute; top: 10px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; pointer-events: none; }
+.compare-tag.design { left: 10px; background: var(--brand-deep); }
+.compare-tag.build { right: 10px; background: var(--success-deep); }
+/* Must follow the base rule, not sit with the other 980px overrides above it:
+   same specificity, so source order decides. Below 980 the sidenav is out of
+   the flow and main's gutters are 20px. */
+@media (max-width: 980px) { .compare.actual { width: min(calc(100vw - 40px), calc(var(--compare-width) + 2px)); } }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 16px; }
+.shots figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.shots figcaption { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.shots img { display: block; width: 100%; height: auto; }
+
+.pending { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+</style>
+</head>
+<body>
+<button class="burger" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Sections menu"><span></span></button>
+<div class="scrim"></div>
+<div class="shell">
+<nav class="sidenav" id="sidenav">
+  <div class="brand">Platter <em>×</em> TVS</div>
+  <div class="brand-sub">stat-highlights-v2</div>
+  <a href="#screenshots"><span class="n">01</span>Screenshots</a>
+  <a href="#fields"><span class="n">02</span>Fields</a>
+  <a href="#sample"><span class="n">03</span>Sample content</a>
+  <a href="#design-reference"><span class="n">04</span>Design reference</a>
+  <a href="#user-requirement"><span class="n">05</span>User requirement</a>
+  <a href="#admin-requirement"><span class="n">06</span>Admin requirement</a>
+  <a href="#other-requirements"><span class="n">07</span>Other requirements</a>
+  <a href="#open-comments"><span class="n">08</span>Open comments</a>
+  <a href="#deviations"><span class="n">09</span>Deviations</a>
+  <div class="group">All sections</div>
+  <a href="../benefits-highlights/"><span class="n">01</span>Benefits Highlight</a>
+  <a href="../benefits-highlights-v2/"><span class="n">02</span>Benefits Highlight (New Branding)</a>
+  <a href="../bundle-module/"><span class="n">03</span>Static Bundle</a>
+  <a href="../buy-box/"><span class="n">04</span>Main Buy Box and Sticky CTA Bar</a>
+  <a href="../collection-hero/"><span class="n">05</span>Collection Hero</a>
+  <a href="../comparison-table/"><span class="n">06</span>Comparison Table</a>
+  <a href="../comparison-table-v2/"><span class="n">07</span>Comparison Table (New Branding)</a>
+  <a href="../countdown-timer/"><span class="n">08</span>Countdown Timer</a>
+  <a href="../expert-module/"><span class="n">09</span>Expert Module</a>
+  <a href="../expert-module-v2/"><span class="n">10</span>Expert Module (New Branding)</a>
+  <a href="../faq/"><span class="n">11</span>Frequently Asked Question</a>
+  <a href="../faq-v2/"><span class="n">12</span>Frequently Asked Question (New Branding)</a>
+  <a href="../feature-tiles/"><span class="n">13</span>Feature Tiles</a>
+  <a href="../feature-tiles-v2/"><span class="n">14</span>Feature Tiles (New Branding)</a>
+  <a href="../global-seo/"><span class="n">15</span>&quot;FSD: Global SEO Rule&quot;</a>
+  <a href="../hero-banner/"><span class="n">16</span>Hero Banner</a>
+  <a href="../hero-banner-v2/"><span class="n">17</span>Hero Banner (New Branding)</a>
+  <a href="../marquee-bar/"><span class="n">18</span>Marquee Bar</a>
+  <a href="../marquee-bar-v2/"><span class="n">19</span>Marquee Bar (New Branding)</a>
+  <a href="../product-carousel/"><span class="n">20</span>Product Carousel</a>
+  <a href="../product-grid/"><span class="n">21</span>Product Grid</a>
+  <a href="../product-spotlight/"><span class="n">22</span>Product Spotlight</a>
+  <a href="../results-timeline/"><span class="n">23</span>Results Timeline</a>
+  <a href="../shop-by-goal/"><span class="n">24</span>Shop By Goal</a>
+  <a href="../shop-by-goal-v2/"><span class="n">25</span>Shop By Goal (New Branding)</a>
+  <a href="../slim-hero-banner-a/"><span class="n">26</span>Slim Hero Banner A</a>
+  <a href="../slim-hero-banner-a-v2/"><span class="n">27</span>Slim Hero Banner A (New Branding)</a>
+  <a href="../stat-highlights/"><span class="n">28</span>Stat Highlights</a>
+  <a href="../stat-highlights-v2/" aria-current="page"><span class="n">29</span>Stat Highlights (New Branding)</a>
+  <a href="../sticky-nav-bar/"><span class="n">30</span>Sticky Nav Bar</a>
+  <a href="../sticky-nav-bar-v2/"><span class="n">31</span>Sticky Nav Bar (New Branding)</a>
+  <a href="../testimonials/"><span class="n">32</span>Testimonials</a>
+  <a href="../testimonials-v2/"><span class="n">33</span>Testimonials (New Branding)</a>
+  <a href="../ugc-video-slider/"><span class="n">34</span>Shoppable UGC Module</a>
+  <a href="../video-banner/"><span class="n">35</span>Video Banner</a>
+  <a href="../video-banner-v2/"><span class="n">36</span>Video Banner (New Branding)</a>
+  <a class="up" href="../">&#8592; screenshots index</a>
+  <div class="foot">generated by pnpm build<br />spec transcribed 2026-08-27</div>
+</nav>
+<main>
+<header class="hero" style="padding-top:60px">
+  <p class="eyebrow">Platter component</p>
+  <h1>Stat Highlights (New Branding)</h1>
+  <p class="lede"><strong>New-branding copy.</strong> This section is a copy of <code>sections/stat-highlights</code>, made 2026-12-15 for the TVS rebranding (v2). The spec below is the original's, copied unchanged, and still governs every field and behaviour except where a Deviation at the end says otherwise. Every name derived from this copy's slug says <code>stat-highlights-v2</code>, and <code>_figma-desktop.jpg</code> / <code>_figma-mobile.jpg</code> are exported from the new-branding four-stat frames <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21264-10597" target="_blank" rel="noopener"><code>21264:10597</code></a> and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21264-15451" target="_blank" rel="noopener"><code>21264:15451</code></a> in the &quot;Stat Highlights&quot; section <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18363-131163" target="_blank" rel="noopener"><code>18363:131163</code></a>; the two-stat pair is <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20978-186844" target="_blank" rel="noopener"><code>20978:186844</code></a> and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20978-191993" target="_blank" rel="noopener"><code>20978:191993</code></a>. The original's own frame ids are in the Design reference below. What the restyle changed is recorded under Deviations, after the original's own.</p>
+  <p class="lede">Spec: <a href="https://getplatter.atlassian.net/wiki/spaces/TVS/pages/940998696/FSD+Stat+Highlights" target="_blank" rel="noopener">https://getplatter.atlassian.net/wiki/spaces/TVS/pages/940998696/FSD+Stat+Highlights</a></p>
+  <p class="lede">Figma: <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback" target="_blank" rel="noopener">The Vitamin Shoppe External Consolidated Feedback</a></p>
+</header>
+
+<section id="screenshots"><p class="eyebrow">02 — Screenshots</p><h2>How it renders</h2>
+<p>Wipe the handle across the design to find where the build drifts from it. The Figma frame and the capture are exported at the same width, so anything that moves under the handle is a real difference. Every width is below as a plain capture.</p>
+<div class="compare" style="--compare-width:1512px" data-compare="{&quot;desktop&quot;:{&quot;design&quot;:&quot;./figma-desktop.jpg&quot;,&quot;build&quot;:&quot;./desktop-1512.png&quot;,&quot;width&quot;:1512,&quot;ratio&quot;:0.5357},&quot;mobile&quot;:{&quot;design&quot;:&quot;./figma-mobile.jpg&quot;,&quot;build&quot;:&quot;./mobile-375.png&quot;,&quot;width&quot;:375,&quot;ratio&quot;:2.3987}}">
+  <div class="compare-bar"><button type="button" data-view="desktop" class="on">Desktop</button><button type="button" data-view="mobile">Mobile</button><span class="rule"></span>
+    <button type="button" data-fade>Fade</button><button type="button" data-actual>1:1</button>
+    <span class="hint">drag to wipe · arrow keys to nudge</span></div>
+  <div class="compare-stage" data-stage>
+    <div class="compare-frame" data-frame style="--p:50;aspect-ratio:1/0.5357" role="slider" tabindex="0"
+      aria-label="Figma design against the captured build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img data-design loading="lazy" src="./figma-desktop.jpg" alt="Figma design, desktop" />
+      <div class="compare-build"><img data-build loading="lazy" src="./desktop-1512.png" alt="Captured build, desktop" /></div>
+      <div class="compare-line"></div><div class="compare-grip">&#8646;</div>
+      <span class="compare-tag design">Figma</span><span class="compare-tag build">Build</span>
+    </div>
+  </div>
+</div>
+<div class="shots"><figure><figcaption>desktop — 1512px</figcaption>
+<img src="./desktop-1512.png" alt="stat-highlights-v2 rendered at 1512px" loading="lazy" /></figure>
+<figure><figcaption>mobile — 375px</figcaption>
+<img src="./mobile-375.png" alt="stat-highlights-v2 rendered at 375px" loading="lazy" /></figure>
+<figure><figcaption>tablet — 768px</figcaption>
+<img src="./tablet-768.png" alt="stat-highlights-v2 rendered at 768px" loading="lazy" /></figure>
+<figure><figcaption>wide — 1920px</figcaption>
+<img src="./wide-1920.png" alt="stat-highlights-v2 rendered at 1920px" loading="lazy" /></figure></div></section>
+<section id="fields"><p class="eyebrow">03 — Fields</p><h2>What a merchandiser fills in</h2>
+<p>Generated from <code>_schema.ts</code>, in the order Amplience shows them.</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th></th><th>Constraints</th><th>Description</th></tr></thead>
+<tbody><tr><td><code>heading</code><br /><strong>Heading</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 70<br />min 1</td>
+<td>The headline above the statistics, e.g. &quot;Why Choose ==Growth Pep==&quot;. It displays in capitals automatically. Wrap words in <code>_underscores_</code> for italic and <code>**double asterisks**</code> for bold. Write <code>~12~</code> for subscript; a registered mark (®) is raised automatically, and a plain asterisk is never formatting. Wrap the words to colour lime in double equals signs, <code>==like this==</code>; don't use <code>==</code> anywhere else in the field, or the words between two of them turn lime too. It wraps to a second line rather than shrinking, and the panel grows to fit — which also makes the photograph beside it taller.</td></tr><tr><td><code>headingLevel</code><br /><strong>Heading level</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>h1</code> · <code>h2</code> · <code>h3</code><br />default <code>&quot;h2&quot;</code></td>
+<td>Choose h1 only if this module is the first thing on the page and no other h1 exists. Otherwise leave it as h2 — two h1s on one page hurts SEO. Choose h3 when the module sits underneath a section that already has an h2, so the page's heading order stays unbroken. This changes nothing you can see: the size is set separately below.</td></tr><tr><td><code>headingSizeV2</code><br /><strong>Heading size (desktop / mobile)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>96px / 64px</code> · <code>92px / 40px</code> · <code>64px / 40px</code> · <code>54px / 36px</code> · <code>48px / 36px</code> · <code>42px / 24px</code> · <code>40px / 36px</code><br />default <code>&quot;64px / 40px&quot;</code></td>
+<td>A fixed pair from the new branding's type scale — the first size applies on larger screens, the second on phones.</td></tr><tr><td><code>headingFontV2</code><br /><strong>Heading font</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>Lorimer No 2 Condensed</code> · <code>Gotham</code><br />default <code>&quot;Lorimer No 2 Condensed&quot;</code></td>
+<td>Lorimer No 2 Condensed is the tall, narrow face the new branding draws its headings in, and is the default. Gotham is the new branding's body face — pick it for a quieter heading that sits closer to the copy around it. Neither is installed on vitaminshoppe.com yet, so until TVS add them the heading falls back to Arial Narrow (or the device's plain sans-serif) in place of Lorimer, and to Lato in place of Gotham, and will not look exactly like the design.</td></tr><tr><td><code>body</code><br /><strong>Description</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 220</td>
+<td>One or two sentences under the headline, setting up what the figures show. Wraps rather than truncating. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting, so a footnote marker like <code>20%*</code> is safe. Leave it empty and the panel shrinks around what is left, keeping the heading and statistics vertically centred against the photograph.</td></tr><tr><td><code>stats</code><br /><strong>Statistics</strong></td>
+<td>array</td>
+<td class="req">required</td>
+<td></td>
+<td>Between two and four figures, shown in the order you list them here. Drag a row to reorder it. They sit two across on every screen size, phones included, and never stack into a single column. Two fill one row and shorten the whole module; four fill two rows; three leave the last one centred under the pair above it. The tiles colour themselves by position — lavender and lime, alternating like a checkerboard — so there is no colour to pick. Every figure needs both a number and a caption.</td></tr><tr><td><code>image</code><br /><strong>Photograph</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>min 1</td>
+<td>Full URL of the photograph beside the statistics. jpg, jpeg or png. It matches the panel's height, so it is taller with four figures than with two — the design is 736 × 618 and 736 × 423 — and is cropped to fit rather than squashed, so keep the product near the centre. On phones it moves below the panel at 343 × 257. Product shots and decorative detail belong here, never text: text must stay real HTML so search and AI crawlers can read it.</td></tr><tr><td><code>imageAlt</code><br /><strong>Photograph alt text</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>min 1</td>
+<td>Describe what the photograph shows, e.g. &quot;BodyTech Elite Muscle Growth Peptide tub resting on a stack of weight plates&quot;. Required for accessibility. Do not write &quot;image of&quot; — a screen reader already says that.</td></tr><tr><td><code>priority</code><br /><strong>Prioritise image loading</strong></td>
+<td>boolean</td>
+<td class="req"></td>
+<td>default <code>false</code></td>
+<td>Switch on when this module is the first thing on the page, so the photograph loads immediately instead of lazily.</td></tr><tr><td><code>sectionId</code><br /><strong>Section ID</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 50<br /><code>^[a-z][a-z0-9-]*$</code></td>
+<td>A name for this specific module, used for two things. A link anywhere on the site can jump straight to it by ending the URL with # and this name, e.g. #clinical-results. Page-level CSS can also target this one module rather than every stat highlights. Use lowercase letters, numbers and hyphens, start with a letter, and make it unique on the page — two modules sharing an ID will break the jump link. Leave empty if you need neither.</td></tr></tbody></table></div></section>
+<section id="sample"><p class="eyebrow">04 — Sample content</p><h2>A filled-in example</h2>
+<p>From <code>_content.json</code>. This is what the screenshots above are rendering.</p>
+<pre>{
+  &quot;heading&quot;: &quot;Why Choose ==Growth Pep==&quot;,
+  &quot;headingLevel&quot;: &quot;h2&quot;,
+  &quot;headingSizeV2&quot;: &quot;64px / 40px&quot;,
+  &quot;headingFontV2&quot;: &quot;Lorimer No 2 Condensed&quot;,
+  &quot;body&quot;: &quot;Growth Pep combines premium ingredients in one convenient formula designed to support your training routine from recovery to performance.&quot;,
+  &quot;stats&quot;: [
+    {
+      &quot;value&quot;: &quot;97%&quot;,
+      &quot;description&quot;: &quot;would recommend Growth Pep to a friend.*&quot;,
+      &quot;tooltip&quot;: &quot;*Based on a 2025 online survey of 1,200 Growth Pep customers who used the product for at least 30 days.&quot;
+    },
+    {
+      &quot;value&quot;: &quot;93%&quot;,
+      &quot;description&quot;: &quot;rated the product quality as excellent.*&quot;,
+      &quot;tooltip&quot;: &quot;*Survey respondents rated product quality on a five-point scale; figure shows the share choosing **Excellent**. Results reflect individual experiences and are not a guarantee of results. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease.&quot;
+    },
+    {
+      &quot;value&quot;: &quot;91%&quot;,
+      &quot;description&quot;: &quot;said Growth Pep fits easily into their daily routine.*&quot;
+    },
+    {
+      &quot;value&quot;: &quot;89%&quot;,
+      &quot;description&quot;: &quot;plan to purchase again.*&quot;
+    }
+  ],
+  &quot;image&quot;: &quot;../assets/hero-split-4x3-1448.jpg&quot;,
+  &quot;imageAlt&quot;: &quot;BodyTech Elite Muscle Growth Peptide tub resting on a stack of weight plates&quot;,
+  &quot;priority&quot;: false,
+  &quot;sectionId&quot;: &quot;stat-highlights-v2&quot;
+}</pre></section>
+<section id="design-reference"><p class="eyebrow">05 — Design reference</p><h2>Design reference</h2><div class="scroll"><table><thead><tr><th>Variant</th><th>Desktop</th><th>Mobile</th></tr></thead><tbody><tr><td>Four stats</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18363-120863" target="_blank" rel="noopener"><code>18363:120863</code></a> — 1512 × 726</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18363-125707" target="_blank" rel="noopener"><code>18363:125707</code></a> — 375 × 856</td></tr><tr><td>Two stats</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18363-126014" target="_blank" rel="noopener"><code>18363:126014</code></a> — 1512 × 538</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18363-130868" target="_blank" rel="noopener"><code>18363:130868</code></a> — 375 × 672</td></tr></tbody></table></div>
+<p><strong>Composition.</strong> Desktop is a horizontal split of two equal 736-wide columns with a 40 gap: a white card at x 0 and a photograph at x 776, both y 64 and both the full height of the module's content box. Each bleeds off its own outer edge — the card's left corners are square and the photograph's right corners are square — so only the two inner corners are rounded. Frame padding is 64 top and bottom and none at the sides. Mobile stacks them: the card at x 16, y 16, 343 wide with all four corners rounded, then the photograph below it at 343 × 257, also inset 16 at the sides, running flush to the bottom of the frame with only its top corners rounded. Card → photograph gap 16.</p>
+<p>The two-stat variant is the four-stat frame with the second tile row hidden. Nothing else moves: the card and the photograph both shorten from 598 to 410 on desktop, and the mobile photograph stays 343 × 257 at both counts.</p>
+<p><strong>Blocks, in order, both views:</strong> heading → description → stat tiles → photograph. Hidden layers in the file (<code>preheading</code>, <code>subheading</code>, <code>labels</code>, <code>reviews badge</code>, an <code>actions</code> row holding two buttons, a second <code>features</code> list, and an <code>icon button</code> inside every tile) are not part of the design and are not measured. The absent <code>actions</code> row is the file's own confirmation that this module carries no CTA.</p>
+<div class="scroll"><table><thead><tr><th>Element</th><th>Desktop</th><th>Mobile</th></tr></thead><tbody><tr><td>Card</td><td>736 × 598 (four stats) / 736 × 410 (two stats); fill <code>sections/background-main</code> #FFFFFF; radius 24 on the right corners only, 0 on the left; padding 48</td><td>343 × 567 / 343 × 383; same fill; radius 24 on all four corners; padding 16 horizontal, 24 vertical</td></tr><tr><td>Heading</td><td><code>richtext-md/H1/bold fields</code>: <strong>Fields</strong> 48 / 700 / 1.2, tracking 0, <code>#012169</code>, 640 wide, one line</td><td>Fields 30 / 700 / 1.2, 311 wide, two lines</td></tr><tr><td>Heading → description gap</td><td>12</td><td>8</td></tr><tr><td>Description</td><td><code>richtext-md/P1/regular lato</code>: Lato 16 / 400 / 1.5, <code>#012169</code>, 640 wide, two lines</td><td>Lato 14 / 400 / 1.5, 311 wide, three lines</td></tr><tr><td>Description → tiles gap</td><td>32</td><td>24</td></tr><tr><td>Tile grid</td><td>two across, two rows; 640 × 352; column gap 24, row gap 24</td><td>two across, two rows; 311 × 352; column gap 16, row gap 16</td></tr><tr><td>Stat tile</td><td>308 × 164; fill <code>sections/background-accent</code> #41B6E6; radius 16; padding 24; content column 260</td><td>147.5 × 168; same fill and radius; padding 16; content column 115.5</td></tr><tr><td>Stat value</td><td><code>richtext-md/H1/bold lato</code>: Lato 48 / 700 / 1.2, tracking 0, <code>#012169</code></td><td>Lato 30 / 700 / 1.2</td></tr><tr><td>Value → caption gap</td><td>4</td><td>4</td></tr><tr><td>Stat caption</td><td><code>richtext-md/H5/bold lato</code>: Lato 18 / 700 / 1.5, <code>#012169</code>; two lines at 260 wide</td><td>Lato 16 / 700 / 1.5; up to four lines at 115.5 wide</td></tr><tr><td>Photograph</td><td>736 × 598 / 736 × 410; radius 16 on the left corners only, 0 on the right; fills the card's height at both stat counts</td><td>343 × 257 at both stat counts; radius 16 on the top corners only, 0 at the bottom</td></tr><tr><td>Ground</td><td><code>#012169</code> navy under a repeating light-blue ribbon pattern</td><td>same</td></tr></tbody></table></div>
+<p><strong>Tokens bound in the file:</strong> <code>sections/text-main</code> <code>#012169</code> carries every piece of type in the module, headline and stat value alike; <code>sections/background-main</code> <code>#FFFFFF</code> the card; <code>sections/background-accent</code> <code>#41B6E6</code> the tiles; <code>typography/family/primary</code> = Fields, <code>secondary</code> = <code>tertiary</code> = Lato; <code>typography/richtext-md/h1</code> 48 / 30, <code>h5</code> 18 / 16, <code>p1</code> 16 / 14; <code>typography/weight/bold</code> 700, <code>regular</code> 400; <code>spacing/spacing-m</code> 24 / 16, <code>spacing/spacing-large</code> 32 / 24, <code>spacing/Container Margin Spacing 2</code> 48; <code>Page Width</code> 1860.</p>
+<p><strong>The pattern the desktop frames hide is not the pattern they render.</strong> Both carry a <code>Frame 26085648</code> of four 756 × 676 tiles, <code>hidden</code> in both, and exporting it gives the small &quot;V&quot; mark tile that <code>benefits-highlights</code> already uses — not the ribbon on screen. The ribbon itself is a clipped vector group inside the mobile frame (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18363-125708" target="_blank" rel="noopener"><code>18363:125708</code></a>), whose paths carry their full geometry and are merely cropped by a <code>clipPath</code>; removing that clip recovers the whole artwork. It is drawn in <strong><code>#00A0DD</code></strong>, which is not the <code>#41B6E6</code> the tiles use and is not bound to a Figma variable. Its repeat is <strong>652px</strong>, measured two independent ways: autocorrelating the rendered desktop ground, and autocorrelating the recovered vector. <code>templates/assets/stat-ribbon-tile-652.svg</code> is that artwork, cropped to one period, and is the preview sample only — the shipped pattern is a merchandiser upload.</p>
+<p><strong>Desktop ↔ mobile diff worth deciding, not measuring:</strong> the stack flips from horizontal to vertical and the photograph moves below the card; the card's rounding goes from the right pair to all four and the photograph's from the left pair to the top pair; every type size steps down one pair (48 / 30 heading and stat value, 18 / 16 caption, 16 / 14 description); padding halves (card 48 → 16/24, tile 24 → 16) and every gap steps 24 → 16. <strong>The tiles stay two across in both views</strong> — they never stack to one column, which is what makes the caption measure fall to 115.5px on a phone and the tile grow to four lines. The 736 / 736 desktop split is the same arithmetic as <code>benefits-highlights</code>, which is documented as unable to flip at 768.</p></section>
+<section id="user-requirement"><p class="eyebrow">06 — User requirement</p><h2>User requirement</h2><ol><li>User can view the stat blocks; module is non-interactive (view only).</li></ol></section>
+<section id="admin-requirement"><p class="eyebrow">07 — Admin requirement</p><h2>Admin requirement</h2><div class="scroll"><table><thead><tr><th>Content Type</th><th>Functional Requirement</th><th>Character Count</th><th>Asset/Copy Requirement</th><th>Responsive &amp; Content Behavior</th></tr></thead><tbody><tr><td><strong>Heading</strong> (Required)</td><td>Admin can edit the section heading.</td><td>30-70</td><td></td><td>Wraps to 2 lines on desktop; card expands vertically.</td></tr><tr><td><strong>Description</strong> (Optional)</td><td>Admin can edit the supporting description below the heading.</td><td>100-220</td><td></td><td>Wraps rather than truncates. When there is no description, the card shrinks with content center-aligned.</td></tr><tr><td><strong>Stat Tiles</strong></td><td>Admin can add minimum of 2, and maximum of 4 Stats. Each stat includes: Title Description</td><td>15-40 &amp; 60-160</td><td>-</td><td>When fewer than 4 blocks are used, the row centers rather than leaving an empty grid cell; block sizing does not change. With only 2 blocks, they display side-by-side (not stacked), and the height of module is reduced with no extra white space. The image on the right changes its height based on number of stat blocks.</td></tr><tr><td><strong>Image</strong> (Required)</td><td>Supporting image, responsive per the spec above.</td><td></td><td>Desktop 4 block: 736 x 598 px Desktop 2 block: 736 x 410 px Mobile: 343 x 257 px</td><td>-</td></tr><tr><td><strong>Decorative Background</strong> (Required)</td><td>Admin can upload an image for desktop and mobile separately.</td><td></td><td>Supports . SVG</td><td></td></tr></tbody></table></div></section>
+<section id="other-requirements"><p class="eyebrow">08 — Other requirements</p><h2>Other requirements</h2><ol><li><strong>Analytics:</strong> Component supports automated impression tracking (viewport entry) via the standard <code>raiseEvent</code> handler.</li></ol></section>
+<section id="open-comments"><p class="eyebrow">09 — Open comments</p><h2>Open comments</h2><p>The source page carries no comments. Everything below is an ambiguity in the page's own text or a conflict between the page and the frames, recorded as a question rather than resolved.</p>
+<div class="card"><h3 id="sarah-lee-unanswered-2026-08-27">Sarah Lee — unanswered 2026-08-27</h3><p><span class="badge open">unanswered 2026-08-27</span></p><p>The <strong>Stat Tiles</strong> row gives a Character Count of &quot;15-40 &amp; 60-160&quot; for &quot;Title Description&quot;, and neither range fits the design. In the frames the Title is the large figure — &quot;97%&quot;, &quot;93%&quot;, &quot;91%&quot;, &quot;89%&quot; — which is three characters, well under the stated minimum of 15 and unable to reach 40 without breaking out of a 260px tile at 48px type. The Description is the caption beneath it, and the longest one drawn is &quot;said Growth Pep fits easily into their daily routine.\*&quot; at 53 characters, under the stated minimum of 60 and less than a third of the stated</p>
+<ol><li>Both ranges read as though they were written for a different tile type.</li></ol>
+<p>Please confirm the intended caps. We have built to the upper bounds as written, because character limits are treated as mandatory, and stated the real layout limit in each field's description instead.</p></div>
+<div class="card"><h3 id="sarah-lee-unanswered-2026-08-27">Sarah Lee — unanswered 2026-08-27</h3><p><span class="badge open">unanswered 2026-08-27</span></p><p>The <strong>Heading</strong> row gives 30-70 characters, but the heading drawn in every frame is &quot;Why Choose Growth Pep&quot; — 21 characters, below the stated minimum. The same row says the heading &quot;wraps to 2 lines on desktop&quot;, which at 48px Fields across a 640px measure needs roughly 40 characters or more; the drawn heading fits on one line. Please confirm whether 30 is a real floor or the design is simply shorter than the spec anticipated.</p></div>
+<div class="card"><h3 id="sarah-lee-unanswered-2026-08-27">Sarah Lee — unanswered 2026-08-27</h3><p><span class="badge open">unanswered 2026-08-27</span></p><p>The <strong>Decorative Background</strong> row says &quot;Admin can upload an image for desktop and mobile separately&quot; and &quot;Supports . SVG&quot;, but does not say whether the upload is one tile that the module repeats or a single full-width image. The frames show a repeating ribbon motif, and the pattern layer inside them is hidden, so the file itself carries no tile dimension to build to. We have built it as a repeating tile, matching <code>benefits-highlights</code>. Please confirm, and say whether the field is genuinely Required — a module with no pattern still renders correctly on the plain navy ground.</p></div>
+<div class="card"><h3 id="sarah-lee-unanswered-2026-08-27">Sarah Lee — unanswered 2026-08-27</h3><p><span class="badge open">unanswered 2026-08-27</span></p><p>The <strong>Image</strong> row lists three sizes — 736 × 598, 736 × 410 and 343 × 257 — but the first two differ only in height and are the same picture at two stat counts. It does not say whether the admin uploads two desktop crops, one per count, or a single image the module crops to whichever height applies. We have built the latter, since the count is a consequence of how many stats were entered and not a separate admin choice. Please confirm.</p></div>
+<div class="card"><h3 id="sarah-lee-unanswered-2026-08-27">Sarah Lee — unanswered 2026-08-27</h3><p><span class="badge open">unanswered 2026-08-27</span></p><p><strong>Other requirements</strong> asks for &quot;automated impression tracking (viewport entry) via the standard <code>raiseEvent</code> handler&quot;. This module is view-only, so an impression is its entire analytics surface — but no event name exists for a content module. This is question 15 of our analytics tracking spec review of 17 Aug 2026, still unanswered: <code>view_item_list</code> covers the product modules and nothing covers the content ones. Until an event name is agreed there is nothing to fire, so the module ships with no analytics at all. Please supply the event name and payload.</p></div>
+<div class="card"><h3 id="the-new-branding-look-has-no-fsd-of-its-own-unanswered-2026-12-15">The new-branding look has no FSD of its own — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The new-branding frames (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21264-10597" target="_blank" rel="noopener"><code>21264:10597</code></a>, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20978-186844" target="_blank" rel="noopener"><code>20978:186844</code></a>, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21264-15451" target="_blank" rel="noopener"><code>21264:15451</code></a>, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20978-191993" target="_blank" rel="noopener"><code>20978:191993</code></a>) restyle this module, but no FSD was written for the new look. This copy therefore keeps the original spec above for every field and behaviour, and takes colour, type and shape from the frames alone. The frames do imply one field change — they draw no decorative pattern, so the Decorative Background row is not built here (see Deviations). If the client means the new look to change anything else, it needs saying, since nothing here would show it.</p></div></section>
+<section id="deviations"><p class="eyebrow">10 — Deviations</p><h2>Deviations</h2><p>Recorded as each was found while building, so the gaps are visible rather than forgotten.</p>
+<div class="card"><h3 id="impression-tracking-is-not-built">Impression tracking is not built</h3><p><span class="badge missing">Not built</span></p><p>The FSD asks for viewport-entry impression tracking. The canonical analytics scope already carries <code>observeImpression()</code>, so the mechanism exists and is in use by the three product-list modules, but it needs an event name and payload to push and neither has been agreed for a content module. Firing an invented event name would put a value into the client's GA4 property that no report reads and that would have to be migrated once the real name arrives. The module therefore carries no analytics scope at all rather than a placeholder event. See the Open comment above; this becomes <code>Corrected</code> once an event name lands.</p></div>
+<div class="card"><h3 id="heading-renders-in-georgia-until-fields-is-hosted">Heading renders in Georgia until Fields is hosted</h3><p><span class="badge corrected">Corrected</span>  2026-12-15</p><p>The design sets the headline in Fields, so <code>headingFont</code> defaults to it. Fields is not installed on vitaminshoppe.com yet, so until it is the headline falls back to Georgia — still a serif, but not the drawn face. The field's description says so, and a merchandiser who would rather match the rest of the site exactly can pick Lato.</p>
+<p>Inherited from the original and no longer true of this copy: the new-branding heading is Lorimer No 2 Condensed, and <code>headingFont</code> is replaced by <code>headingFontV2</code>. See &quot;The heading is set in condensed capitals, and its font choice is the new pair&quot; below.</p></div>
+<div class="card"><h3 id="layout-flips-at-1024px-not-768px">Layout flips at 1024px, not 768px</h3><p><span class="badge built">Built</span></p><p>The desktop composition is two fixed 736px columns with a 40px gap, which is the same arithmetic as <code>benefits-highlights</code>. Halving it at 768 does not shrink the card, it starves it: the content track drops to roughly 340px, which runs the 48px headline to four lines and squeezes each 308px tile below the width its 18px caption needs. The stack therefore flips at <code>lg</code> (1024). The 768-1200 band is undrawn in every TVS design we hold, so this is a choice rather than a measurement — see <code>sections/CLAUDE.md</code> § Breakpoint.</p></div>
+<div class="card"><h3 id="the-stacked-photograph-is-capped-at-400px-through-the-undrawn-band">The stacked photograph is capped at 400px through the undrawn band</h3><p><span class="badge built">Built</span></p><p>Stacked, the photograph holds the drawn 343 × 257 ratio, which means its height grows with the viewport while the card above it <em>shrinks</em> — the same copy gains width and so needs fewer lines. At 768 that put a 551px photograph under a 386px card: half again as tall as everything it illustrates, and the module read as a product shot with a caption rather than as a set of statistics. The photograph is therefore capped at 400px until the layout flips at <code>lg</code>, which is roughly the drawn 257 → 598 ramp interpolated to this width and leaves the card and the photograph within 10px of each other at 768. The cap binds only past about 534px wide, so the drawn 375 frame is untouched, and it is lifted at <code>lg</code> so the drawn 598 desktop height is unaffected. The cost is that <code>object-cover</code> crops the stacked photograph more tightly through the band than the phone frame does, where it does not crop at all.</p></div>
+<div class="card"><h3 id="stat-tile-character-caps-follow-the-fsd-not-the-drawn-copy">Stat tile character caps follow the FSD, not the drawn copy</h3><p><span class="badge built">Built</span></p><p>The FSD gives the tile's Title 15-40 characters and its Description 60-160, and the drawn copy fits neither — three characters for &quot;97%&quot;, and 40 to 53 for the captions. Character limits are treated as mandatory here, so the caps are the FSD's upper bounds exactly: 40 on the figure and 160 on the caption. Neither number is a layout limit. A 40-character figure bursts a 260px tile at 48px type, and a caption past about 90 makes its tile taller than the others in the row. Each field's description states the real limit in the merchandiser's own terms. See the Open comment; the caps change if the client confirms different ones.</p></div>
+<div class="card"><h3 id="one-photograph-upload-cropped-to-whichever-height-applies">One photograph upload, cropped to whichever height applies</h3><p><span class="badge built">Built</span></p><p>The FSD's Image row lists three sizes — 736 × 598, 736 × 410 and 343 × 257 — but the first two are the same picture at two stat counts rather than two separate crops. The module takes one <code>image</code> and lets the photograph track the card's height on desktop, so it shortens by itself when a merchandiser enters two statistics instead of four, and shows the drawn 343 × 257 crop on phones. There is no <code>imageMobile</code> pair. See the Open comment; a second upload is a field to add if the client wants the phone crop framed differently.</p></div>
+<div class="card"><h3 id="an-info-tooltip-on-each-statistic-asked-for-after-the-fsd">An info tooltip on each statistic, asked for after the FSD</h3><p><span class="badge built">Built</span></p><p>The client asked, after this FSD was written, for an optional disclaimer behind an info icon in each tile's top-right corner: it opens on hover on desktop and on tap on phones, with no character limit. This goes against the User requirement above, &quot;module is non-interactive (view only)&quot;, and no frame draws either the glyph or an open state. The glyph and the dark-blue bubble therefore repeat the buy box's, so the two read as one control across a page. Hover opens only for a mouse, and a click or tap toggles the tooltip on every device, so a tap cannot open it and close it in one go. It also closes on Escape, an outside click, or the mouse leaving. With no limit, the bubble holds a 280px width and grows taller. It is anchored to its tile's outer edge, not centred on the glyph, because centred it runs off a 375px screen. A tile with no tooltip shows no icon.</p>
+<p>On this copy the glyph and bubble do not repeat the buy box's: they take the new navy and square corners — see &quot;The tooltip takes the new navy and square corners&quot; below.</p></div>
+<div class="card"><h3 id="the-decorative-background-fields-are-dropped">The decorative background fields are dropped</h3><p><span class="badge built">Built</span></p><p>The Admin requirement lists a Required Decorative Background, uploaded for desktop and mobile. None of the four new-branding frames draws a pattern — the ground is flat — so <code>decorativePattern</code> and <code>decorativePatternMobile</code> are not offered on this copy, and nothing replaces them. The original section keeps both. A pattern layer still sits in the frames, hidden, and is not part of the design.</p></div>
+<div class="card"><h3 id="a-flat-navy-panel-and-a-square-photograph-on-a-warm-off-white-ground">A flat navy panel and a square photograph on a warm off-white ground</h3><p><span class="badge built">Built</span></p><p>The new-branding frames replace the white rounded card on a patterned navy ground with:</p>
+<div class="scroll"><table><thead><tr><th></th><th>Desktop (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21264-10597" target="_blank" rel="noopener"><code>21264:10597</code></a>, 1512 × 746)</th><th>Mobile (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21264-15451" target="_blank" rel="noopener"><code>21264:15451</code></a>, 375 × 899)</th></tr></thead><tbody><tr><td>Ground</td><td><code>#ebe7e6</code> (<code>colors/brand colors/accent 5</code>, our <code>v2-off-white</code>), 64 top and bottom</td><td>same, 16 top and sides, none below the photograph</td></tr><tr><td>Panel</td><td><code>#212c64</code> (<code>colors/brand colors/blue</code>, <code>v2-blue</code>), 736 × 618 four-stat / 736 × 423 two-stat, padding 48, gap 32, square corners</td><td>343 wide, padding 16 × 24, gap 24, square</td></tr><tr><td>Photograph</td><td>736 × 618 / 736 × 423, square corners</td><td>343 × 257, square, 16 below the panel</td></tr></tbody></table></div>
+<p>Every corner is square, including the photograph's; the original rounded the inner two. Composition, padding and the 1024 flip are unchanged. The photograph description gives the new desktop sizes.</p></div>
+<div class="card"><h3 id="stat-tiles-alternate-lavender-and-lime-by-position">Stat tiles alternate lavender and lime by position</h3><p><span class="badge built">Built</span></p><p>The original's tiles are one colour, <code>#41B6E6</code>. The new frames colour them in a checkerboard with no field behind it: row one lavender <code>#dedaf0</code> (<code>v2-lavender-pale</code>) then lime <code>#dce56e</code> (<code>v2-lime</code>), row two lime then lavender. The two-stat frames draw lavender then lime. Three statistics are not drawn: the centred third tile sits in row two, column one, so it is lime — lavender, lime, lime. Tiles are square, text <code>#05083a</code> (<code>v2-navy</code>). The figure is Lorimer No 2 Condensed Medium, capitals, 54 / 36 at 1.2 leading and −1% tracking; the caption is Gotham Book 18 / 16 at 1.5.</p></div>
+<div class="card"><h3 id="the-heading-is-set-in-condensed-capitals-and-its-font-choice-is-the-new-pair">The heading is set in condensed capitals, and its font choice is the new pair</h3><p><span class="badge built">Built</span></p><p>The frames set the heading in Lorimer No 2 Condensed Semibold, in capitals, in white, at 64px on desktop and 1.0 leading, with the body copy below it in Gotham Book 16 / 14, also white. The heading displays in capitals whatever is typed. <code>headingFont</code> is replaced by <code>headingFontV2</code>, a dropdown of the two new faces — Lorimer No 2 Condensed (the default) and Gotham — because the old enum's Lato, Corisande and Fields are not part of the new branding. <code>headingSize</code> is replaced by <code>headingSizeV2</code>, the new branding's heading steps (<code>96px / 64px</code>, <code>92px / 40px</code>, <code>64px / 40px</code>, <code>54px / 36px</code>, <code>42px / 24px</code>), defaulting to the drawn <code>64px / 40px</code>; each pair carries the leading its step is drawn at, 1.0 for this one. A cleared size renders at that default too, not at the old 48 / 30.</p></div>
+<div class="card"><h3 id="the-heading-s-phone-size-is-38px-not-the-drawn-40">The heading's phone size is 38px, not the drawn 40</h3><p><span class="badge corrected">Corrected</span>  2026-12-15</p><p>The mobile frames draw the heading at 40px. <code>headingSize</code> is the shared enum of fixed pairs, and its 64px pair is <code>64px / 38px</code>, so the default lands 2px short on phones. A <code>64px / 40px</code> value would change the enum for every section that carries the field, which is outside this copy.</p>
+<p>Corrected the same day: the new-branding sections take <code>headingSizeV2</code>, whose <code>64px / 40px</code> pair is this module's default, so the heading is the drawn 40px on phones.</p></div>
+<div class="card"><h3 id="words-in-the-heading-can-be-coloured-lime">Words in the heading can be coloured lime</h3><p><span class="badge built">Built</span></p><p>The new branding sets a phrase of some headlines in lime (<code>#dce56e</code>). No frame of this module does, but the heading accepts the shared <code>==…==</code> mark, its description says how, and the section colours the marked words lime. The sample content marks &quot;Growth Pep&quot; so the preview exercises it. The mark stays off the statistics: lime does not read on a lime or lavender tile, so marked words in a figure, caption or tooltip keep the tile's own colour.</p></div>
+<div class="card"><h3 id="the-new-faces-render-as-fallbacks-until-tvs-host-them">The new faces render as fallbacks until TVS host them</h3><p><span class="badge built">Built</span></p><p>Lorimer No 2 Condensed and Gotham are not hosted on vitaminshoppe.com. The heading and figures fall back to Arial Narrow, or the device's plain sans-serif where that is not installed, and the copy to Lato. Figma's tracking on the body copy and captions (−5%) is not applied: drawn for Gotham, it sets Lato visibly too tight. Both faces lead their stacks, so they take over once the files are supplied; the tracking is to be added then.</p></div>
+<div class="card"><h3 id="the-tooltip-takes-the-new-navy-and-square-corners">The tooltip takes the new navy and square corners</h3><p><span class="badge built">Built</span></p><p>No frame draws the info glyph or its bubble, as in the original. On this copy the glyph is <code>#05083a</code> to match the tile text, and the bubble is <code>#05083a</code> with square corners, like every other new-branding panel.</p></div></section>
+</main>
+</div>
+<script>
+(function () {
+  var burger = document.querySelector(".burger");
+  var sidenav = document.querySelector(".sidenav");
+  var scrim = document.querySelector(".scrim");
+  if (!burger || !sidenav || !scrim) return;
+
+  var setOpen = function (open) {
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
+
+  burger.addEventListener("click", function () {
+    setOpen(!document.body.classList.contains("nav-open"));
+  });
+  scrim.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
+  // An in-page anchor scrolls behind the drawer and a sibling link leaves the
+  // page entirely; neither wants the drawer left standing.
+  sidenav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  // The drawer is a mobile state, so a resize past the breakpoint must clear it
+  // rather than leave <body> locked at overflow: hidden on a desktop layout.
+  addEventListener("resize", function () {
+    if (innerWidth > 980) setOpen(false);
+  });
+})();
+</script>
+<script>(() => {
+  const clamp = (value) => Math.max(0, Math.min(100, value));
+
+  document.querySelectorAll("[data-compare]").forEach((compare) => {
+    const sources = JSON.parse(compare.dataset.compare);
+    const stage = compare.querySelector("[data-stage]");
+    const frame = compare.querySelector("[data-frame]");
+    const design = compare.querySelector("[data-design]");
+    const build = compare.querySelector("[data-build]");
+    const viewButtons = compare.querySelectorAll("[data-view]");
+    const fadeButton = compare.querySelector("[data-fade]");
+    const actualButton = compare.querySelector("[data-actual]");
+
+    /**
+     * The frame is rendered with the taller of the two ratios already measured
+     * at build time. This re-derives it from what actually loaded, so a capture
+     * that has been recaptured since still gets the room it needs rather than
+     * being clipped exactly where the drift is.
+     */
+    const fit = () => {
+      if (!design.naturalWidth || !build.naturalWidth) return;
+      const ratio = Math.max(design.naturalHeight / design.naturalWidth, build.naturalHeight / build.naturalWidth);
+      frame.style.aspectRatio = "1/" + ratio.toFixed(4);
+    };
+    design.addEventListener("load", fit);
+    build.addEventListener("load", fit);
+    fit();
+
+    const show = (view) => {
+      const source = sources[view];
+      if (!source) return;
+      frame.style.aspectRatio = "1/" + source.ratio;
+      design.src = source.design;
+      build.src = source.build;
+      design.alt = "Figma design, " + view;
+      build.alt = "Captured build, " + view;
+      compare.style.setProperty("--compare-width", source.width + "px");
+      viewButtons.forEach((button) => button.classList.toggle("on", button.dataset.view === view));
+
+      // The column, not the stage: 1:1 widens the block past its parent, so
+      // measuring the stage would ask whether the frame fits the space it was
+      // just given. The parent section keeps the column's true width.
+      // A mobile frame fits it either way, so the toggle has nothing to do.
+      actualButton.disabled = source.width <= compare.parentElement.clientWidth;
+      if (actualButton.disabled) {
+        compare.classList.remove("actual");
+        actualButton.classList.remove("on");
+      }
+      fit();
+    };
+
+    let position = 50;
+    const move = (value) => {
+      position = clamp(value);
+      frame.style.setProperty("--p", position);
+      frame.setAttribute("aria-valuenow", Math.round(position));
+    };
+    const moveTo = (clientX) => {
+      const box = frame.getBoundingClientRect();
+      move(((clientX - box.left) / box.width) * 100);
+    };
+
+    let dragging = false;
+    frame.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      frame.setPointerCapture(event.pointerId);
+      moveTo(event.clientX);
+      event.preventDefault();
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (dragging) moveTo(event.clientX);
+    });
+    frame.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+    frame.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+    const STEPS = { ArrowLeft: -2, ArrowRight: 2, PageDown: -10, PageUp: 10 };
+    frame.addEventListener("keydown", (event) => {
+      if (event.key === "Home") move(0);
+      else if (event.key === "End") move(100);
+      else if (STEPS[event.key] !== undefined) move(position + STEPS[event.key]);
+      else return;
+      event.preventDefault();
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!button.disabled) show(button.dataset.view);
+      });
+    });
+    fadeButton.addEventListener("click", () => {
+      fadeButton.classList.toggle("on", frame.classList.toggle("fade"));
+    });
+    actualButton.addEventListener("click", () => {
+      if (!actualButton.disabled) actualButton.classList.toggle("on", compare.classList.toggle("actual"));
+    });
+
+    show(sources.desktop ? "desktop" : "mobile");
+    move(50);
+  });
+})();</script>
+</body>
+</html>

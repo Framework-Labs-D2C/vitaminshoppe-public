@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Collection Hero — Platter × TVS</title>
+<meta name="description" content="Reference page for the Collection Hero section: spec, screenshots, fields and sample content." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --page: #f1f1f1;
+  --page-deep: #e7e7e7;
+  --surface: #ffffff;
+  --surface-sub: #f7f7f7;
+  --ink: #303030;
+  --ink-soft: #616161;
+  --ink-faint: #8a8a8a;
+  --rule: #e3e3e3;
+  --rule-strong: #d1d1d1;
+  --brand: #0458AD;
+  --brand-deep: #012169;
+  --brand-tint: #e8f1fa;
+  --brand-line: #c3ddf3;
+  --success: #1A9E48;
+  --success-deep: #0E7A36;
+  --success-tint: #eafbf1;
+  --critical: #EE2737;
+  --critical-tint: #fdeaec;
+  --display: "Lato", sans-serif;
+  --body: "Lato", sans-serif;
+  --mono: "Geist Mono", Consolas, ui-monospace, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.shell { display: flex; min-height: 100vh; }
+.sidenav { width: 244px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--rule); padding: 28px 0 28px 26px; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; background: linear-gradient(180deg, var(--page) 0%, var(--page-deep) 100%); }
+.sidenav .brand { font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
+.sidenav .brand em { font-style: italic; color: var(--brand); }
+.sidenav .brand-sub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 4px 0 24px; }
+.sidenav a { display: flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-decoration: none; padding: 7px 14px 7px 10px; border-radius: 6px 0 0 6px; border-right: 2px solid transparent; }
+.sidenav a .n { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); width: 16px; flex-shrink: 0; }
+.sidenav a:hover { color: var(--ink); background: rgba(4,88,173,0.08); }
+.sidenav .group { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 22px 0 6px; padding-right: 20px; }
+.sidenav a[aria-current] { color: var(--brand-deep); background: rgba(4,88,173,0.10); border-right-color: var(--brand); }
+.sidenav a[aria-current] .n { color: var(--brand); }
+.sidenav a.up { font-weight: 400; font-family: var(--mono); font-size: 11px; margin-top: 10px; }
+.sidenav .foot { margin-top: auto; padding-top: 24px; padding-right: 20px; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.8; }
+
+main { flex: 1; min-width: 0; max-width: 1080px; padding: 0 52px 120px; }
+section { padding-top: 68px; }
+
+/* The drawer. Above 980 the burger and the scrim are simply absent and the
+   sidenav is the sticky column it has always been; below it the same nav slides
+   in over the page. Two states on <body> rather than :target or a checkbox,
+   because a link inside the drawer has to close it and CSS alone cannot. */
+.burger { display: none; position: fixed; top: 12px; left: 12px; z-index: 45; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.12); cursor: pointer; transition: left 220ms ease; }
+.burger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.burger span { position: relative; display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 220ms ease, top 220ms ease; }
+.burger span::before { top: -5px; }
+.burger span::after { top: 5px; }
+body.nav-open .burger span { background: transparent; }
+body.nav-open .burger span::before { top: 0; transform: rotate(45deg); }
+body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
+.scrim { display: none; position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+
+@media (max-width: 980px) {
+  main { padding: 0 20px 80px; }
+  .burger, .scrim { display: block; }
+  .burger { display: flex; }
+  /* 100dvh, not the inherited 100vh: on iOS the toolbar covers the last ~60px,
+     which is where the switcher's tail and the gallery link sit. */
+  .sidenav { position: fixed; top: 0; left: 0; z-index: 40; width: 280px; max-width: 86vw; height: 100dvh; padding-right: 12px; transform: translateX(-100%); transition: transform 220ms ease; box-shadow: 0 0 40px rgba(0,0,0,0.25); }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .sidenav { transform: none; }
+  body.nav-open .scrim { opacity: 1; pointer-events: auto; }
+  /* Clear of the drawer's own edge, so the close affordance is never under it. */
+  body.nav-open .burger { left: min(292px, calc(86vw + 12px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav, .scrim, .burger, .burger span::before, .burger span::after { transition: none; }
+}
+
+h1 { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.05; letter-spacing: -0.028em; }
+h2 { font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -0.022em; line-height: 1.15; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+p { color: var(--ink-soft); max-width: 74ch; }
+p + p { margin-top: 12px; }
+p strong { color: var(--ink); font-weight: 700; }
+ul, ol { color: var(--ink-soft); max-width: 74ch; padding-left: 22px; margin-top: 10px; }
+li + li { margin-top: 6px; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-sub); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+a { color: var(--brand); }
+blockquote { border-left: 3px solid var(--brand-line); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--brand); font-weight: 600; margin-bottom: 12px; }
+.lede { font-size: 17px; line-height: 1.62; color: var(--ink-soft); max-width: 68ch; margin-top: 16px; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 18px 20px; margin-top: 14px; }
+.card h3 { margin-top: 0; }
+.badge { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.badge.built { background: var(--success-tint); color: var(--success-deep); }
+.badge.missing { background: var(--critical-tint); color: var(--critical); }
+.badge.corrected { background: var(--brand-tint); color: var(--brand-deep); }
+.badge.open { background: var(--critical-tint); color: var(--critical); }
+.badge.closed { background: var(--success-tint); color: var(--success-deep); }
+
+.scroll { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--surface); }
+th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--surface-sub); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 600; }
+td.req { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+
+.compare { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 16px; }
+.compare-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--rule); background: var(--surface-sub); }
+.compare-bar button { font-family: var(--mono); font-size: 11px; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+.compare-bar button:hover:not(:disabled) { background: var(--page); }
+.compare-bar button.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.compare-bar button:disabled { opacity: 0.38; cursor: not-allowed; }
+.compare-bar .rule { width: 1px; height: 20px; background: var(--rule-strong); margin: 0 4px; }
+.compare-bar .hint { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-left: auto; }
+
+/* Sidenav plus main's two gutters — what 1:1 has to escape to reach 1512px.
+   The +2px is the block's own border, which box-sizing would otherwise take
+   out of the frame's width and leave it scrolling by two pixels. */
+.compare.actual { width: min(calc(100vw - 348px), calc(var(--compare-width) + 2px)); max-width: none; }
+.compare.actual .compare-stage { overflow-x: auto; }
+.compare.actual .compare-frame { width: var(--compare-width); max-width: none; margin: 0; }
+.compare-frame { position: relative; width: 100%; max-width: var(--compare-width); margin: 0 auto; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.compare-frame:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.compare-frame img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.compare-build { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+.compare-frame.fade .compare-build { clip-path: none; opacity: calc((100 - var(--p)) / 100); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.compare-grip { position: absolute; top: 50%; left: calc(var(--p) * 1%); transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); pointer-events: none; }
+.compare-frame.fade .compare-line, .compare-frame.fade .compare-grip { display: none; }
+.compare-tag { position: absolute; top: 10px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; pointer-events: none; }
+.compare-tag.design { left: 10px; background: var(--brand-deep); }
+.compare-tag.build { right: 10px; background: var(--success-deep); }
+/* Must follow the base rule, not sit with the other 980px overrides above it:
+   same specificity, so source order decides. Below 980 the sidenav is out of
+   the flow and main's gutters are 20px. */
+@media (max-width: 980px) { .compare.actual { width: min(calc(100vw - 40px), calc(var(--compare-width) + 2px)); } }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 16px; }
+.shots figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.shots figcaption { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.shots img { display: block; width: 100%; height: auto; }
+
+.pending { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+</style>
+</head>
+<body>
+<button class="burger" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Sections menu"><span></span></button>
+<div class="scrim"></div>
+<div class="shell">
+<nav class="sidenav" id="sidenav">
+  <div class="brand">Platter <em>×</em> TVS</div>
+  <div class="brand-sub">collection-hero</div>
+  <a href="#screenshots"><span class="n">01</span>Screenshots</a>
+  <a href="#fields"><span class="n">02</span>Fields</a>
+  <a href="#sample"><span class="n">03</span>Sample content</a>
+  <a href="#design-reference"><span class="n">04</span>Design reference</a>
+  <a href="#user-requirement"><span class="n">05</span>User requirement</a>
+  <a href="#admin-requirement"><span class="n">06</span>Admin requirement</a>
+  <a href="#other-requirements"><span class="n">07</span>Other requirements</a>
+  <a href="#open-comments"><span class="n">08</span>Open comments</a>
+  <a href="#deviations"><span class="n">09</span>Deviations</a>
+  <div class="group">All sections</div>
+  <a href="../benefits-highlights/"><span class="n">01</span>Benefits Highlight</a>
+  <a href="../benefits-highlights-v2/"><span class="n">02</span>Benefits Highlight (New Branding)</a>
+  <a href="../bundle-module/"><span class="n">03</span>Static Bundle</a>
+  <a href="../buy-box/"><span class="n">04</span>Main Buy Box and Sticky CTA Bar</a>
+  <a href="../collection-hero/" aria-current="page"><span class="n">05</span>Collection Hero</a>
+  <a href="../comparison-table/"><span class="n">06</span>Comparison Table</a>
+  <a href="../comparison-table-v2/"><span class="n">07</span>Comparison Table (New Branding)</a>
+  <a href="../countdown-timer/"><span class="n">08</span>Countdown Timer</a>
+  <a href="../expert-module/"><span class="n">09</span>Expert Module</a>
+  <a href="../expert-module-v2/"><span class="n">10</span>Expert Module (New Branding)</a>
+  <a href="../faq/"><span class="n">11</span>Frequently Asked Question</a>
+  <a href="../faq-v2/"><span class="n">12</span>Frequently Asked Question (New Branding)</a>
+  <a href="../feature-tiles/"><span class="n">13</span>Feature Tiles</a>
+  <a href="../feature-tiles-v2/"><span class="n">14</span>Feature Tiles (New Branding)</a>
+  <a href="../global-seo/"><span class="n">15</span>&quot;FSD: Global SEO Rule&quot;</a>
+  <a href="../hero-banner/"><span class="n">16</span>Hero Banner</a>
+  <a href="../hero-banner-v2/"><span class="n">17</span>Hero Banner (New Branding)</a>
+  <a href="../marquee-bar/"><span class="n">18</span>Marquee Bar</a>
+  <a href="../marquee-bar-v2/"><span class="n">19</span>Marquee Bar (New Branding)</a>
+  <a href="../product-carousel/"><span class="n">20</span>Product Carousel</a>
+  <a href="../product-grid/"><span class="n">21</span>Product Grid</a>
+  <a href="../product-spotlight/"><span class="n">22</span>Product Spotlight</a>
+  <a href="../results-timeline/"><span class="n">23</span>Results Timeline</a>
+  <a href="../shop-by-goal/"><span class="n">24</span>Shop By Goal</a>
+  <a href="../shop-by-goal-v2/"><span class="n">25</span>Shop By Goal (New Branding)</a>
+  <a href="../slim-hero-banner-a/"><span class="n">26</span>Slim Hero Banner A</a>
+  <a href="../slim-hero-banner-a-v2/"><span class="n">27</span>Slim Hero Banner A (New Branding)</a>
+  <a href="../stat-highlights/"><span class="n">28</span>Stat Highlights</a>
+  <a href="../stat-highlights-v2/"><span class="n">29</span>Stat Highlights (New Branding)</a>
+  <a href="../sticky-nav-bar/"><span class="n">30</span>Sticky Nav Bar</a>
+  <a href="../sticky-nav-bar-v2/"><span class="n">31</span>Sticky Nav Bar (New Branding)</a>
+  <a href="../testimonials/"><span class="n">32</span>Testimonials</a>
+  <a href="../testimonials-v2/"><span class="n">33</span>Testimonials (New Branding)</a>
+  <a href="../ugc-video-slider/"><span class="n">34</span>Shoppable UGC Module</a>
+  <a href="../video-banner/"><span class="n">35</span>Video Banner</a>
+  <a href="../video-banner-v2/"><span class="n">36</span>Video Banner (New Branding)</a>
+  <a class="up" href="../">&#8592; screenshots index</a>
+  <div class="foot">generated by pnpm build<br />spec transcribed 2026-12-15</div>
+</nav>
+<main>
+<header class="hero" style="padding-top:60px">
+  <p class="eyebrow">Platter component</p>
+  <h1>Collection Hero</h1>
+  <p class="lede">Transcribed from Confluence (FSD: Collection Hero, version 3, updated 2026-10-16 by Sarah Lee). It is the client's spec, reproduced verbatim in substance. Where our implementation deviates it is recorded under Deviations, not by editing the spec.</p>
+  <p class="lede">Spec: <a href="https://getplatter.atlassian.net/wiki/spaces/TVS/pages/1094942769" target="_blank" rel="noopener">https://getplatter.atlassian.net/wiki/spaces/TVS/pages/1094942769</a></p>
+  <p class="lede">Figma: <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback" target="_blank" rel="noopener">The Vitamin Shoppe External Consolidated Feedback</a></p>
+</header>
+
+<section id="screenshots"><p class="eyebrow">02 — Screenshots</p><h2>How it renders</h2>
+<p>Wipe the handle across the design to find where the build drifts from it. The Figma frame and the capture are exported at the same width, so anything that moves under the handle is a real difference. Every width is below as a plain capture.</p>
+<div class="compare" style="--compare-width:1512px" data-compare="{&quot;desktop&quot;:{&quot;design&quot;:&quot;./figma-desktop.jpg&quot;,&quot;build&quot;:&quot;./desktop-1512.png&quot;,&quot;width&quot;:1512,&quot;ratio&quot;:0.2116},&quot;mobile&quot;:{&quot;design&quot;:&quot;./figma-mobile.jpg&quot;,&quot;build&quot;:&quot;./mobile-375.png&quot;,&quot;width&quot;:375,&quot;ratio&quot;:0.6933}}">
+  <div class="compare-bar"><button type="button" data-view="desktop" class="on">Desktop</button><button type="button" data-view="mobile">Mobile</button><span class="rule"></span>
+    <button type="button" data-fade>Fade</button><button type="button" data-actual>1:1</button>
+    <span class="hint">drag to wipe · arrow keys to nudge</span></div>
+  <div class="compare-stage" data-stage>
+    <div class="compare-frame" data-frame style="--p:50;aspect-ratio:1/0.2116" role="slider" tabindex="0"
+      aria-label="Figma design against the captured build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img data-design loading="lazy" src="./figma-desktop.jpg" alt="Figma design, desktop" />
+      <div class="compare-build"><img data-build loading="lazy" src="./desktop-1512.png" alt="Captured build, desktop" /></div>
+      <div class="compare-line"></div><div class="compare-grip">&#8646;</div>
+      <span class="compare-tag design">Figma</span><span class="compare-tag build">Build</span>
+    </div>
+  </div>
+</div>
+<div class="shots"><figure><figcaption>desktop — 1512px</figcaption>
+<img src="./desktop-1512.png" alt="collection-hero rendered at 1512px" loading="lazy" /></figure>
+<figure><figcaption>mobile — 375px</figcaption>
+<img src="./mobile-375.png" alt="collection-hero rendered at 375px" loading="lazy" /></figure>
+<figure><figcaption>tablet — 768px</figcaption>
+<img src="./tablet-768.png" alt="collection-hero rendered at 768px" loading="lazy" /></figure>
+<figure><figcaption>wide — 1920px</figcaption>
+<img src="./wide-1920.png" alt="collection-hero rendered at 1920px" loading="lazy" /></figure></div></section>
+<section id="fields"><p class="eyebrow">03 — Fields</p><h2>What a merchandiser fills in</h2>
+<p>Generated from <code>_schema.ts</code>, in the order Amplience shows them.</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th></th><th>Constraints</th><th>Description</th></tr></thead>
+<tbody><tr><td><code>heading</code><br /><strong>Heading</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 50<br />min 1</td>
+<td>The campaign headline, matched to the ad that brought the shopper here, e.g. &quot;3 New Drops to Fuel Your Workout&quot;. It displays in capitals automatically, so type it in normal sentence case. Wrap words in <code>_underscores_</code> for italic and <code>**double asterisks**</code> for bold. Write <code>~12~</code> for subscript; a registered mark (®) is raised automatically, and a plain asterisk is never formatting. It is centred and wraps rather than shrinking, and the module grows taller to fit. In the new branding's heading face the design's 32 characters take one line on desktop and two on a phone; until TVS host that face, the stand-in is wider and takes one line more (two and three). Keep to about 32 characters so a phone stays at two or three lines: 50 characters run to four or five. Anything past 50 will not save.</td></tr><tr><td><code>headingLevel</code><br /><strong>Heading level</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>h1</code> · <code>h2</code> · <code>h3</code><br />default <code>&quot;h1&quot;</code></td>
+<td>This banner is usually the first thing on a collection page and its headline names the page, so h1 is usually right here — but only if no other module on the page is also h1. Choose h2 when something above it already carries the h1. This changes nothing you can see: the size is set separately below.</td></tr><tr><td><code>headingSizeV2</code><br /><strong>Heading size (desktop / mobile)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>96px / 64px</code> · <code>92px / 40px</code> · <code>64px / 40px</code> · <code>54px / 36px</code> · <code>48px / 36px</code> · <code>42px / 24px</code> · <code>40px / 36px</code><br />default <code>&quot;64px / 40px&quot;</code></td>
+<td>A fixed pair from the new branding's type scale — the first size applies from tablet up, the second on phones. 64px / 40px is the design. 96px / 64px is for a two- or three-word offer such as &quot;50% OFF&quot;; at that size a full headline runs to several lines and makes the banner much taller. Smaller pairs suit a long headline that would otherwise take three lines on a phone.</td></tr><tr><td><code>headingFontV2</code><br /><strong>Heading font</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>Lorimer No 2 Condensed</code> · <code>Gotham</code><br />default <code>&quot;Lorimer No 2 Condensed&quot;</code></td>
+<td>Lorimer No 2 Condensed is the tall, narrow face the new branding draws its headings in, and is the default. Gotham is the new branding's body face — pick it for a quieter heading that sits closer to the copy around it. Neither is installed on vitaminshoppe.com yet, so until TVS add them the heading falls back to Arial Narrow (or the device's plain sans-serif) in place of Lorimer, and to Lato in place of Gotham, and will not look exactly like the design.</td></tr><tr><td><code>body</code><br /><strong>Description</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 140</td>
+<td>Supporting copy under the headline, centred. 60 to 140 characters reads best — the design's 117 run to two lines on desktop and three on a phone. Wraps rather than truncating, and the module grows taller to fit. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting, so a footnote marker like <code>20%*</code> is safe. Leave empty to hide it; the space under the headline closes up with it.</td></tr><tr><td><code>textColor</code><br /><strong>Text colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td></td>
+<td>The colour of the headline and the description together. Navy #05083A is the design; leave empty to keep it. Pick a colour with strong contrast against whatever sits behind it — the background colour, gradient or image below. The pair is not checked for you, and text that is too close to its background fails the accessibility standard this page is held to.</td></tr><tr><td><code>backgroundColor</code><br /><strong>Background colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td></td>
+<td>The flat colour behind the text. Off-white #EBE7E6 is the design, and matches the product row that usually sits directly under this banner; leave empty to keep it. The custom gradient below replaces it, and a background image covers both. The text is navy unless you change it above, so pick something light: a mid or dark colour under navy text is unreadable.</td></tr><tr><td><code>backgroundGradient</code><br /><strong>Custom gradient (advanced, overrides the colour)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 300</td>
+<td>A CSS gradient, used instead of the background colour above. The design itself is a flat colour; a gradient is an angle, then each colour with the position it reaches, e.g. linear-gradient(180deg, #dedaf0 0%, #ebe7e6 100%). Full syntax and more examples: https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient. A background image below covers it, so a gradient shows only when no image is set. The same text-contrast warning applies. A value the browser cannot read is ignored and the colour comes back, so always load the page after saving. Background images are not accepted here.</td></tr><tr><td><code>backgroundImage</code><br /><strong>Background image (desktop)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td></td>
+<td>Full URL of the image behind the text from tablet up, cropped to 16:3 before upload, e.g. 1440 × 270. jpg, jpeg or png. It is decoration: it needs no alt text and is hidden from screen readers, so never put text in it — the headline and description stay real HTML so search and AI crawlers can read them. The text sits in the middle of the image with no shading over it, so keep the centre calm and set the text colour above to read against it. When the copy needs more height than the crop gives, the banner grows and the image is cropped at the sides to keep covering it, never letterboxed. It covers the background colour and gradient; a transparent png lets them show through. Leave empty for a plain colour or gradient.</td></tr><tr><td><code>backgroundImageMobile</code><br /><strong>Background image (mobile)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500</td>
+<td>Full URL of the phone crop, 5:3, e.g. 375 × 225, used below 768px wide. Falls back to the desktop image when empty, which crops a 16:3 image hard at the sides on a phone — supply it whenever you set a desktop image. The same rules apply: no text in it, and a calm middle behind the copy.</td></tr><tr><td><code>priority</code><br /><strong>Prioritise image loading</strong></td>
+<td>boolean</td>
+<td class="req"></td>
+<td>default <code>true</code></td>
+<td>Switch on when this banner is the first thing on the page, so the background image loads immediately instead of lazily. It only matters when a background image is set.</td></tr><tr><td><code>sectionId</code><br /><strong>Section ID</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 50<br /><code>^[a-z][a-z0-9-]*$</code></td>
+<td>A name for this specific banner, used for two things. A link anywhere on the site can jump straight to it by ending the URL with # and this name, e.g. #new-drops. Page-level CSS can also target this one banner rather than every banner of this type. Use lowercase letters, numbers and hyphens, start with a letter, and make it unique on the page — two modules sharing an ID will break the jump link. Leave empty if you need neither.</td></tr></tbody></table></div></section>
+<section id="sample"><p class="eyebrow">04 — Sample content</p><h2>A filled-in example</h2>
+<p>From <code>_content.json</code>. This is what the screenshots above are rendering.</p>
+<pre>{
+  &quot;heading&quot;: &quot;3 New Drops to Fuel Your Workout&quot;,
+  &quot;headingLevel&quot;: &quot;h1&quot;,
+  &quot;headingSizeV2&quot;: &quot;64px / 40px&quot;,
+  &quot;headingFontV2&quot;: &quot;Lorimer No 2 Condensed&quot;,
+  &quot;body&quot;: &quot;Advanced peptide formulas to support muscle growth, strength and recovery. Make every rep count for more.&quot;,
+  &quot;priority&quot;: true,
+  &quot;sectionId&quot;: &quot;new-drops&quot;
+}</pre></section>
+<section id="design-reference"><p class="eyebrow">05 — Design reference</p><h2>Design reference</h2><p>The FSD links the &quot;Collection Header(New Branding)&quot; section <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20260-841" target="_blank" rel="noopener"><code>20260:841</code></a> on the Designs page of the file. It holds two frames, re-resolved live on 2026-12-15: desktop <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20261-1418" target="_blank" rel="noopener"><code>20261:1418</code></a> and mobile <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20260-842" target="_blank" rel="noopener"><code>20260:842</code></a>. The desktop frame is 1532 wide only because of a stray 20px of empty frame beside its one child, so the reference nodes are the banners inside the two frames; <code>_figma-desktop.jpg</code> / <code>_figma-mobile.jpg</code> are to be exported from those at 2× (3024 and 750 wide). Figma comments on the section: none.</p>
+<div class="scroll"><table><thead><tr><th>View</th><th>Frame</th><th>Size</th></tr></thead><tbody><tr><td>Section — desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20276-33637" target="_blank" rel="noopener"><code>20276:33637</code></a> &quot;Collection Hero Banner&quot; (in <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20261-1418" target="_blank" rel="noopener"><code>20261:1418</code></a>), browser-size mode &quot;1200px and above&quot;</td><td>1512 × 284, Fixed × Fixed, clips content</td></tr><tr><td>Section — mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20635-72074" target="_blank" rel="noopener"><code>20635:72074</code></a> &quot;Collection Hero Banner&quot; (in <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20260-842" target="_blank" rel="noopener"><code>20260:842</code></a>), browser-size mode &quot;768px and below&quot;</td><td>375 × 225, Fixed × Fixed, clips content</td></tr><tr><td>Composed page — desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20260-1315" target="_blank" rel="noopener"><code>20260:1315</code></a> in Template 3 (UPDATED)(New Branding) <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20236-38453" target="_blank" rel="noopener"><code>20236:38453</code></a>; the same band again in Product Carousel(New Branding) <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-48486" target="_blank" rel="noopener"><code>21268:48486</code></a></td><td>header band 1512 × 307 (Hug) over the four-card row, one <code>#ebe7e6</code> ground for both</td></tr><tr><td>Composed page — mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20551-1342" target="_blank" rel="noopener"><code>20551:1342</code></a> in <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20236-37522" target="_blank" rel="noopener"><code>20236:37522</code></a></td><td>header band from y 0, Section Header 327 × 180 at top padding 32, cards 24 below</td></tr></tbody></table></div>
+<p><strong>Composition.</strong> One full-bleed band: a background layer filling the whole banner (absolute, a placeholder instance &quot;image ratios / aspect ratio=responsive&quot; filled flat <code>#ebe7e6</code>, <code>v2-off-white</code>), and above it a centred text column holding the heading over the description. No CTA, no radius, no border, no shadow, no gradient anywhere in either frame. The mobile banner's own fill is white (<code>#ffffff</code>) under the placeholder; the desktop banner's white fill is hidden. Neither frame draws an image: the crops are placeholders.</p>
+<div class="scroll"><table><thead><tr><th>Element</th><th>Desktop</th><th>Mobile</th></tr></thead><tbody><tr><td>Background / crop</td><td><code>#ebe7e6</code> placeholder filling 1512 × 284: 5.32:1, i.e. the FSD's 16:3 (1512 × 3 / 16 = 283.5)</td><td><code>#ebe7e6</code> filling 375 × 225: exactly the FSD's 5:3</td></tr><tr><td>Text column</td><td>858 wide Fixed, centred in the 1512 (x 327); height Hug; padding 80 top / 48 sides / 80 bottom (<code>spacing-xxl</code>, <code>container-margin-spacing-2</code>); content 762</td><td>375 wide Fixed (full width), height Fill; padding 56 top / 24 sides / 56 bottom; content 327</td></tr><tr><td>Column height with the design's copy</td><td>80 + 147 + 80 = 307, which overflows the 284 banner and is clipped by it (column sits at y −11.5)</td><td>56 + 180 + 56 = 292, which overflows the 225 banner and is clipped (header sits at y 22.5)</td></tr><tr><td>Heading → description gap</td><td>16</td><td>12</td></tr><tr><td>Heading</td><td>Lorimer No 2 Condensed Semibold (600) 64 / 1.2, tracking 0, uppercase, centred, <code>#05083a</code> (<code>sections/text-main</code>, <code>v2-navy</code>); box 762 × 77, one line at 32 characters</td><td>40 / 1.2, same face and settings; box 327 × 96, two lines at 32 characters</td></tr><tr><td>Description</td><td>Gotham Medium (500) 18 / 1.5, tracking −5% (−0.9px), centred, <code>#05083a</code>; style <code>richtext-md/H5/medium</code>; box 762 × 54, two lines at 117 characters</td><td>16 / 1.5, tracking −5% (−0.8px); box 327 × 72, three lines at 105 characters</td></tr><tr><td>Wrapper nesting</td><td>Section Header (gap 32) → text (gap 24) → heading frame (gap 16): only the heading frame's gap has two children to space</td><td>same nesting, gaps 24 / 16 / 12</td></tr></tbody></table></div>
+<p><strong>Hug vs Fixed.</strong> Fixed: both banners (W and H), the desktop text column's 858 width, the mobile Section Header's 327. Hug: the desktop text column's height and every frame and text node inside it. Fill: the mobile text column's height, the desktop Section Header's width (max-width 1440).</p>
+<p><strong>Children in visual order</strong>, both frames: background layer (absolute, behind) → heading → description, stacked vertically. No reorder, no direction flip between the frames, and nothing present in one and absent in the other. Hidden layers not measured and not part of the design: a &quot;tabs with slider&quot; row inside both text columns, and in the mobile frame a &quot;top&quot; collection-name block (&quot;Product Slider&quot;, 36px) and a 327 × 43 &quot;button&quot;.</p>
+<p><strong>Composed page.</strong> Neither Template 3 board shows the 284 / 225 boxes. On desktop the header band hugs its copy at 307 (80 / 48 / 80 / 48, gap 32, identical to the standalone column), and the four product cards follow directly beneath it on the same <code>#ebe7e6</code> ground (frame padding 0 / 10 / 80 / 10). The hidden Countdown Timer instance sits at y 284, inside the 307 band and exactly at the standalone banner's bottom edge, which reads as the 284 box being the designed module height. On mobile the band's top padding is 32, not the standalone 56; the cards follow 24 below the description on the same ground, and the shared band ends 64 below the cards.</p></section>
+<section id="user-requirement"><p class="eyebrow">06 — User requirement</p><h2>User requirement</h2><ol><li>User can view the heading and description confirming they've landed on the campaign page matching the ad.</li><li>Module is non-interactive (view only); no CTA.</li></ol></section>
+<section id="admin-requirement"><p class="eyebrow">07 — Admin requirement</p><h2>Admin requirement</h2><div class="scroll"><table><thead><tr><th>Content Type</th><th>Functional Requirement</th><th>Character Count</th><th>Asset/Copy Requirement</th><th>Responsive &amp; Content Behavior</th></tr></thead><tbody><tr><td>Heading (Required)</td><td>- Admin can input the campaign-level headline, matched to the ad (e.g., &quot;3 New Drops to Fuel Your Workout&quot;). / - Admin can change text color.</td><td>20-50</td><td>Center aligned.</td><td>Wraps to 2 lines on desktop and mobile; module expands vertically rather than truncating or shrinking font size.</td></tr><tr><td>Description (Optional)</td><td>- Admin can input supporting copy below the heading. / - Admin can change text color.</td><td>60-140</td><td>Center aligned.</td><td>Wraps rather than truncates. If empty, spacing collapses cleanly with no visible gap.</td></tr><tr><td>Background (Optional)</td><td>- Admin can upload a background image with separate crops for desktop and mobile. / - Admin can choose background color and apply gradient</td><td></td><td>Aspect ratio: / Desktop: 16:3 (e.g. 1440 x 270px) / Mobile: 5:3 (e.g. 375 x 225px) / Supported format: jpg, jpeg, png.</td><td>Below the tablet breakpoint, layout follows mobile. / If copy exceeds the image height, module grows and the image covers (no letterboxing).</td></tr></tbody></table></div></section>
+<section id="other-requirements"><p class="eyebrow">08 — Other requirements</p><h2>Other requirements</h2><ol><li><strong>Analytics:</strong> Component supports automated impression tracking (viewport entry) via the standard <code>raiseEvent</code> handler.</li><li><strong>Structured Data:</strong> Not applicable at module level. Heading serves as the page H1; page-level schema is covered by the Global SEO &amp; Structured Data Rule.</li></ol></section>
+<section id="open-comments"><p class="eyebrow">09 — Open comments</p><h2>Open comments</h2><div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The gradient has no stops and no direction. The Background row says the admin can &quot;choose background color and apply gradient&quot; and nothing more: no number of colours, no angle, no stop positions, and no statement of whether the gradient sits over the background colour, over the image, or replaces the colour. The design draws no gradient at all: both frames are a flat <code>#ebe7e6</code>.</p>
+<p>Proposed reading (Platter): the same three background settings our other modules already offer. A background colour (default the design's off-white <code>#ebe7e6</code>) and an optional custom gradient written as CSS, e.g. <code>linear-gradient(180deg, #dedaf0 0%, #ebe7e6 100%)</code>, which replaces the colour when set; an uploaded image covers both. A gradient is therefore visible only when no image is set.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>&quot;Below the tablet breakpoint, layout follows mobile&quot; does not name the breakpoint width.</p>
+<p>Proposed reading (Platter): the breakpoint is 768px, the library's <code>md</code> step that every other section uses. From 768 up the module uses the desktop sizes (64px heading, 18px description, 16:3 crop) in a column capped at the design's 858px.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The design's own copy does not fit the drawn boxes. With a two-line description, the desktop text needs 307px inside a 284px banner and the phone text 292px inside 225px; Figma clips the overflow rather than growing the box. The composed Template 3 page draws the desktop band at 307px, and starts the phone band with 32px above the heading rather than 56px.</p>
+<p>Proposed reading (Platter): the drawn boxes win, with the FSD's growth rule behind them. The 16:3 / 5:3 crop is the module's height (284px at 1512, 225px at 375), the text is centred in it, and only copy longer than the box can hold grows the module, keeping a minimum of 48px above and below the text on desktop and 16px on phones; the image keeps covering. The design's copy then renders at exactly 284px and 225px. The alternative is the composed page's spacing (80px above and below on desktop; 32px on phones, the bottom 32px being our proposal, since the composed page puts the cards there), which renders the same copy at 307px and 244px.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The heading allows 50 characters and &quot;wraps to 2 lines on desktop and mobile&quot;, but at the design's 40px phone size the sample's 32 characters already take two lines in the 327px column, so a 50-character heading takes three.</p>
+<p>Proposed reading (Platter): the 50-character limit stands and the module grows to a third line on phones, as the same row asks (&quot;module expands vertically rather than truncating or shrinking font size&quot;). The field description advises about 32 characters for two lines on a phone.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>Heading and Description each say &quot;Admin can change text color&quot;, which could mean one colour for both or one each. The design draws both in navy <code>#05083a</code>.</p>
+<p>Proposed reading (Platter): one text colour for the heading and description together, default navy, the same single setting the Hero Banner offers. A second colour is a small addition if TVS want the two to differ.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The background image has no alt-text requirement.</p>
+<p>Proposed reading (Platter): the image is decoration behind real text, so it takes no alt text and is hidden from screen readers; the heading and description carry the message. Text must never be baked into the image.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>Automated impression tracking via <code>raiseEvent</code> has no event name. No impression event appears in any TVS template; only <code>ItemClick</code> and the add-to-cart event do.</p>
+<p>Proposed reading (Platter): not built until TVS name the event and its payload, as for every other module. The module has no clickable element, so it sends no events at all in the meantime.</p></div></section>
+<section id="deviations"><p class="eyebrow">10 — Deviations</p><h2>Deviations</h2><div class="card"><h3 id="impression-tracking-is-not-built">Impression tracking is not built</h3><p><span class="badge missing">Not built</span></p><p>Other requirements asks for automated impression tracking on viewport entry via <code>raiseEvent</code>. No impression event name exists in any TVS template, so building one means inventing an event the handler would ignore. Same position as every other section; it needs the name and payload from TVS (Open comments).</p></div>
+<div class="card"><h3 id="heading-level-size-and-typeface-section-id-and-image-priority-are-merchandiser-settings">Heading level, size and typeface, Section ID and image priority are merchandiser settings</h3><p><span class="badge built">Built</span></p><p>The Admin requirement lists only the heading text and its colour. The module carries the library's shared new-branding heading cluster as every other v2 section does: a heading level (h1 by default, because the Other requirements row makes this heading the page's H1), the v2 size pair (default <code>64px / 40px</code>, the drawn 64 / 40) and the v2 heading font (default Lorimer No 2 Condensed, as drawn). It also carries the shared Section ID and &quot;Prioritise image loading&quot; settings. None of these changes the design at its defaults.</p></div>
+<div class="card"><h3 id="one-text-colour-for-the-heading-and-description">One text colour for the heading and description</h3><p><span class="badge built">Built</span></p><p>The Heading and Description rows each say &quot;Admin can change text color&quot;. The module has one text colour field that sets both, empty meaning the drawn navy <code>#05083a</code> (<code>v2-navy</code>), as proposed in Open comments; the Hero Banner offers the same single setting. Two separate colours are a small addition if TVS want them to differ.</p></div>
+<div class="card"><h3 id="the-background-row-is-four-fields">The Background row is four fields</h3><p><span class="badge built">Built</span></p><p>One Admin row asks for an image with separate desktop and mobile crops, a background colour and a gradient. Those are four independent decisions, so they are four fields: a colour (empty is the drawn off-white <code>#ebe7e6</code>), a custom gradient written as CSS that replaces the colour when set, the desktop image (16:3) and the phone image (5:3, falling back to the desktop image). An image covers the colour and the gradient. This is the same colour and gradient pair Expert Module and Comparison Table offer, without their preset list, as proposed in Open comments.</p></div>
+<div class="card"><h3 id="the-background-image-is-decoration-and-takes-no-alt-text">The background image is decoration and takes no alt text</h3><p><span class="badge built">Built</span></p><p>The image sits behind real text, so it has no alt fields and is hidden from screen readers; the heading and description carry the message. The field descriptions say not to put text in the image.</p></div>
+<div class="card"><h3 id="the-character-ranges-lower-bounds-are-not-enforced">The character ranges' lower bounds are not enforced</h3><p><span class="badge built">Built</span></p><p>The spec gives the heading as 20-50 characters and the description as 60-140. Both upper bounds are enforced as <code>maxLength</code>; neither lower bound is. A minimum surfaces in Amplience as a save error rather than a warning, and a short campaign headline such as &quot;New Drops&quot; is a legitimate heading. The heading stays required; the description stays optional, as the spec marks it.</p></div>
+<div class="card"><h3 id="the-banner-is-the-crop-s-height-and-grows-only-for-longer-copy">The banner is the crop's height, and grows only for longer copy</h3><p><span class="badge built">Built</span></p><p>The module's height is the image crop's: 5:3 below 768px (225px at 375) and 16:3 from 768px (283.5px at 1512), capped at 284px above 1512 so a wide screen does not keep growing an empty band (360px at 1920, 480px at 2560 uncapped). The heading and description are centred in it, and copy that needs more room grows the module, keeping at least 48px above and below the text from 768px and 16px on phones; an image keeps covering it. This is the first reading in Open comments, chosen over the composed Template 3 page's spacing (80px above and below on desktop, 32px on phones), and the cap is Felix's call of 2026-12-16. Side padding is the drawn 48px from 768px and 24px on phones, and the text column is capped at the drawn 858px, so its copy box is 762px wide at 1512 and 327px at 375, as drawn.</p>
+<p>The 5:3 phone box is capped the same way, at the drawn 225px: from 375px up to 767px it stays 225px rather than following 5:3 (460px at 767 around a one-line heading), and copy that needs more room still grows it. Below 375 the box is the 5:3 crop of the narrower screen. The image is then cropped top and bottom on wider phones rather than letterboxed. Felix's call of 2026-12-16.</p></div>
+<div class="card"><h3 id="the-desktop-sizes-and-the-16-3-crop-start-at-768px">The desktop sizes and the 16:3 crop start at 768px</h3><p><span class="badge built">Built</span></p><p>&quot;Below the tablet breakpoint&quot; names no width. The module switches at 768px, the library's <code>md</code> step, as proposed in Open comments: from 768 up the heading is 64px, the description 18px and the crop 16:3. At 768 the design's headline wraps to two lines in the 672px column, so the banner grows to fit its copy (320px) rather than the 144px a 16:3 box would give.</p></div>
+<div class="card"><h3 id="lorimer-and-gotham-render-as-fallbacks-until-tvs-host-them">Lorimer and Gotham render as fallbacks until TVS host them</h3><p><span class="badge built">Built</span></p><p>The heading is drawn in Lorimer No 2 Condensed Semibold and the description in Gotham Medium with −5% tracking. Neither face is served on vitaminshoppe.com, so the heading falls back to Arial Narrow and the description to Lato, and the −5% tracking is not applied. Arial Narrow is much wider than Lorimer: the design's 32-character headline takes two lines at 1512 (one in the frame) and three at 375 (two in the frame), which makes the banner 320px and 260px tall instead of the drawn 284px and 225px. Every other measurement matches the frames: the description box is 762 × 54 at 1512 and 327 × 72 at 375, and the heading-to-description gaps are 16px and 12px.</p></div>
+<div class="card"><h3 id="the-heading-s-1-2-line-height-belongs-to-the-drawn-size-only">The heading's 1.2 line height belongs to the drawn size only</h3><p><span class="badge built">Built</span></p><p>The frames draw the 64 / 40 heading at line-height 1.2, where the shared v2 size list gives that pair 1. A <code>base.css</code> rule keyed on this module's class and the <code>64px / 40px</code> pair sets 1.2 through the internal leading variable, so another size pick keeps its own step's line height (92 / 40 stays 0.8) and a page rule on <code>--plx-line-height--heading</code> still wins.</p></div></section>
+</main>
+</div>
+<script>
+(function () {
+  var burger = document.querySelector(".burger");
+  var sidenav = document.querySelector(".sidenav");
+  var scrim = document.querySelector(".scrim");
+  if (!burger || !sidenav || !scrim) return;
+
+  var setOpen = function (open) {
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
+
+  burger.addEventListener("click", function () {
+    setOpen(!document.body.classList.contains("nav-open"));
+  });
+  scrim.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
+  // An in-page anchor scrolls behind the drawer and a sibling link leaves the
+  // page entirely; neither wants the drawer left standing.
+  sidenav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  // The drawer is a mobile state, so a resize past the breakpoint must clear it
+  // rather than leave <body> locked at overflow: hidden on a desktop layout.
+  addEventListener("resize", function () {
+    if (innerWidth > 980) setOpen(false);
+  });
+})();
+</script>
+<script>(() => {
+  const clamp = (value) => Math.max(0, Math.min(100, value));
+
+  document.querySelectorAll("[data-compare]").forEach((compare) => {
+    const sources = JSON.parse(compare.dataset.compare);
+    const stage = compare.querySelector("[data-stage]");
+    const frame = compare.querySelector("[data-frame]");
+    const design = compare.querySelector("[data-design]");
+    const build = compare.querySelector("[data-build]");
+    const viewButtons = compare.querySelectorAll("[data-view]");
+    const fadeButton = compare.querySelector("[data-fade]");
+    const actualButton = compare.querySelector("[data-actual]");
+
+    /**
+     * The frame is rendered with the taller of the two ratios already measured
+     * at build time. This re-derives it from what actually loaded, so a capture
+     * that has been recaptured since still gets the room it needs rather than
+     * being clipped exactly where the drift is.
+     */
+    const fit = () => {
+      if (!design.naturalWidth || !build.naturalWidth) return;
+      const ratio = Math.max(design.naturalHeight / design.naturalWidth, build.naturalHeight / build.naturalWidth);
+      frame.style.aspectRatio = "1/" + ratio.toFixed(4);
+    };
+    design.addEventListener("load", fit);
+    build.addEventListener("load", fit);
+    fit();
+
+    const show = (view) => {
+      const source = sources[view];
+      if (!source) return;
+      frame.style.aspectRatio = "1/" + source.ratio;
+      design.src = source.design;
+      build.src = source.build;
+      design.alt = "Figma design, " + view;
+      build.alt = "Captured build, " + view;
+      compare.style.setProperty("--compare-width", source.width + "px");
+      viewButtons.forEach((button) => button.classList.toggle("on", button.dataset.view === view));
+
+      // The column, not the stage: 1:1 widens the block past its parent, so
+      // measuring the stage would ask whether the frame fits the space it was
+      // just given. The parent section keeps the column's true width.
+      // A mobile frame fits it either way, so the toggle has nothing to do.
+      actualButton.disabled = source.width <= compare.parentElement.clientWidth;
+      if (actualButton.disabled) {
+        compare.classList.remove("actual");
+        actualButton.classList.remove("on");
+      }
+      fit();
+    };
+
+    let position = 50;
+    const move = (value) => {
+      position = clamp(value);
+      frame.style.setProperty("--p", position);
+      frame.setAttribute("aria-valuenow", Math.round(position));
+    };
+    const moveTo = (clientX) => {
+      const box = frame.getBoundingClientRect();
+      move(((clientX - box.left) / box.width) * 100);
+    };
+
+    let dragging = false;
+    frame.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      frame.setPointerCapture(event.pointerId);
+      moveTo(event.clientX);
+      event.preventDefault();
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (dragging) moveTo(event.clientX);
+    });
+    frame.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+    frame.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+    const STEPS = { ArrowLeft: -2, ArrowRight: 2, PageDown: -10, PageUp: 10 };
+    frame.addEventListener("keydown", (event) => {
+      if (event.key === "Home") move(0);
+      else if (event.key === "End") move(100);
+      else if (STEPS[event.key] !== undefined) move(position + STEPS[event.key]);
+      else return;
+      event.preventDefault();
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!button.disabled) show(button.dataset.view);
+      });
+    });
+    fadeButton.addEventListener("click", () => {
+      fadeButton.classList.toggle("on", frame.classList.toggle("fade"));
+    });
+    actualButton.addEventListener("click", () => {
+      if (!actualButton.disabled) actualButton.classList.toggle("on", compare.classList.toggle("actual"));
+    });
+
+    show(sources.desktop ? "desktop" : "mobile");
+    move(50);
+  });
+})();</script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Sticky Nav Bar (New Branding) — Platter × TVS</title>
+<meta name="description" content="Reference page for the Sticky Nav Bar (New Branding) section: spec, screenshots, fields and sample content." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --page: #f1f1f1;
+  --page-deep: #e7e7e7;
+  --surface: #ffffff;
+  --surface-sub: #f7f7f7;
+  --ink: #303030;
+  --ink-soft: #616161;
+  --ink-faint: #8a8a8a;
+  --rule: #e3e3e3;
+  --rule-strong: #d1d1d1;
+  --brand: #0458AD;
+  --brand-deep: #012169;
+  --brand-tint: #e8f1fa;
+  --brand-line: #c3ddf3;
+  --success: #1A9E48;
+  --success-deep: #0E7A36;
+  --success-tint: #eafbf1;
+  --critical: #EE2737;
+  --critical-tint: #fdeaec;
+  --display: "Lato", sans-serif;
+  --body: "Lato", sans-serif;
+  --mono: "Geist Mono", Consolas, ui-monospace, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.shell { display: flex; min-height: 100vh; }
+.sidenav { width: 244px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--rule); padding: 28px 0 28px 26px; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; background: linear-gradient(180deg, var(--page) 0%, var(--page-deep) 100%); }
+.sidenav .brand { font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
+.sidenav .brand em { font-style: italic; color: var(--brand); }
+.sidenav .brand-sub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 4px 0 24px; }
+.sidenav a { display: flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-decoration: none; padding: 7px 14px 7px 10px; border-radius: 6px 0 0 6px; border-right: 2px solid transparent; }
+.sidenav a .n { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); width: 16px; flex-shrink: 0; }
+.sidenav a:hover { color: var(--ink); background: rgba(4,88,173,0.08); }
+.sidenav .group { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 22px 0 6px; padding-right: 20px; }
+.sidenav a[aria-current] { color: var(--brand-deep); background: rgba(4,88,173,0.10); border-right-color: var(--brand); }
+.sidenav a[aria-current] .n { color: var(--brand); }
+.sidenav a.up { font-weight: 400; font-family: var(--mono); font-size: 11px; margin-top: 10px; }
+.sidenav .foot { margin-top: auto; padding-top: 24px; padding-right: 20px; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.8; }
+
+main { flex: 1; min-width: 0; max-width: 1080px; padding: 0 52px 120px; }
+section { padding-top: 68px; }
+
+/* The drawer. Above 980 the burger and the scrim are simply absent and the
+   sidenav is the sticky column it has always been; below it the same nav slides
+   in over the page. Two states on <body> rather than :target or a checkbox,
+   because a link inside the drawer has to close it and CSS alone cannot. */
+.burger { display: none; position: fixed; top: 12px; left: 12px; z-index: 45; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.12); cursor: pointer; transition: left 220ms ease; }
+.burger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.burger span { position: relative; display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 220ms ease, top 220ms ease; }
+.burger span::before { top: -5px; }
+.burger span::after { top: 5px; }
+body.nav-open .burger span { background: transparent; }
+body.nav-open .burger span::before { top: 0; transform: rotate(45deg); }
+body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
+.scrim { display: none; position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+
+@media (max-width: 980px) {
+  main { padding: 0 20px 80px; }
+  .burger, .scrim { display: block; }
+  .burger { display: flex; }
+  /* 100dvh, not the inherited 100vh: on iOS the toolbar covers the last ~60px,
+     which is where the switcher's tail and the gallery link sit. */
+  .sidenav { position: fixed; top: 0; left: 0; z-index: 40; width: 280px; max-width: 86vw; height: 100dvh; padding-right: 12px; transform: translateX(-100%); transition: transform 220ms ease; box-shadow: 0 0 40px rgba(0,0,0,0.25); }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .sidenav { transform: none; }
+  body.nav-open .scrim { opacity: 1; pointer-events: auto; }
+  /* Clear of the drawer's own edge, so the close affordance is never under it. */
+  body.nav-open .burger { left: min(292px, calc(86vw + 12px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav, .scrim, .burger, .burger span::before, .burger span::after { transition: none; }
+}
+
+h1 { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.05; letter-spacing: -0.028em; }
+h2 { font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -0.022em; line-height: 1.15; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+p { color: var(--ink-soft); max-width: 74ch; }
+p + p { margin-top: 12px; }
+p strong { color: var(--ink); font-weight: 700; }
+ul, ol { color: var(--ink-soft); max-width: 74ch; padding-left: 22px; margin-top: 10px; }
+li + li { margin-top: 6px; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-sub); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+a { color: var(--brand); }
+blockquote { border-left: 3px solid var(--brand-line); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--brand); font-weight: 600; margin-bottom: 12px; }
+.lede { font-size: 17px; line-height: 1.62; color: var(--ink-soft); max-width: 68ch; margin-top: 16px; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 18px 20px; margin-top: 14px; }
+.card h3 { margin-top: 0; }
+.badge { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.badge.built { background: var(--success-tint); color: var(--success-deep); }
+.badge.missing { background: var(--critical-tint); color: var(--critical); }
+.badge.corrected { background: var(--brand-tint); color: var(--brand-deep); }
+.badge.open { background: var(--critical-tint); color: var(--critical); }
+.badge.closed { background: var(--success-tint); color: var(--success-deep); }
+
+.scroll { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--surface); }
+th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--surface-sub); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 600; }
+td.req { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+
+.compare { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 16px; }
+.compare-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--rule); background: var(--surface-sub); }
+.compare-bar button { font-family: var(--mono); font-size: 11px; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+.compare-bar button:hover:not(:disabled) { background: var(--page); }
+.compare-bar button.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.compare-bar button:disabled { opacity: 0.38; cursor: not-allowed; }
+.compare-bar .rule { width: 1px; height: 20px; background: var(--rule-strong); margin: 0 4px; }
+.compare-bar .hint { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-left: auto; }
+
+/* Sidenav plus main's two gutters — what 1:1 has to escape to reach 1512px.
+   The +2px is the block's own border, which box-sizing would otherwise take
+   out of the frame's width and leave it scrolling by two pixels. */
+.compare.actual { width: min(calc(100vw - 348px), calc(var(--compare-width) + 2px)); max-width: none; }
+.compare.actual .compare-stage { overflow-x: auto; }
+.compare.actual .compare-frame { width: var(--compare-width); max-width: none; margin: 0; }
+.compare-frame { position: relative; width: 100%; max-width: var(--compare-width); margin: 0 auto; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.compare-frame:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.compare-frame img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.compare-build { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+.compare-frame.fade .compare-build { clip-path: none; opacity: calc((100 - var(--p)) / 100); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.compare-grip { position: absolute; top: 50%; left: calc(var(--p) * 1%); transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); pointer-events: none; }
+.compare-frame.fade .compare-line, .compare-frame.fade .compare-grip { display: none; }
+.compare-tag { position: absolute; top: 10px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; pointer-events: none; }
+.compare-tag.design { left: 10px; background: var(--brand-deep); }
+.compare-tag.build { right: 10px; background: var(--success-deep); }
+/* Must follow the base rule, not sit with the other 980px overrides above it:
+   same specificity, so source order decides. Below 980 the sidenav is out of
+   the flow and main's gutters are 20px. */
+@media (max-width: 980px) { .compare.actual { width: min(calc(100vw - 40px), calc(var(--compare-width) + 2px)); } }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 16px; }
+.shots figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.shots figcaption { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.shots img { display: block; width: 100%; height: auto; }
+
+.pending { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+</style>
+</head>
+<body>
+<button class="burger" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Sections menu"><span></span></button>
+<div class="scrim"></div>
+<div class="shell">
+<nav class="sidenav" id="sidenav">
+  <div class="brand">Platter <em>×</em> TVS</div>
+  <div class="brand-sub">sticky-nav-bar-v2</div>
+  <a href="#screenshots"><span class="n">01</span>Screenshots</a>
+  <a href="#fields"><span class="n">02</span>Fields</a>
+  <a href="#sample"><span class="n">03</span>Sample content</a>
+  <a href="#design-reference"><span class="n">04</span>Design reference</a>
+  <a href="#user-requirement"><span class="n">05</span>User requirement</a>
+  <a href="#admin-requirement"><span class="n">06</span>Admin requirement</a>
+  <a href="#other-requirements"><span class="n">07</span>Other requirements</a>
+  <a href="#open-comments"><span class="n">08</span>Open comments</a>
+  <a href="#deviations"><span class="n">09</span>Deviations</a>
+  <div class="group">All sections</div>
+  <a href="../benefits-highlights/"><span class="n">01</span>Benefits Highlight</a>
+  <a href="../benefits-highlights-v2/"><span class="n">02</span>Benefits Highlight (New Branding)</a>
+  <a href="../bundle-module/"><span class="n">03</span>Static Bundle</a>
+  <a href="../buy-box/"><span class="n">04</span>Main Buy Box and Sticky CTA Bar</a>
+  <a href="../collection-hero/"><span class="n">05</span>Collection Hero</a>
+  <a href="../comparison-table/"><span class="n">06</span>Comparison Table</a>
+  <a href="../comparison-table-v2/"><span class="n">07</span>Comparison Table (New Branding)</a>
+  <a href="../countdown-timer/"><span class="n">08</span>Countdown Timer</a>
+  <a href="../expert-module/"><span class="n">09</span>Expert Module</a>
+  <a href="../expert-module-v2/"><span class="n">10</span>Expert Module (New Branding)</a>
+  <a href="../faq/"><span class="n">11</span>Frequently Asked Question</a>
+  <a href="../faq-v2/"><span class="n">12</span>Frequently Asked Question (New Branding)</a>
+  <a href="../feature-tiles/"><span class="n">13</span>Feature Tiles</a>
+  <a href="../feature-tiles-v2/"><span class="n">14</span>Feature Tiles (New Branding)</a>
+  <a href="../global-seo/"><span class="n">15</span>&quot;FSD: Global SEO Rule&quot;</a>
+  <a href="../hero-banner/"><span class="n">16</span>Hero Banner</a>
+  <a href="../hero-banner-v2/"><span class="n">17</span>Hero Banner (New Branding)</a>
+  <a href="../marquee-bar/"><span class="n">18</span>Marquee Bar</a>
+  <a href="../marquee-bar-v2/"><span class="n">19</span>Marquee Bar (New Branding)</a>
+  <a href="../product-carousel/"><span class="n">20</span>Product Carousel</a>
+  <a href="../product-grid/"><span class="n">21</span>Product Grid</a>
+  <a href="../product-spotlight/"><span class="n">22</span>Product Spotlight</a>
+  <a href="../results-timeline/"><span class="n">23</span>Results Timeline</a>
+  <a href="../shop-by-goal/"><span class="n">24</span>Shop By Goal</a>
+  <a href="../shop-by-goal-v2/"><span class="n">25</span>Shop By Goal (New Branding)</a>
+  <a href="../slim-hero-banner-a/"><span class="n">26</span>Slim Hero Banner A</a>
+  <a href="../slim-hero-banner-a-v2/"><span class="n">27</span>Slim Hero Banner A (New Branding)</a>
+  <a href="../stat-highlights/"><span class="n">28</span>Stat Highlights</a>
+  <a href="../stat-highlights-v2/"><span class="n">29</span>Stat Highlights (New Branding)</a>
+  <a href="../sticky-nav-bar/"><span class="n">30</span>Sticky Nav Bar</a>
+  <a href="../sticky-nav-bar-v2/" aria-current="page"><span class="n">31</span>Sticky Nav Bar (New Branding)</a>
+  <a href="../testimonials/"><span class="n">32</span>Testimonials</a>
+  <a href="../testimonials-v2/"><span class="n">33</span>Testimonials (New Branding)</a>
+  <a href="../ugc-video-slider/"><span class="n">34</span>Shoppable UGC Module</a>
+  <a href="../video-banner/"><span class="n">35</span>Video Banner</a>
+  <a href="../video-banner-v2/"><span class="n">36</span>Video Banner (New Branding)</a>
+  <a class="up" href="../">&#8592; screenshots index</a>
+  <div class="foot">generated by pnpm build<br />spec transcribed 2026-08-06</div>
+</nav>
+<main>
+<header class="hero" style="padding-top:60px">
+  <p class="eyebrow">Platter component</p>
+  <h1>Sticky Nav Bar (New Branding)</h1>
+  <p class="lede"><strong>New-branding copy.</strong> This section is a copy of <code>sections/sticky-nav-bar</code>, made 2026-12-15 for the TVS rebranding (v2). The spec below is the original's, copied unchanged, and still governs every field and behaviour. Every name derived from this copy's slug says <code>sticky-nav-bar-v2</code>, and <code>_figma-desktop.jpg</code> / <code>_figma-mobile.jpg</code> are exported from the new-branding frames <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21257-36424" target="_blank" rel="noopener"><code>21257:36424</code></a> and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21257-36444" target="_blank" rel="noopener"><code>21257:36444</code></a> — the &quot;Sticky Anchor Navigation&quot; section <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402761" target="_blank" rel="noopener"><code>18227:402761</code></a> on the Template 1 Designs page, whose frames replaced the original's <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402720" target="_blank" rel="noopener"><code>18227:402720</code></a> / <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402739" target="_blank" rel="noopener"><code>18227:402739</code></a>. Template A's composition (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18099-199112" target="_blank" rel="noopener"><code>18099:199112</code></a> / <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18099-193603" target="_blank" rel="noopener"><code>18099:193603</code></a>) draws the same bar. The original's own frame ids are in the Design reference below. What the restyle changed is recorded under Deviations, after the original's own.</p>
+  <p class="lede">Spec: <a href="https://getplatter.atlassian.net/wiki/spaces/TVS/pages/894042113/FSD+Sticky+Navigation" target="_blank" rel="noopener">https://getplatter.atlassian.net/wiki/spaces/TVS/pages/894042113/FSD+Sticky+Navigation</a></p>
+  <p class="lede">Figma: <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback" target="_blank" rel="noopener">The Vitamin Shoppe External Consolidated Feedback</a></p>
+</header>
+
+<section id="screenshots"><p class="eyebrow">02 — Screenshots</p><h2>How it renders</h2>
+<p>Wipe the handle across the design to find where the build drifts from it. The Figma frame and the capture are exported at the same width, so anything that moves under the handle is a real difference. Every width is below as a plain capture.</p>
+<div class="compare" style="--compare-width:1512px" data-compare="{&quot;desktop&quot;:{&quot;design&quot;:&quot;./figma-desktop.jpg&quot;,&quot;build&quot;:&quot;./desktop-1512.png&quot;,&quot;width&quot;:1512,&quot;ratio&quot;:0.0344},&quot;mobile&quot;:{&quot;design&quot;:&quot;./figma-mobile.jpg&quot;,&quot;build&quot;:&quot;./mobile-375.png&quot;,&quot;width&quot;:375,&quot;ratio&quot;:0.1387}}">
+  <div class="compare-bar"><button type="button" data-view="desktop" class="on">Desktop</button><button type="button" data-view="mobile">Mobile</button><span class="rule"></span>
+    <button type="button" data-fade>Fade</button><button type="button" data-actual>1:1</button>
+    <span class="hint">drag to wipe · arrow keys to nudge</span></div>
+  <div class="compare-stage" data-stage>
+    <div class="compare-frame" data-frame style="--p:50;aspect-ratio:1/0.0344" role="slider" tabindex="0"
+      aria-label="Figma design against the captured build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img data-design loading="lazy" src="./figma-desktop.jpg" alt="Figma design, desktop" />
+      <div class="compare-build"><img data-build loading="lazy" src="./desktop-1512.png" alt="Captured build, desktop" /></div>
+      <div class="compare-line"></div><div class="compare-grip">&#8646;</div>
+      <span class="compare-tag design">Figma</span><span class="compare-tag build">Build</span>
+    </div>
+  </div>
+</div>
+<div class="shots"><figure><figcaption>desktop — 1512px</figcaption>
+<img src="./desktop-1512.png" alt="sticky-nav-bar-v2 rendered at 1512px" loading="lazy" /></figure>
+<figure><figcaption>mobile — 375px</figcaption>
+<img src="./mobile-375.png" alt="sticky-nav-bar-v2 rendered at 375px" loading="lazy" /></figure>
+<figure><figcaption>tablet — 768px</figcaption>
+<img src="./tablet-768.png" alt="sticky-nav-bar-v2 rendered at 768px" loading="lazy" /></figure>
+<figure><figcaption>wide — 1920px</figcaption>
+<img src="./wide-1920.png" alt="sticky-nav-bar-v2 rendered at 1920px" loading="lazy" /></figure></div></section>
+<section id="fields"><p class="eyebrow">03 — Fields</p><h2>What a merchandiser fills in</h2>
+<p>Generated from <code>_schema.ts</code>, in the order Amplience shows them.</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th></th><th>Constraints</th><th>Description</th></tr></thead>
+<tbody><tr><td><code>links</code><br /><strong>Anchor links</strong></td>
+<td>array</td>
+<td class="req">required</td>
+<td></td>
+<td>Between two and four links, shown left to right in the order you list them here. Drag a row to reorder it. The order in this list is the order on the bar, and it should match the order the sections appear down the page or the underline will appear to jump backwards as a shopper scrolls.</td></tr><tr><td><code>sectionId</code><br /><strong>Section ID</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 50<br /><code>^[a-z][a-z0-9-]*$</code></td>
+<td>A name for this specific nav bar, used for two things. A link anywhere on the site can jump straight to it by ending the URL with # and this name, e.g. #shop-nav. Page-level CSS can also target this one nav bar rather than every sticky nav. Use lowercase letters, numbers and hyphens, start with a letter, and make it unique on the page — two modules sharing an ID will break the jump link. Leave empty if you need neither. This is a different field from the Section IDs you point the links above at — those belong to the modules further down the page.</td></tr></tbody></table></div></section>
+<section id="sample"><p class="eyebrow">04 — Sample content</p><h2>A filled-in example</h2>
+<p>From <code>_content.json</code>. This is what the screenshots above are rendering.</p>
+<pre>{
+  &quot;links&quot;: [
+    {
+      &quot;label&quot;: &quot;BodyTech Elite&quot;,
+      &quot;url&quot;: &quot;#bodytech-elite-v2&quot;
+    },
+    {
+      &quot;label&quot;: &quot;MuscleTech&quot;,
+      &quot;url&quot;: &quot;#muscletech-v2&quot;
+    },
+    {
+      &quot;label&quot;: &quot;INFINIS&quot;,
+      &quot;url&quot;: &quot;#infinis-v2&quot;
+    }
+  ],
+  &quot;sectionId&quot;: &quot;brand-nav-v2&quot;
+}</pre></section>
+<section id="design-reference"><p class="eyebrow">05 — Design reference</p><h2>Design reference</h2><p>The Confluence page embeds screenshots rather than linking frames. <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402761" target="_blank" rel="noopener"><code>18227:402761</code></a> is the section holding both breakpoints; the two frames inside it are the authority for measurements.</p>
+<div class="scroll"><table><thead><tr><th>Breakpoint</th><th>Frame</th></tr></thead><tbody><tr><td>Desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402720" target="_blank" rel="noopener"><code>18227:402720</code></a> — 1512 × 52</td></tr><tr><td>Mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402739" target="_blank" rel="noopener"><code>18227:402739</code></a> — 375 × 52</td></tr></tbody></table></div>
+<p>A white bar with a drop shadow carrying a centred row of text links, the active one underlined. The bar is 52px at both breakpoints and full-bleed at both — the rounded, inset card the Confluence mobile screenshot appears to show is the screenshot's own framing, not the design.</p>
+<p>Both frames also contain a hidden <code>right side</code> group holding a product image, heading, variant and a button. It is hidden in both, so it is not part of this component; it looks like a sticky add-to-cart variant of the same bar and is worth raising before someone builds it twice.</p></section>
+<section id="user-requirement"><p class="eyebrow">06 — User requirement</p><h2>User requirement</h2><ol><li>User can click any anchor link to auto-scroll to the corresponding section.</li><li>User can access the nav at any scroll depth — it becomes sticky after the user scrolls past it.</li><li>User can see which section is currently active.</li></ol></section>
+<section id="admin-requirement"><p class="eyebrow">07 — Admin requirement</p><h2>Admin requirement</h2><div class="scroll"><table><thead><tr><th>Content type</th><th>Functional requirement</th><th>Asset / copy requirement</th><th>Responsive &amp; content behavior</th></tr></thead><tbody><tr><td><strong>Anchor Link</strong> (Required, x2-4)</td><td>Admin can add/remove anchor links. Each link includes: Name; Anchor target section (Use the mapping section ID).</td><td></td><td>On narrower breakpoints, when users can't see all links, it scrolls horizontally.</td></tr><tr><td><strong>Active-State Indicator</strong></td><td>Component highlights the anchor link matching the section currently in view.</td><td>–</td><td>–</td></tr><tr><td><strong>Global Sticky Header Override</strong> (Optional)</td><td>Admin can override the global sticky header via a &quot;Disable global sticky header&quot; checkbox setting. When checked, only the Sticky Anchor Navigation becomes sticky on scroll – the global site header does not. When unchecked, the Sticky Anchor Navigation will be attached underneath the global site header.</td><td>–</td><td></td></tr></tbody></table></div></section>
+<section id="other-requirements"><p class="eyebrow">08 — Other requirements</p><h2>Other requirements</h2><ol><li>Follows <a href="https://getplatter.atlassian.net/wiki/spaces/TVS/pages/889683969">FSD: Global SEO Rule</a>.</li><li><strong>Analytics:</strong> component supports automated impression tracking (viewport entry) and click tracking via the standard <code>raiseEvent</code> handler.</li></ol></section>
+<section id="open-comments"><p class="eyebrow">09 — Open comments</p><h2>Open comments</h2><div class="card"><h3 id="felix-tellmann-resolved-2026-08-11">Felix Tellmann — resolved 2026-08-11</h3><p><span class="badge closed">resolved 2026-08-11</span></p><blockquote><p>How does a Platter component disable the global sticky header? The header is TVS's own Angular chrome, outside anything we render, and nothing in the TVS-Common surface or the ten downloaded TVS templates exposes a hook for it. We need either the class or attribute to set, or confirmation that a scoped CSS override from inside the landing page is the sanctioned approach.</p></blockquote>
+<p>Resolved by descoping rather than by an answer: the setting is removed, so no sanctioned mechanism is needed. See the <em>Disable global sticky header — descoped</em> deviation.</p>
+<p>The band height was never part of this question. The section measures whatever TVS has parked at the top rather than assuming a number, so the mobile height, a promo strip above the header and a future redesign all resolve themselves.</p></div>
+<div class="card"><h3 id="the-new-branding-look-has-no-fsd-of-its-own-unanswered-2026-12-15">The new-branding look has no FSD of its own — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The new-branding frames (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21257-36424" target="_blank" rel="noopener"><code>21257:36424</code></a>, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21257-36444" target="_blank" rel="noopener"><code>21257:36444</code></a>) restyle this module, but no FSD was written for the new look. This copy therefore keeps the original spec above for every field and behaviour, and takes colour and type from the frames alone. No field changed; only the link description now says the underline is lime. The Components page draws the same bar with a lavender <code>#898ec6</code> line (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20253-25132" target="_blank" rel="noopener"><code>20253:25132</code></a>) where the Designs page and Template A draw lime; this copy follows the Designs page. If the client means the new look to change anything beyond colour and type, it needs saying, since nothing here would show it.</p></div></section>
+<section id="deviations"><p class="eyebrow">10 — Deviations</p><h2>Deviations</h2><p>Recorded so the gaps are visible rather than forgotten.</p>
+<div class="card"><h3 id="anchor-target-is-a-link-field-not-a-section-id-picker">Anchor target is a link field, not a section-ID picker</h3><p><span class="badge built">Built</span> <code>ctaLabel</code> + <code>ctaUrl</code> per row</p><p>The spec's second sub-field is &quot;Anchor target section (Use the mapping section ID)&quot;. We ship a general link field instead, so a row is <code>ctaLabel</code> + <code>ctaUrl</code> and an on-page target is written as <code>#&lt;section id&gt;</code>. This is a superset of the spec — every value the spec describes is still expressible — and it buys two things. <strong>The field names match every other CTA in the library</strong>, so a merchandiser filling a nav row is filling the same two boxes they fill in the hero and the expert module rather than learning a third vocabulary. And a nav that needs one off-page destination among its on-page ones does not need a schema change to get it.</p>
+<p>The cost is that a merchandiser can enter a link the active-state indicator cannot track. That is stated in the field's own description: only <code>#</code> links are eligible for the underline, and anything else still navigates but never highlights.</p></div>
+<div class="card"><h3 id="anchor-link-count-is-enforced-at-2-4">Anchor-link count is enforced at 2-4</h3><p><span class="badge built">Built</span> <code>minItems: 2</code>, <code>maxItems: 4</code></p><p>Straight from the spec's &quot;Required, x2-4&quot;. Worth naming because it is enforced by the CMS rather than by the template: the form refuses to save one link or five, so the markup never has to handle those cases.</p></div>
+<div class="card"><h3 id="disable-global-sticky-header-descoped">Disable global sticky header — descoped</h3><p><span class="badge missing">Not built</span></p><p>The Admin requirement's third row asks for a checkbox that unpins TVS's global site header, leaving only this nav sticky. <strong>Descoped on the client's instruction 2026-08-11.</strong> The field is removed from the schema and the CSS that unpinned their header is removed with it, so nothing this section ships reaches outside its own markup.</p>
+<p>It was built and it worked against a stand-in, but it was never watched against TVS's real header on a landing page, and whether a Platter component may reach out and restyle their Angular chrome at all was still an open question with them. Removing it closes that question rather than shipping something nobody had sanctioned.</p>
+<p><strong>What remains is the unchecked behaviour, which is the one that matters:</strong> the nav parks below whatever TVS has at the top of the viewport, measured at run time — see <em>The parking offset is measured, not assumed</em>. That needs nothing from TVS and is unaffected by this removal.</p></div>
+<div class="card"><h3 id="sticky-is-position-fixed-not-position-sticky">Sticky is <code>position: fixed</code>, not <code>position: sticky</code></h3><p><span class="badge built">Built</span> a placeholder holds the vacated height</p><p>A sticky element only sticks within its own containing block, and Amplience wraps every content item in a <code>&lt;tvs-cms-component&gt;</code> whose height is exactly this section's height. <code>position: sticky</code> would therefore unstick on the same frame it started sticking. The bar is switched to <code>position: fixed</code> instead, and an outer element holds its height open so the page below does not jump up by the bar's height at the moment it detaches. Verified in Chrome at 1280×760 and 375×700: the bar detaches at the right scroll position and the content below it does not shift.</p>
+<p>How far below the top of the viewport it parks is one variable, <code>--plx-sticky-nav--offset</code>, read by both the CSS and the scroll maths so they cannot disagree. It is <strong>measured from TVS's header at run time</strong> rather than fixed at a number — see <em>The parking offset is measured, not assumed</em> below. The 80px in the stylesheet is only the fallback for the frames before Alpine runs.</p></div>
+<div class="card"><h3 id="the-parking-offset-is-measured-not-assumed">The parking offset is measured, not assumed</h3><p><span class="badge built">Built</span> replaces the hard-coded 80px, 2026-08-10</p><p>The first implementation hard-coded 80px, measured once on qa1. That is wrong in four ordinary situations, none of which announce themselves: TVS's header does not pin until their own scroll handler fires, so before that there is nothing to clear and the bar hovered 80px below a header that had scrolled away; the mobile band height was never confirmed and is not obliged to match desktop; a promo or alert strip above the header changes the total; and the older production <code>header.victory-header</code> does not pin at all, where the correct offset is 0.</p>
+<p>The section now measures. <code>headerBottom()</code> resolves TVS's header — trying <code>.header-root__stack</code> and <code>header.victory-header</code>, the same two selectors the unpin override targets — and returns its <code>getBoundingClientRect().bottom</code>, but only where the element actually computes to <code>position: fixed</code> or <code>sticky</code>, is parked against the top edge, and is shorter than 40% of the viewport. A static, scrolled-away or full-screen element measures 0, which is the right answer: park at the very top. Where neither selector matches, <code>probeBottom()</code> asks <code>elementsFromPoint</code> what is at the top edge instead and takes the lowest bottom among whatever is pinned there, so a renamed header, or a promo bar that outlives one, still parks the nav correctly instead of silently reverting to a stale constant. Our own bar and its ancestors are excluded from that probe — without that filter a bar parked at 0 would measure itself, push itself down, stop intersecting the probe point and oscillate.</p>
+<p><strong>It is measured on scroll, and it has to be.</strong> This is the section's only scroll listener and the one place its observer-driven design does not reach: TVS pins their header from their own scroll handler, so there is no event of ours and no attribute of theirs we can rely on. The listener is rAF-throttled and gated on the value actually changing, which in practice is twice a page — 0 to 80 when they pin, back when they unpin — so the observer rebuild it triggers is rare rather than per-frame. Reading the live rectangle rather than watching for their <code>--pinned</code> class is deliberate: it works the same whether they pin with a class, an inline style, a transform, or switch to plain <code>position: sticky</code> later.</p>
+<p>Two things switch the measurement off entirely, both by design. A page or <code>#sectionId</code> rule that declares <code>--plx-sticky-nav--offset</code> wins outright — the section checks for a declared value first, which works precisely because the public token is declared nowhere. And the <em>Disable global sticky header</em> checkbox skips it, because the CSS already forces the offset to 0 and unpins their header; a measured inline value would otherwise fight that rule for the top slot.</p>
+<p>Verified in Chrome at 1512 wide against a preview stand-in that pins from a scroll handler under TVS's own class name. With the header pinned the bar's top edge equals the header's bottom edge exactly; unpinned, removed from the DOM entirely, or with the checkbox set, the offset resolves to 0 and the bar parks at the top; with a page rule declaring 140px the section writes nothing and the bar parks at 140.</p></div>
+<div class="card"><h3 id="anchors-read-url-and-the-scroll-is-a-raf-loop">Anchors read <code>url</code>, and the scroll is a rAF loop</h3><p><span class="badge corrected">Corrected</span>  2026-08-10 — both links and active state were inert</p><p><code>anchor()</code> read <code>item.ctaUrl</code>. The schema's repeater item fields are <code>label</code> and <code>url</code>, so it read an absent key on every row, every anchor computed to <code>null</code>, and <code>resolveTargets()</code> produced an array of nulls. Two visible symptoms, one cause: <code>go()</code> returned early on every click so no link scrolled anywhere, and <code>pickActive()</code> found no targets so the active underline never appeared. The MutationObserver never ran either — <code>pending()</code> is false when no row has an anchor, so it correctly concluded there was nothing to wait for.</p>
+<p>Worth naming because nothing caught it. <code>check-references.js</code> cross-checks <code>$data.field</code> against the schema at the top level; these are fields <em>inside</em> a repeater item, which it does not reach. The preview rendered perfectly — correct <code>href</code>s, correct labels — because the markup binds <code>link.url</code> directly and only the JS lookup was wrong.</p>
+<p>The scroll itself was also inert, but only on a real LP. <code>go()</code> used <code>scrollTo({ behavior: 'smooth' })</code>, which <a href="../../scopes/anchor.js"><code>scopes/anchor.js</code></a> records as dead on TVS's pages — measured on qa1 the same day, their scroll handling cancels the browser animation on its first frame and leaves <code>scrollY</code> untouched for its whole duration. <code>glide()</code> now runs the same rAF loop of instant writes, with the same 500ms ease, as the canonical anchor scope. That scope is still not used here for the reason it states: this scroll subtracts the bar's own height as measured at the click. The destination is recomputed each frame rather than fixed at the click, because a click from the top of the page arrives after TVS pin their header, which moves the target by the header's height mid-flight.</p>
+<p><code>reveal()</code> keeps <code>behavior: 'smooth'</code> — it scrolls the link strip, an element, not the window, and the measurement above was of window scrolling.</p></div>
+<div class="card"><h3 id="active-state-uses-two-intersectionobservers-and-a-mutationobserver">Active state uses two IntersectionObservers and a MutationObserver</h3><p><span class="badge built">Built</span> no scroll listener drives the active link</p><p>The three are <code>watchStick</code>, <code>watchSections</code> and <code>watchIds</code> in the section scope. <code>watchStick</code> asks one question only — has the placeholder top edge passed the parking line — and is what flips <code>stuck</code>; it has nothing to do with the active link. <code>watchSections</code> is the pair of IntersectionObservers described below, and <code>pickActive</code> is the function that answers &quot;which section&quot; from the rectangles. <code>watchIds</code> is the MutationObserver.</p>
+<p>The observers are triggers only; which section is current is then computed from the targets' rectangles. Reading the observer entries directly is the obvious implementation and is wrong twice over — a section stops intersecting while it is still the one in view, and in the gap between two modules nothing intersects at all, so the indicator sticks on whichever section left last.</p>
+<p>Two root shapes are needed because each has a blind spot the other covers. A 1px band directly under the bar fires as a section's top crosses the line, which a half-open root misses because the section is still below it. A half-open root fires when a scroll jump lands with nothing in the band at either end, which is every jump straight back to the top of the page.</p>
+<p><strong>The MutationObserver is not defensive.</strong> Every Platter section sets its own id from <code>:id=&quot;$data.sectionId&quot;</code>, so the elements these links point at are still id-less when this section initialises, and an observer built at that moment would observe nothing at all. It watches for ids appearing and disconnects itself once every anchor has resolved.</p></div>
+<div class="card"><h3 id="indicator-is-a-pseudo-element-and-hover-is-ours">Indicator is a pseudo-element, and hover is ours</h3><p><span class="badge built">Built</span> visually identical to Figma's border, plus a hover Figma lacks</p><p>Figma draws the active indicator as a 4px bottom border on the link (<code>sections/background-accent</code>, <code>#41b6e6</code> — deliberately the lighter blue, not brand blue). We draw it as a pseudo-element instead. A real <code>border-bottom</code> sits inside the box, so on a 52px link with centred text the type would jump 2px upwards on whichever link happened to be active; the pseudo-element is pixel-wise the same line and moves nothing.</p>
+<p>Hover is not in Figma at all. Showing the indicator at full strength on hover would make every link a shopper passes over look like the one they are on, so hover draws it at half opacity and the active link stays at full. Focus-visible is also ours, and takes the navy ink rather than the indicator blue — <code>#41b6e6</code> is too light to hold 3:1 against a white bar.</p>
+<p>On this copy the line is the new branding's lime <code>#dce56e</code>, not <code>#41b6e6</code>, and the focus ring is the new navy <code>#05083a</code>; the pseudo-element, the half-opacity hover and the reasoning are unchanged. The lime's contrast is its own deviation, <em>The lime indicator is below 3:1 against the white bar</em>, below.</p></div>
+<div class="card"><h3 id="values-re-synced-against-figma-2026-08-06">Values re-synced against Figma 2026-08-06</h3><p><span class="badge corrected">Corrected</span>  2026-08-06 — first build's type and spacing were estimates</p><p>The section was first built from the Confluence screenshots before Figma access was available, and the estimates were mostly wrong. Corrected against <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402720" target="_blank" rel="noopener"><code>18227:402720</code></a> and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=18227-402739" target="_blank" rel="noopener"><code>18227:402739</code></a>: bar height 83px to <strong>52px</strong>, type 16/14px to <strong>18/16px</strong> at line-height <strong>1.5</strong>, gaps 40/24px to <strong>32px at both</strong>, indicator 3px <code>#0458ad</code> to <strong>4px <code>#41b6e6</code></strong>, shadow <code>0 2px 8px rgb(0 0 0 / 8%)</code> to <strong><code>0 3px 4px rgb(0 0 0 / 17%)</code></strong>. Horizontal padding, 48px desktop and 16px mobile, was already right.</p>
+<p>Every one of those is now verified by measuring the rendered page rather than by eye. One of them was not a value at all: the bar measured 84px against Figma's 52px because Tailwind's preflight is disabled, so the UA's 16px block margin on <code>&lt;ul&gt;</code> survives. <code>p-0</code> does not remove it — <code>m-0</code> does.</p>
+<p>On this copy the new-branding frames keep every one of those dimensions — the 52px bar, 18/16px at 1.5, the 32px gap, the 4px line, the shadow and the 48/16px padding — and change the line to <code>#dce56e</code> and the type to Gotham Medium; see <em>The new branding's navy, lime and Gotham replace the drawn colours and type</em>.</p></div>
+<div class="card"><h3 id="the-nav-s-accessible-name-is-fixed-not-a-field">The nav's accessible name is fixed, not a field</h3><p><span class="badge built">Built</span> <code>aria-label=&quot;Section navigation&quot;</code></p><p>A <code>&lt;nav&gt;</code> needs an accessible name, and the FSD provides no field for one. Rather than add a field a merchandiser would have to think about for no visible result, the name is fixed. The cost is that two sticky navs on one page would share a name; the component is specified as the page's single anchor nav, so that is a deliberate trade rather than an oversight.</p>
+<p>On this copy the showcase page is the one place that breaks the assumption: it carries the original's bar and this one. See <em>The showcase page carries two sticky navs</em>.</p></div>
+<div class="card"><h3 id="schema-is-hand-written-json-not-schema-ts">Schema is hand-written JSON, not <code>_schema.ts</code></h3><p><span class="badge corrected">Corrected</span>  2026-08-06 — the factory grew a repeater, and the port is done</p><p>The original entry read:</p>
+<blockquote><p><strong>Status:</strong> Not built — blocked on the factory  The repo migrated section schemas to a typed factory (<code>schema/section.ts</code>), and <code>sections/CLAUDE.md</code> now names <code>_schema.json</code> as generated. This section cannot follow: <code>schema/types.ts</code> declares <code>Field = StringField | BooleanField</code>, so there is no way to express an array of objects, which is the whole shape of <code>links</code>.  As of <code>77f6904</code> the other two sections have ported and this is the last one on the hand-written path, so the build warns on it every run. The JSON is valid and the warning is accurate — it is a real gap, not noise. Closing it needs an <code>ArrayField</code> in the factory whose <code>items</code> is itself a <code>Fields</code> record, so a row can carry <code>ctaLabel</code> and <code>ctaUrl</code> from the shared vocabulary rather than redeclaring them, plus <code>minItems</code>/<code>maxItems</code> for the spec's &quot;Required, x2-4&quot;. That belongs to whoever owns the factory, not to this section.</p></blockquote>
+<p><code>schema/types.ts</code> gained <code>RepeaterField</code> and <code>ObjectField</code> — an array field whose <code>items</code> is itself a nested <code>Fields</code> record — and <code>sections/sticky-nav-bar/_schema.ts</code> now composes it: <code>links</code> is authored as an inline <code>RepeaterField</code> (<code>minItems: 2</code>, <code>maxItems: 4</code>) and its row is an inline <code>ObjectField</code> carrying <code>ctaLabel</code> and <code>ctaUrl</code> from the shared vocabulary rather than redeclaring them. Both of those two factories were widened from <code>ProseOverride</code> to also accept <code>minLength</code>/<code>maxLength</code> — a legitimate per-context override, since <code>ctaLabel</code> needs <code>maxLength: 24</code> here (four links have to fit across the bar) against the factory's default of 30, and both need <code>minLength: 1</code>. No other factory was widened. <code>required</code> on the two sub-fields is applied by spreading each factory's return with <code>required: true</code> rather than widening the override type further, since <code>ProseOverride</code> deliberately excludes <code>required</code>.</p>
+<p><code>pnpm build:fast</code> now reports zero hand-written-JSON warnings, and the round trip (<code>scripts/schema.test.js</code>, <code>MIGRATED</code> now includes <code>sticky-nav-bar</code>) is deep-equal against the committed <code>_schema.json</code>. The only diff <code>_schema.ts</code> produced is a key reorder inside <code>items</code> — <code>required</code> before <code>propertyOrder</code>, the generator's order rather than the hand-written one — plus the usual array re-wrap <code>JSON.stringify</code> does everywhere else. Both are semantic no-ops; deep equality was the bar, not byte identity.</p></div>
+<div class="card"><h3 id="analytics-impression-viewport-entry">Analytics — impression (viewport entry)</h3><p><span class="badge missing">Not built</span></p><p>Same position as every other section. No impression event name appears anywhere in the ten downloaded TVS templates — only <code>ItemClick</code> and the ATC event — so building one means inventing a name TVS's handler would ignore. Needs the event name and payload from TVS.</p></div>
+<div class="card"><h3 id="structured-data-per-module">Structured data per module</h3><p><span class="badge missing">Not built</span></p><p>Required by <code>FSD/globals.md</code>; deferred by agreement. Worth flagging that this section is a stronger candidate than most: a nav of in-page anchors is exactly what <code>SiteNavigationElement</code> describes, so it is the first module where the deferral has an obvious concrete cost.</p></div>
+<div class="card"><h3 id="the-new-branding-s-navy-lime-and-gotham-replace-the-drawn-colours-and-type">The new branding's navy, lime and Gotham replace the drawn colours and type</h3><p><span class="badge built">Built</span></p><p>The Design reference above is the original frames. The new-branding frames <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21257-36424" target="_blank" rel="noopener"><code>21257:36424</code></a> (1512 × 52) and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21257-36444" target="_blank" rel="noopener"><code>21257:36444</code></a> (375 × 52) keep every dimension — the 52px white bar, its <code>0 3px 4px</code> shadow at 17% black, the 48px / 16px side padding, the 32px gap, the centred row that scrolls sideways when it overflows, the 4px line under the active link, the 18px → 16px step at line-height 1.5 — and change three things:</p>
+<ul><li>the link ink is <code>sections/text-main</code> <code>#060a3a</code>, built as <code>v2-navy</code> <code>#05083a</code> (one step in the blue channel, the mapping every new-branding copy uses), instead of <code>#012169</code>;</li><li>the active line is <code>colors/brand colors/accent 3</code> <code>#dce56e</code> (<code>v2-lime</code>) instead of <code>#41b6e6</code>;</li><li>the links are <strong>Gotham Medium</strong> (500) instead of Lato Bold.</li></ul>
+<p>They are set by two modifiers at the end of <code>components/sticky-nav.css</code>: <code>sticky-nav__bar--v2</code> re-points the private ink and line tokens over the same public knobs (<code>--plx-sticky-nav--color</code>, <code>--plx-sticky-nav--indicator</code>), so a page or <code>#sectionId</code> rule still retunes them, and <code>sticky-nav__link--v2</code> sets the weight. The original's rules are untouched. Focus keeps the ink colour, so the ring is the new navy. The link description now says the underline is lime; no field changed.</p>
+<p>No rule outside that file is keyed on the original's CSS base (<code>tvs-platter-cms-component-sticky-nav-bar</code>), so the copy needs no twin of one.</p></div>
+<div class="card"><h3 id="the-lime-indicator-is-below-3-1-against-the-white-bar">The lime indicator is below 3:1 against the white bar</h3><p><span class="badge built">Built</span> as drawn, by decision 2026-12-15</p><p>The lime <code>#dce56e</code> line contrasts about <strong>1.36:1</strong> with the white bar. WCAG asks 3:1 of a visual cue that carries state; the original's <code>#41b6e6</code> was about 2.3:1, so neither passes, but the lime is markedly fainter. The Components page draws the same bar with a lavender <code>#898ec6</code> line (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20253-25132" target="_blank" rel="noopener"><code>20253:25132</code></a>), about <strong>3.1:1</strong>, which would pass; the Template 1 Designs page and Template A's composition both draw lime, and those are the frames this copy follows.</p>
+<p>Two things soften it. The active link also carries <code>aria-current=&quot;location&quot;</code>, so assistive technology announces the state whatever the colour. And the line is a public knob: a page or <code>#sectionId</code> rule on <code>--plx-sticky-nav--indicator</code> retunes it — <code>#898ec6</code> restores 3:1 — without touching the section.</p>
+<p>The half-opacity hover the original adds (<em>Indicator is a pseudo-element, and hover is ours</em>) is kept; in lime at 50% on white it barely shows.</p></div>
+<div class="card"><h3 id="gotham-renders-as-lato-without-its-tracking-until-tvs-host-it">Gotham renders as Lato, without its tracking, until TVS host it</h3><p><span class="badge built">Built</span></p><p>The frames set the links in Gotham Medium with −5% tracking (−0.9px at 18px, −0.8px at 16px). Gotham is not hosted on vitaminshoppe.com, so the links render in Lato, asked for at weight 500, and the tracking is not applied: drawn for Gotham, −5% sets Lato visibly too tight. No Lato 500 is loaded — the preview requests 400 and 700 only — so the links render at the nearest face, 400, lighter than both the drawn Medium and the original's Bold, until Gotham and its Medium weight are hosted. Gotham is named first in the stack, so it takes over the moment TVS supply the files; the tracking is to be added then.</p></div>
+<div class="card"><h3 id="the-showcase-page-carries-two-sticky-navs">The showcase page carries two sticky navs</h3><p><span class="badge built">Built</span> accepted 2026-12-15</p><p>The all-sections showcase holds the original bar and this copy one after the other, each with its own fixture (<code>section-nav</code>, <code>section-nav-v2</code>) pointing at ids on that page. Every template page carries one bar; only the showcase carries two, and there they share the same parking line, the same z-index (1030) and the same accessible name.</p>
+<p>Measured in the showcase preview with this copy inserted after the original, at 1512 and 375: once the shopper scrolls past both, both bars go fixed at the same 80px line under the preview's header stand-in and overlap exactly, and this copy, being later in the page, covers the original. Each keeps tracking its own anchors underneath as the page scrolls. A single long jump that lands with none of a bar's targets in view leaves that bar's active link where it was — measured on the original bar alone, so inherited, not caused by the pairing. On a live LP both measure TVS's header the same way, so the result is the same. Accepted rather than worked around: it is a property of a page that shows every section at once, not of any page a merchandiser builds.</p>
+<p>The showcase fixture's anchors are <code>#peptide-benefits-v2</code>, <code>#comparison-table-v2</code> and <code>#peptide-faq-v2</code> (the new-branding copies) and <code>#bodytech-elite</code> (the original product carousel, since no new-branding carousel exists yet). <code>#peptide-faq-v2</code> underlines on the showcase, where the new-branding FAQ is. The template fixture (<code>_content.json</code>) anchors <code>#bodytech-elite-v2</code>, <code>#muscletech-v2</code> and <code>#infinis-v2</code>, the ids the new-branding product carousels are to carry on the Template 1a page.</p></div></section>
+</main>
+</div>
+<script>
+(function () {
+  var burger = document.querySelector(".burger");
+  var sidenav = document.querySelector(".sidenav");
+  var scrim = document.querySelector(".scrim");
+  if (!burger || !sidenav || !scrim) return;
+
+  var setOpen = function (open) {
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
+
+  burger.addEventListener("click", function () {
+    setOpen(!document.body.classList.contains("nav-open"));
+  });
+  scrim.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
+  // An in-page anchor scrolls behind the drawer and a sibling link leaves the
+  // page entirely; neither wants the drawer left standing.
+  sidenav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  // The drawer is a mobile state, so a resize past the breakpoint must clear it
+  // rather than leave <body> locked at overflow: hidden on a desktop layout.
+  addEventListener("resize", function () {
+    if (innerWidth > 980) setOpen(false);
+  });
+})();
+</script>
+<script>(() => {
+  const clamp = (value) => Math.max(0, Math.min(100, value));
+
+  document.querySelectorAll("[data-compare]").forEach((compare) => {
+    const sources = JSON.parse(compare.dataset.compare);
+    const stage = compare.querySelector("[data-stage]");
+    const frame = compare.querySelector("[data-frame]");
+    const design = compare.querySelector("[data-design]");
+    const build = compare.querySelector("[data-build]");
+    const viewButtons = compare.querySelectorAll("[data-view]");
+    const fadeButton = compare.querySelector("[data-fade]");
+    const actualButton = compare.querySelector("[data-actual]");
+
+    /**
+     * The frame is rendered with the taller of the two ratios already measured
+     * at build time. This re-derives it from what actually loaded, so a capture
+     * that has been recaptured since still gets the room it needs rather than
+     * being clipped exactly where the drift is.
+     */
+    const fit = () => {
+      if (!design.naturalWidth || !build.naturalWidth) return;
+      const ratio = Math.max(design.naturalHeight / design.naturalWidth, build.naturalHeight / build.naturalWidth);
+      frame.style.aspectRatio = "1/" + ratio.toFixed(4);
+    };
+    design.addEventListener("load", fit);
+    build.addEventListener("load", fit);
+    fit();
+
+    const show = (view) => {
+      const source = sources[view];
+      if (!source) return;
+      frame.style.aspectRatio = "1/" + source.ratio;
+      design.src = source.design;
+      build.src = source.build;
+      design.alt = "Figma design, " + view;
+      build.alt = "Captured build, " + view;
+      compare.style.setProperty("--compare-width", source.width + "px");
+      viewButtons.forEach((button) => button.classList.toggle("on", button.dataset.view === view));
+
+      // The column, not the stage: 1:1 widens the block past its parent, so
+      // measuring the stage would ask whether the frame fits the space it was
+      // just given. The parent section keeps the column's true width.
+      // A mobile frame fits it either way, so the toggle has nothing to do.
+      actualButton.disabled = source.width <= compare.parentElement.clientWidth;
+      if (actualButton.disabled) {
+        compare.classList.remove("actual");
+        actualButton.classList.remove("on");
+      }
+      fit();
+    };
+
+    let position = 50;
+    const move = (value) => {
+      position = clamp(value);
+      frame.style.setProperty("--p", position);
+      frame.setAttribute("aria-valuenow", Math.round(position));
+    };
+    const moveTo = (clientX) => {
+      const box = frame.getBoundingClientRect();
+      move(((clientX - box.left) / box.width) * 100);
+    };
+
+    let dragging = false;
+    frame.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      frame.setPointerCapture(event.pointerId);
+      moveTo(event.clientX);
+      event.preventDefault();
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (dragging) moveTo(event.clientX);
+    });
+    frame.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+    frame.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+    const STEPS = { ArrowLeft: -2, ArrowRight: 2, PageDown: -10, PageUp: 10 };
+    frame.addEventListener("keydown", (event) => {
+      if (event.key === "Home") move(0);
+      else if (event.key === "End") move(100);
+      else if (STEPS[event.key] !== undefined) move(position + STEPS[event.key]);
+      else return;
+      event.preventDefault();
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!button.disabled) show(button.dataset.view);
+      });
+    });
+    fadeButton.addEventListener("click", () => {
+      fadeButton.classList.toggle("on", frame.classList.toggle("fade"));
+    });
+    actualButton.addEventListener("click", () => {
+      if (!actualButton.disabled) actualButton.classList.toggle("on", compare.classList.toggle("actual"));
+    });
+
+    show(sources.desktop ? "desktop" : "mobile");
+    move(50);
+  });
+})();</script>
+</body>
+</html>

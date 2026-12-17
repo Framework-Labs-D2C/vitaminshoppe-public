@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Countdown Timer — Platter × TVS</title>
+<meta name="description" content="Reference page for the Countdown Timer section: spec, screenshots, fields and sample content." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --page: #f1f1f1;
+  --page-deep: #e7e7e7;
+  --surface: #ffffff;
+  --surface-sub: #f7f7f7;
+  --ink: #303030;
+  --ink-soft: #616161;
+  --ink-faint: #8a8a8a;
+  --rule: #e3e3e3;
+  --rule-strong: #d1d1d1;
+  --brand: #0458AD;
+  --brand-deep: #012169;
+  --brand-tint: #e8f1fa;
+  --brand-line: #c3ddf3;
+  --success: #1A9E48;
+  --success-deep: #0E7A36;
+  --success-tint: #eafbf1;
+  --critical: #EE2737;
+  --critical-tint: #fdeaec;
+  --display: "Lato", sans-serif;
+  --body: "Lato", sans-serif;
+  --mono: "Geist Mono", Consolas, ui-monospace, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.shell { display: flex; min-height: 100vh; }
+.sidenav { width: 244px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--rule); padding: 28px 0 28px 26px; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; background: linear-gradient(180deg, var(--page) 0%, var(--page-deep) 100%); }
+.sidenav .brand { font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
+.sidenav .brand em { font-style: italic; color: var(--brand); }
+.sidenav .brand-sub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 4px 0 24px; }
+.sidenav a { display: flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-decoration: none; padding: 7px 14px 7px 10px; border-radius: 6px 0 0 6px; border-right: 2px solid transparent; }
+.sidenav a .n { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); width: 16px; flex-shrink: 0; }
+.sidenav a:hover { color: var(--ink); background: rgba(4,88,173,0.08); }
+.sidenav .group { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 22px 0 6px; padding-right: 20px; }
+.sidenav a[aria-current] { color: var(--brand-deep); background: rgba(4,88,173,0.10); border-right-color: var(--brand); }
+.sidenav a[aria-current] .n { color: var(--brand); }
+.sidenav a.up { font-weight: 400; font-family: var(--mono); font-size: 11px; margin-top: 10px; }
+.sidenav .foot { margin-top: auto; padding-top: 24px; padding-right: 20px; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.8; }
+
+main { flex: 1; min-width: 0; max-width: 1080px; padding: 0 52px 120px; }
+section { padding-top: 68px; }
+
+/* The drawer. Above 980 the burger and the scrim are simply absent and the
+   sidenav is the sticky column it has always been; below it the same nav slides
+   in over the page. Two states on <body> rather than :target or a checkbox,
+   because a link inside the drawer has to close it and CSS alone cannot. */
+.burger { display: none; position: fixed; top: 12px; left: 12px; z-index: 45; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.12); cursor: pointer; transition: left 220ms ease; }
+.burger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.burger span { position: relative; display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 220ms ease, top 220ms ease; }
+.burger span::before { top: -5px; }
+.burger span::after { top: 5px; }
+body.nav-open .burger span { background: transparent; }
+body.nav-open .burger span::before { top: 0; transform: rotate(45deg); }
+body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
+.scrim { display: none; position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+
+@media (max-width: 980px) {
+  main { padding: 0 20px 80px; }
+  .burger, .scrim { display: block; }
+  .burger { display: flex; }
+  /* 100dvh, not the inherited 100vh: on iOS the toolbar covers the last ~60px,
+     which is where the switcher's tail and the gallery link sit. */
+  .sidenav { position: fixed; top: 0; left: 0; z-index: 40; width: 280px; max-width: 86vw; height: 100dvh; padding-right: 12px; transform: translateX(-100%); transition: transform 220ms ease; box-shadow: 0 0 40px rgba(0,0,0,0.25); }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .sidenav { transform: none; }
+  body.nav-open .scrim { opacity: 1; pointer-events: auto; }
+  /* Clear of the drawer's own edge, so the close affordance is never under it. */
+  body.nav-open .burger { left: min(292px, calc(86vw + 12px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav, .scrim, .burger, .burger span::before, .burger span::after { transition: none; }
+}
+
+h1 { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.05; letter-spacing: -0.028em; }
+h2 { font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -0.022em; line-height: 1.15; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+p { color: var(--ink-soft); max-width: 74ch; }
+p + p { margin-top: 12px; }
+p strong { color: var(--ink); font-weight: 700; }
+ul, ol { color: var(--ink-soft); max-width: 74ch; padding-left: 22px; margin-top: 10px; }
+li + li { margin-top: 6px; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-sub); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+a { color: var(--brand); }
+blockquote { border-left: 3px solid var(--brand-line); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--brand); font-weight: 600; margin-bottom: 12px; }
+.lede { font-size: 17px; line-height: 1.62; color: var(--ink-soft); max-width: 68ch; margin-top: 16px; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 18px 20px; margin-top: 14px; }
+.card h3 { margin-top: 0; }
+.badge { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.badge.built { background: var(--success-tint); color: var(--success-deep); }
+.badge.missing { background: var(--critical-tint); color: var(--critical); }
+.badge.corrected { background: var(--brand-tint); color: var(--brand-deep); }
+.badge.open { background: var(--critical-tint); color: var(--critical); }
+.badge.closed { background: var(--success-tint); color: var(--success-deep); }
+
+.scroll { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--surface); }
+th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--surface-sub); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 600; }
+td.req { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+
+.compare { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 16px; }
+.compare-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--rule); background: var(--surface-sub); }
+.compare-bar button { font-family: var(--mono); font-size: 11px; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+.compare-bar button:hover:not(:disabled) { background: var(--page); }
+.compare-bar button.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.compare-bar button:disabled { opacity: 0.38; cursor: not-allowed; }
+.compare-bar .rule { width: 1px; height: 20px; background: var(--rule-strong); margin: 0 4px; }
+.compare-bar .hint { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-left: auto; }
+
+/* Sidenav plus main's two gutters — what 1:1 has to escape to reach 1512px.
+   The +2px is the block's own border, which box-sizing would otherwise take
+   out of the frame's width and leave it scrolling by two pixels. */
+.compare.actual { width: min(calc(100vw - 348px), calc(var(--compare-width) + 2px)); max-width: none; }
+.compare.actual .compare-stage { overflow-x: auto; }
+.compare.actual .compare-frame { width: var(--compare-width); max-width: none; margin: 0; }
+.compare-frame { position: relative; width: 100%; max-width: var(--compare-width); margin: 0 auto; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.compare-frame:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.compare-frame img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.compare-build { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+.compare-frame.fade .compare-build { clip-path: none; opacity: calc((100 - var(--p)) / 100); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.compare-grip { position: absolute; top: 50%; left: calc(var(--p) * 1%); transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); pointer-events: none; }
+.compare-frame.fade .compare-line, .compare-frame.fade .compare-grip { display: none; }
+.compare-tag { position: absolute; top: 10px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; pointer-events: none; }
+.compare-tag.design { left: 10px; background: var(--brand-deep); }
+.compare-tag.build { right: 10px; background: var(--success-deep); }
+/* Must follow the base rule, not sit with the other 980px overrides above it:
+   same specificity, so source order decides. Below 980 the sidenav is out of
+   the flow and main's gutters are 20px. */
+@media (max-width: 980px) { .compare.actual { width: min(calc(100vw - 40px), calc(var(--compare-width) + 2px)); } }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 16px; }
+.shots figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.shots figcaption { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.shots img { display: block; width: 100%; height: auto; }
+
+.pending { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+</style>
+</head>
+<body>
+<button class="burger" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Sections menu"><span></span></button>
+<div class="scrim"></div>
+<div class="shell">
+<nav class="sidenav" id="sidenav">
+  <div class="brand">Platter <em>×</em> TVS</div>
+  <div class="brand-sub">countdown-timer</div>
+  <a href="#screenshots"><span class="n">01</span>Screenshots</a>
+  <a href="#fields"><span class="n">02</span>Fields</a>
+  <a href="#sample"><span class="n">03</span>Sample content</a>
+  <a href="#design-reference"><span class="n">04</span>Design reference</a>
+  <a href="#user-requirement"><span class="n">05</span>User requirement</a>
+  <a href="#admin-requirement"><span class="n">06</span>Admin requirement</a>
+  <a href="#other-requirements"><span class="n">07</span>Other requirements</a>
+  <a href="#open-comments"><span class="n">08</span>Open comments</a>
+  <a href="#deviations"><span class="n">09</span>Deviations</a>
+  <div class="group">All sections</div>
+  <a href="../benefits-highlights/"><span class="n">01</span>Benefits Highlight</a>
+  <a href="../benefits-highlights-v2/"><span class="n">02</span>Benefits Highlight (New Branding)</a>
+  <a href="../bundle-module/"><span class="n">03</span>Static Bundle</a>
+  <a href="../buy-box/"><span class="n">04</span>Main Buy Box and Sticky CTA Bar</a>
+  <a href="../collection-hero/"><span class="n">05</span>Collection Hero</a>
+  <a href="../comparison-table/"><span class="n">06</span>Comparison Table</a>
+  <a href="../comparison-table-v2/"><span class="n">07</span>Comparison Table (New Branding)</a>
+  <a href="../countdown-timer/" aria-current="page"><span class="n">08</span>Countdown Timer</a>
+  <a href="../expert-module/"><span class="n">09</span>Expert Module</a>
+  <a href="../expert-module-v2/"><span class="n">10</span>Expert Module (New Branding)</a>
+  <a href="../faq/"><span class="n">11</span>Frequently Asked Question</a>
+  <a href="../faq-v2/"><span class="n">12</span>Frequently Asked Question (New Branding)</a>
+  <a href="../feature-tiles/"><span class="n">13</span>Feature Tiles</a>
+  <a href="../feature-tiles-v2/"><span class="n">14</span>Feature Tiles (New Branding)</a>
+  <a href="../global-seo/"><span class="n">15</span>&quot;FSD: Global SEO Rule&quot;</a>
+  <a href="../hero-banner/"><span class="n">16</span>Hero Banner</a>
+  <a href="../hero-banner-v2/"><span class="n">17</span>Hero Banner (New Branding)</a>
+  <a href="../marquee-bar/"><span class="n">18</span>Marquee Bar</a>
+  <a href="../marquee-bar-v2/"><span class="n">19</span>Marquee Bar (New Branding)</a>
+  <a href="../product-carousel/"><span class="n">20</span>Product Carousel</a>
+  <a href="../product-grid/"><span class="n">21</span>Product Grid</a>
+  <a href="../product-spotlight/"><span class="n">22</span>Product Spotlight</a>
+  <a href="../results-timeline/"><span class="n">23</span>Results Timeline</a>
+  <a href="../shop-by-goal/"><span class="n">24</span>Shop By Goal</a>
+  <a href="../shop-by-goal-v2/"><span class="n">25</span>Shop By Goal (New Branding)</a>
+  <a href="../slim-hero-banner-a/"><span class="n">26</span>Slim Hero Banner A</a>
+  <a href="../slim-hero-banner-a-v2/"><span class="n">27</span>Slim Hero Banner A (New Branding)</a>
+  <a href="../stat-highlights/"><span class="n">28</span>Stat Highlights</a>
+  <a href="../stat-highlights-v2/"><span class="n">29</span>Stat Highlights (New Branding)</a>
+  <a href="../sticky-nav-bar/"><span class="n">30</span>Sticky Nav Bar</a>
+  <a href="../sticky-nav-bar-v2/"><span class="n">31</span>Sticky Nav Bar (New Branding)</a>
+  <a href="../testimonials/"><span class="n">32</span>Testimonials</a>
+  <a href="../testimonials-v2/"><span class="n">33</span>Testimonials (New Branding)</a>
+  <a href="../ugc-video-slider/"><span class="n">34</span>Shoppable UGC Module</a>
+  <a href="../video-banner/"><span class="n">35</span>Video Banner</a>
+  <a href="../video-banner-v2/"><span class="n">36</span>Video Banner (New Branding)</a>
+  <a class="up" href="../">&#8592; screenshots index</a>
+  <div class="foot">generated by pnpm build<br />spec transcribed 2026-12-15</div>
+</nav>
+<main>
+<header class="hero" style="padding-top:60px">
+  <p class="eyebrow">Platter component</p>
+  <h1>Countdown Timer</h1>
+  <p class="lede">Transcribed from Confluence (FSD: Countdown Timer, version 1, updated 2026-12-11 by Sarah Lee). It is the client's spec, reproduced verbatim in substance. Where our implementation deviates it is recorded under Deviations, not by editing the spec.</p>
+  <p class="lede">Spec: <a href="https://getplatter.atlassian.net/wiki/spaces/TVS/pages/1219330051" target="_blank" rel="noopener">https://getplatter.atlassian.net/wiki/spaces/TVS/pages/1219330051</a></p>
+  <p class="lede">Figma: <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback" target="_blank" rel="noopener">The Vitamin Shoppe External Consolidated Feedback</a></p>
+</header>
+
+<section id="screenshots"><p class="eyebrow">02 — Screenshots</p><h2>How it renders</h2>
+<p>Wipe the handle across the design to find where the build drifts from it. The Figma frame and the capture are exported at the same width, so anything that moves under the handle is a real difference. Every width is below as a plain capture.</p>
+<div class="compare" style="--compare-width:1512px" data-compare="{&quot;desktop&quot;:{&quot;design&quot;:&quot;./figma-desktop.jpg&quot;,&quot;build&quot;:&quot;./desktop-1512.png&quot;,&quot;width&quot;:1512,&quot;ratio&quot;:0.2659},&quot;mobile&quot;:{&quot;design&quot;:&quot;./figma-mobile.jpg&quot;,&quot;build&quot;:&quot;./mobile-375.png&quot;,&quot;width&quot;:375,&quot;ratio&quot;:1.6293}}">
+  <div class="compare-bar"><button type="button" data-view="desktop" class="on">Desktop</button><button type="button" data-view="mobile">Mobile</button><span class="rule"></span>
+    <button type="button" data-fade>Fade</button><button type="button" data-actual>1:1</button>
+    <span class="hint">drag to wipe · arrow keys to nudge</span></div>
+  <div class="compare-stage" data-stage>
+    <div class="compare-frame" data-frame style="--p:50;aspect-ratio:1/0.2659" role="slider" tabindex="0"
+      aria-label="Figma design against the captured build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img data-design loading="lazy" src="./figma-desktop.jpg" alt="Figma design, desktop" />
+      <div class="compare-build"><img data-build loading="lazy" src="./desktop-1512.png" alt="Captured build, desktop" /></div>
+      <div class="compare-line"></div><div class="compare-grip">&#8646;</div>
+      <span class="compare-tag design">Figma</span><span class="compare-tag build">Build</span>
+    </div>
+  </div>
+</div>
+<div class="shots"><figure><figcaption>desktop — 1512px</figcaption>
+<img src="./desktop-1512.png" alt="countdown-timer rendered at 1512px" loading="lazy" /></figure>
+<figure><figcaption>mobile — 375px</figcaption>
+<img src="./mobile-375.png" alt="countdown-timer rendered at 375px" loading="lazy" /></figure>
+<figure><figcaption>tablet — 768px</figcaption>
+<img src="./tablet-768.png" alt="countdown-timer rendered at 768px" loading="lazy" /></figure>
+<figure><figcaption>wide — 1920px</figcaption>
+<img src="./wide-1920.png" alt="countdown-timer rendered at 1920px" loading="lazy" /></figure></div></section>
+<section id="fields"><p class="eyebrow">03 — Fields</p><h2>What a merchandiser fills in</h2>
+<p>Generated from <code>_schema.ts</code>, in the order Amplience shows them.</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th></th><th>Constraints</th><th>Description</th></tr></thead>
+<tbody><tr><td><code>layout</code><br /><strong>Layout</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td><code>With image</code> · <code>Centered</code><br />default <code>&quot;With image&quot;</code></td>
+<td>With image puts the text and the clock on a navy panel beside a photograph, the photograph on the right unless Image position below says Left; on phones and tablets the photograph sits below the button. Centered is a slim lavender band with no photograph: on a wide screen the headline sits on the left and the clock and button on the right, and on smaller screens everything is centred in one column. The layout also sets the colours — a navy panel with lavender clock tiles for With image, a lavender band with navy tiles for Centered — and Centered ignores the image fields.</td></tr><tr><td><code>imagePosition</code><br /><strong>Image position</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>left</code> · <code>right</code><br />default <code>&quot;right&quot;</code></td>
+<td>Which side of the text and clock the photograph sits on in the With image layout, on screens 1024px and wider. Right is the design and the default; Left mirrors it, with the same sizes. Phones and tablets always show the photograph below the button, whatever you pick here, and Centered ignores it.</td></tr><tr><td><code>offerEndDate</code><br /><strong>Offer end date (ET)</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td></td>
+<td>The day the offer ends. It is read together with the end time below as New York time, so the countdown reaches zero at the same moment for every shopper, wherever they are — a shopper in Pacific time sees an offer that ends at 12:00 AM ET on 11/1 end at 9:00 PM on 10/31. The days tile shows two digits, so set a date within 99 days of the page going live; a longer countdown still runs, with three digits in that tile. The countdown uses the shopper's own device clock, so a device set to the wrong time sees the wrong countdown.</td></tr><tr><td><code>offerEndTime</code><br /><strong>Offer end time (ET)</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td><code>12:00 AM ET</code> · <code>12:30 AM ET</code> · <code>1:00 AM ET</code> · <code>1:30 AM ET</code> · <code>2:00 AM ET</code> · <code>2:30 AM ET</code> · <code>3:00 AM ET</code> · <code>3:30 AM ET</code> · <code>4:00 AM ET</code> · <code>4:30 AM ET</code> · <code>5:00 AM ET</code> · <code>5:30 AM ET</code> · <code>6:00 AM ET</code> · <code>6:30 AM ET</code> · <code>7:00 AM ET</code> · <code>7:30 AM ET</code> · <code>8:00 AM ET</code> · <code>8:30 AM ET</code> · <code>9:00 AM ET</code> · <code>9:30 AM ET</code> · <code>10:00 AM ET</code> · <code>10:30 AM ET</code> · <code>11:00 AM ET</code> · <code>11:30 AM ET</code> · <code>12:00 PM ET</code> · <code>12:30 PM ET</code> · <code>1:00 PM ET</code> · <code>1:30 PM ET</code> · <code>2:00 PM ET</code> · <code>2:30 PM ET</code> · <code>3:00 PM ET</code> · <code>3:30 PM ET</code> · <code>4:00 PM ET</code> · <code>4:30 PM ET</code> · <code>5:00 PM ET</code> · <code>5:30 PM ET</code> · <code>6:00 PM ET</code> · <code>6:30 PM ET</code> · <code>7:00 PM ET</code> · <code>7:30 PM ET</code> · <code>8:00 PM ET</code> · <code>8:30 PM ET</code> · <code>9:00 PM ET</code> · <code>9:30 PM ET</code> · <code>10:00 PM ET</code> · <code>10:30 PM ET</code> · <code>11:00 PM ET</code> · <code>11:30 PM ET</code><br />default <code>&quot;12:00 AM ET&quot;</code></td>
+<td>The time on the end date when the offer ends, as it reads on a clock in New York, in half-hour steps. Eastern Standard or Eastern Daylight Time follows the date by itself, so there is nothing to convert. 12:00 AM is the very start of the end date, not the end of it: to end an offer at midnight at the end of 10/31, pick 11/1 and 12:00 AM ET. On the two nights a year the clocks change (March and November), avoid 1:00 to 3:00 AM.</td></tr><tr><td><code>eyebrow</code><br /><strong>Pre-heading</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 20</td>
+<td>A short urgency label above the headline, e.g. &quot;Ends soon&quot;. It displays in capitals automatically and stays on one line, so keep it under 20 characters. It is lime on the With image panel and navy on the Centered band. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting. Leave empty to hide it, and the space it took closes up.</td></tr><tr><td><code>heading</code><br /><strong>Heading</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 35<br />min 1</td>
+<td>The offer, e.g. &quot;BOGO 50% off Pre-Workout&quot;, ideally 15 to 35 characters. It displays in capitals automatically. Keep the offer in this text and never in the image, so search engines and screen readers can read it. Wrap words in <code>_underscores_</code> for italic and <code>**double asterisks**</code> for bold. Write <code>~12~</code> for subscript; a registered mark (®) is raised automatically, and a plain asterisk is never formatting. A long headline wraps to a second line and the module grows taller to fit, rather than cutting it off.</td></tr><tr><td><code>headingLevel</code><br /><strong>Heading level</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>h1</code> · <code>h2</code> · <code>h3</code><br />default <code>&quot;h2&quot;</code></td>
+<td>Choose h1 only if this module is the first thing on the page and no other h1 exists. Otherwise leave it as h2 — two h1s on one page hurts SEO. Choose h3 when the module sits underneath a section that already has an h2, so the page's heading order stays unbroken. This changes nothing you can see: the size is set separately below.</td></tr><tr><td><code>headingSizeV2</code><br /><strong>Heading size (desktop / mobile)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>96px / 64px</code> · <code>92px / 40px</code> · <code>64px / 40px</code> · <code>54px / 36px</code> · <code>48px / 36px</code> · <code>42px / 24px</code> · <code>40px / 36px</code><br />default <code>&quot;40px / 36px&quot;</code></td>
+<td>A fixed pair from the new branding's type scale — the first size applies on larger screens, the second on phones. 40px / 36px is the With image design and the default. The Centered design draws 54px / 36px, so pick that when you choose Centered: the size does not follow the layout by itself. A larger size wraps a long headline onto more lines and pushes the clock further down.</td></tr><tr><td><code>headingFontV2</code><br /><strong>Heading font</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>Lorimer No 2 Condensed</code> · <code>Gotham</code><br />default <code>&quot;Lorimer No 2 Condensed&quot;</code></td>
+<td>Lorimer No 2 Condensed is the tall, narrow face the new branding draws its headings in, and is the default. Gotham is the new branding's body face — pick it for a quieter heading that sits closer to the copy around it. Neither is installed on vitaminshoppe.com yet, so until TVS add them the heading falls back to Arial Narrow (or the device's plain sans-serif) in place of Lorimer, and to Lato in place of Gotham, and will not look exactly like the design.</td></tr><tr><td><code>body</code><br /><strong>Description</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 120</td>
+<td>Supporting offer details under the headline, ideally 40 to 120 characters. The design has no description, so it is set in the body face at the pre-heading's size — white on the With image panel, navy on the Centered band. It wraps rather than truncating. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting, so a footnote marker like <code>20%*</code> is safe. Leave empty to hide it, and the space closes up.</td></tr><tr><td><code>ctaLabel</code><br /><strong>Button label</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 20<br />min 1</td>
+<td>The call to action, e.g. &quot;Shop the Deal&quot;. An arrow follows it. On larger screens the button is exactly as wide as the clock above it, and on phones it spans the full width. Keep it under 20 characters so it stays on one line. The button disappears once the offer has ended. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting.</td></tr><tr><td><code>ctaUrl</code><br /><strong>Button link</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 500<br />min 1<br /><code>^(#\S*|/([^/\\\s]\S*)?|https://\S+)?$</code></td>
+<td>Where the button goes, usually the promotion's landing page. A link must start with / for a page on vitaminshoppe.com, # for a section on this page, or https:// for anywhere else; anything else, including http://, is refused on save.</td></tr><tr><td><code>ctaStyle</code><br /><strong>Button colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>dark</code> · <code>light</code> · <code>outline</code><br />default <code>&quot;light&quot;</code></td>
+<td>Light is lime #D3E06A with navy text and an arrow, and is the design on both layouts. Dark is blue #222D65 with white text: on the navy With image panel that is blue on blue and close to invisible, so use it only with Centered. Outline is transparent with a black edge and black text, which disappears on the navy panel and reads on the lavender band.</td></tr><tr><td><code>disclaimer</code><br /><strong>Legal message</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 100</td>
+<td>Small print under the button, e.g. &quot;*Exclusions apply. Offer ends 11/1 at 12:00 AM ET.&quot; Under 100 characters; it wraps rather than truncating. On a wide screen in the Centered layout it sits under the headline instead. The date in it is your own text — the module neither writes nor checks it, so keep it in step with the end date above. It stays on screen after the offer ends. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting, so a footnote marker like <code>20%*</code> is safe. Leave empty to hide it.</td></tr><tr><td><code>detailsLabel</code><br /><strong>Details link text</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 20</td>
+<td>The words of the link at the end of the legal message. Leave empty to use &quot;See details&quot;. The link only appears when the details link below is set, and it stays after the offer ends.</td></tr><tr><td><code>detailsUrl</code><br /><strong>Details link</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500<br /><code>^(#\S*|/([^/\\\s]\S*)?|https://\S+)?$</code></td>
+<td>The promotion details page the link opens, e.g. /promotions/bogo-pre-workout. A link must start with / for a page on vitaminshoppe.com, # for a section on this page, or https:// for anywhere else; anything else, including http://, is refused on save. Leave empty for no link.</td></tr><tr><td><code>image</code><br /><strong>Image</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500</td>
+<td>Full URL of the photograph for the With image layout, cropped to 2:1 before upload, e.g. 1608 × 804. jpg, jpeg or png. It fills its side of the module edge to edge (the right unless Image position says Left) and is cropped to cover, so keep the product near the centre; when the text beside it runs taller, the photograph grows with it and loses a little more at the sides. No text in the image: the offer belongs in the headline. With image needs one — leave it empty and the text and clock take the full width. Centered ignores it.</td></tr><tr><td><code>imageAlt</code><br /><strong>Image alt text</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 125</td>
+<td>Describe what the photograph shows, e.g. &quot;BodyTech Elite Recovery Pep and Muscle Growth Peptide tubs beside a dumbbell&quot;. Under 125 characters. Fill it in whenever you set an image: it is what a screen reader says in place of the photograph, and this form cannot insist on it for you. It covers the phone crop too.</td></tr><tr><td><code>imageMobile</code><br /><strong>Image (mobile)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500</td>
+<td>Full URL of the phone crop, 3:2, e.g. 750 × 500, shown full width below the button on phones and tablets. Falls back to the desktop image when empty, cut to 3:2 from its centre.</td></tr><tr><td><code>backgroundColor</code><br /><strong>Background colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td></td>
+<td>The colour behind the whole module. Leave empty for the design: navy #212C64 for With image, lavender #898EC6 with a soft lighter glow for Centered. Setting a colour replaces the glow too. The text does not follow this field — white and lime on With image, navy on Centered — so pick a dark colour for With image and a light one for Centered, or the headline and small print become unreadable and fail the accessibility standard this page is held to.</td></tr><tr><td><code>unitColor</code><br /><strong>Clock tile colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td></td>
+<td>The colour of the four tiles behind the numbers. Leave empty for the design: lavender #898EC6 for With image, navy #212C64 for Centered. The numbers do not follow this field — navy on With image, white on Centered — so keep With image tiles light and Centered tiles dark. The message box shown after the offer ends keeps its own colour.</td></tr><tr><td><code>expiryBehavior</code><br /><strong>When the offer ends</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td><code>Hide module</code> · <code>Show fallback message</code><br />default <code>&quot;Hide module&quot;</code></td>
+<td>Hide module removes the whole module the moment the countdown reaches zero, leaving no gap, and on every page load after that. Show fallback message keeps the pre-heading, headline, description, legal message and image, and puts the message below where the clock was. Either way the button is removed once the offer has ended, so nobody is sent to an expired deal.</td></tr><tr><td><code>fallbackMessage</code><br /><strong>Fallback message</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 60</td>
+<td>What shows in place of the clock once the offer has ended, when the setting above is Show fallback message, e.g. &quot;This offer has ended&quot;. Under 60 characters. Leave empty to show &quot;This offer has ended&quot;. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting.</td></tr><tr><td><code>fallbackSubline</code><br /><strong>Fallback second line</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 60</td>
+<td>An optional smaller line under the fallback message, in lime, e.g. &quot;Check back soon for new deals.&quot; Under 60 characters; it wraps on a phone past about 40. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting. Leave empty to show the message on its own.</td></tr><tr><td><code>sectionId</code><br /><strong>Section ID</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 50<br /><code>^[a-z][a-z0-9-]*$</code></td>
+<td>A name for this specific module, used for two things. A link anywhere on the site can jump straight to it by ending the URL with # and this name, e.g. #bogo-countdown. Page-level CSS can also target this one module rather than every countdown timer. Use lowercase letters, numbers and hyphens, start with a letter, and make it unique on the page — two modules sharing an ID will break the jump link. Leave empty if you need neither.</td></tr></tbody></table></div></section>
+<section id="sample"><p class="eyebrow">04 — Sample content</p><h2>A filled-in example</h2>
+<p>From <code>_content.json</code>. This is what the screenshots above are rendering.</p>
+<pre>{
+  &quot;layout&quot;: &quot;With image&quot;,
+  &quot;offerEndDate&quot;: &quot;2027-03-01&quot;,
+  &quot;offerEndTime&quot;: &quot;12:00 AM ET&quot;,
+  &quot;eyebrow&quot;: &quot;Ends soon&quot;,
+  &quot;heading&quot;: &quot;BOGO 50% off Pre-Workout&quot;,
+  &quot;headingLevel&quot;: &quot;h2&quot;,
+  &quot;headingSizeV2&quot;: &quot;40px / 36px&quot;,
+  &quot;headingFontV2&quot;: &quot;Lorimer No 2 Condensed&quot;,
+  &quot;ctaLabel&quot;: &quot;Shop the Deal&quot;,
+  &quot;ctaUrl&quot;: &quot;/c/sports-nutrition/pre-workout&quot;,
+  &quot;ctaStyle&quot;: &quot;light&quot;,
+  &quot;disclaimer&quot;: &quot;*Exclusions apply. Offer ends 3/1 at 12:00 AM ET.&quot;,
+  &quot;detailsUrl&quot;: &quot;/promotions/bogo-pre-workout&quot;,
+  &quot;image&quot;: &quot;../assets/hero-split-4x3-1448.jpg&quot;,
+  &quot;imageAlt&quot;: &quot;BodyTech Elite Muscle Growth Peptide tub on a stack of chrome weight plates, against a yellow to cyan gradient&quot;,
+  &quot;expiryBehavior&quot;: &quot;Show fallback message&quot;,
+  &quot;fallbackMessage&quot;: &quot;This offer has ended&quot;,
+  &quot;fallbackSubline&quot;: &quot;Check back soon for new deals.&quot;,
+  &quot;sectionId&quot;: &quot;bogo-countdown&quot;
+}</pre></section>
+<section id="design-reference"><p class="eyebrow">05 — Design reference</p><h2>Design reference</h2><p>The FSD links Layout A, with image (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20895-15079" target="_blank" rel="noopener"><code>20895:15079</code></a>), Layout B, centered with no image (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20895-16955" target="_blank" rel="noopener"><code>20895:16955</code></a>), and the mobile frame with image (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20894-1918" target="_blank" rel="noopener"><code>20894:1918</code></a>). The frames measured are the New Branding frames on the New Modules board, re-read 2026-12-15; the file is being edited live, so every id below was resolved that day. <code>_figma-desktop.jpg</code> / <code>_figma-mobile.jpg</code> come from the With image pair, the FSD's default layout.</p>
+<div class="scroll"><table><thead><tr><th>View</th><th>Frame</th><th>Size</th></tr></thead><tbody><tr><td>With image — desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47408" target="_blank" rel="noopener"><code>21268:47408</code></a></td><td>1512 × 402: text column 708, image 804 × 402 (2:1)</td></tr><tr><td>With image, expired — desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47310" target="_blank" rel="noopener"><code>21268:47310</code></a></td><td>1512 × 402</td></tr><tr><td>Centered — desktop (the slim banner)</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-2727" target="_blank" rel="noopener"><code>21451:2727</code></a></td><td>1512 × 193</td></tr><tr><td>Centered, expired — desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-3784" target="_blank" rel="noopener"><code>21451:3784</code></a></td><td>1512 × 187</td></tr><tr><td>With image — mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-48071" target="_blank" rel="noopener"><code>21268:48071</code></a></td><td>375 × 575: panel 325, image 375 × 250 (3:2)</td></tr><tr><td>With image, expired — mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47044" target="_blank" rel="noopener"><code>21268:47044</code></a></td><td>375 × 597: panel 347, image 375 × 250</td></tr><tr><td>Centered — mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47030" target="_blank" rel="noopener"><code>21268:47030</code></a></td><td>375 × 325</td></tr><tr><td>Centered, expired — mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-48044" target="_blank" rel="noopener"><code>21268:48044</code></a></td><td>375 × 339</td></tr><tr><td>FSD link — Layout A desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20895-15079" target="_blank" rel="noopener"><code>20895:15079</code></a></td><td>1512 × 402, the same geometry as <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47408" target="_blank" rel="noopener"><code>21268:47408</code></a> (styling not re-read)</td></tr><tr><td>FSD link — Layout B desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20895-16955" target="_blank" rel="noopener"><code>20895:16955</code></a></td><td>not in the file on 2026-12-15</td></tr><tr><td>FSD link — mobile with image</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20894-1918" target="_blank" rel="noopener"><code>20894:1918</code></a></td><td>not in the file on 2026-12-15 (read 2026-12-14, older styling)</td></tr><tr><td>Composed Template 3 page copy</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21440-1931" target="_blank" rel="noopener"><code>21440:1931</code></a></td><td>1512 × 193, the same geometry as <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-2727" target="_blank" rel="noopener"><code>21451:2727</code></a>; not used</td></tr></tbody></table></div>
+<p>No frame carries a corner radius: tiles, fallback box, button and image are square. Prototype interactions were checked on 2026-12-14 for <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47408" target="_blank" rel="noopener"><code>21268:47408</code></a>, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47030" target="_blank" rel="noopener"><code>21268:47030</code></a> and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21440-1931" target="_blank" rel="noopener"><code>21440:1931</code></a> (none); today's frames were not re-checked. A hidden decorative pattern group sits inside both desktop Centered frames (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-2728" target="_blank" rel="noopener"><code>21451:2728</code></a>, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-3785" target="_blank" rel="noopener"><code>21451:3785</code></a>); a resolved Figma comment removed the pattern, so it is not built.</p>
+<p><strong>Colours, mapped to the v2 tokens.</strong> Navy ground: <code>v2-blue</code> #212c64. Lavender ground and With image tiles: <code>v2-lavender</code> #898ec6. The Centered glow and the With image fallback box: <code>v2-lavender-bright</code> #8a87d7, the box at 30% (#8A87D74D). Pre-heading, fallback second line and button fill: <code>v2-lime</code> #dce56e. Text on lavender, With image digits and button label: <code>v2-navy</code> #05083a. Text on navy and Centered digits: white.</p>
+<p><strong>Desktop, With image</strong> (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47408" target="_blank" rel="noopener"><code>21268:47408</code></a>). One row: text column 708 (Fill), image column 804 × 402 (2:1, the row's height comes from it; image cover-cropped, placeholder #dedaf0). Text column has no padding; its content is centred both ways, gap 24, every line centred:</p>
+<ul><li>pre-heading Gotham Book 16 / 1.5, −0.8px (−5%), lime, typed in capitals;</li><li>heading Lorimer No 2 Condensed Semibold 40 / 1.2, −0.4px, uppercase, white, one line (356 wide);</li><li>countdown row 459 × 109, Hug: four units Fixed 96 wide, padding 16 / 8, gap 4, fill lavender; digits Lorimer 64 / 1.2 (Medium style, semi-bold weight token), no tracking, navy; separators &quot;:&quot; Lato Bold 32, white, 8px each side;</li><li>button Fixed 338 × 55 (max 55), padding 16 / 32, gap 8, lime, label Gotham Medium 16 / 1.1 navy, 24px ↗ icon;</li><li>legal Gotham Book 12 / 1.4, −0.6px, white, centred, one line (325 wide).</li></ul>
+<p><strong>Desktop, Centered</strong> (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-2727" target="_blank" rel="noopener"><code>21451:2727</code></a>), the slim banner. Lavender ground, padding 0 / 48 on the root and 20 top and bottom on the inner row (1416 wide); a radial glow of #8a87d7 over it, opaque to 65% of an ellipse about 573 × 124 centred on the row, transparent at its edge. One row, gap 56, centred both ways:</p>
+<ul><li>left group, Hug, gap 12, centred, no wrap: pre-heading Gotham Book 16 navy; heading Lorimer Semibold 54 / 1.0, −0.54px, uppercase, navy (481 wide, one line); legal 12 / 1.4 navy, centred;</li><li>right column, gap 12: countdown 459 × 86, units Fixed 96 × 86, padding 16 / 8, fill navy #212c64, digits Lorimer Semibold 54 / 1.0, −0.54px, white; separators Lato Bold 32 in #212c64; button Fixed 460 × 55 (the timer's width).</li></ul>
+<p><strong>Expired, desktop.</strong> With image (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47310" target="_blank" rel="noopener"><code>21268:47310</code></a>): the countdown is replaced by a fallback box Fixed 372 × 88, padding 16 / 32, gap 4, fill #8A87D74D; line 1 Gotham Medium 20 / 1.4, −1px, white; line 2 Lorimer Medium 16 / 1.5, −0.8px, lime. Pre-heading, heading, button (338) and legal stay. Centered (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-3784" target="_blank" rel="noopener"><code>21451:3784</code></a>): fallback Fill 460 × 80, padding 12 / 32, fill #212c64, same type; pre-heading, heading, legal and button stay; frame 187 tall.</p>
+<p><strong>Mobile, With image</strong> (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-48071" target="_blank" rel="noopener"><code>21268:48071</code></a>). Panel on navy, padding 32 / 24, gap 20, then the image 375 × 250 (3:2) full bleed below:</p>
+<ul><li>text block gap 8, centred: pre-heading Gotham Book 14 / 1.5, −0.7px, lime; heading Lorimer Semibold 36 / 1.2, −0.36px, uppercase, white, wraps;</li><li>countdown Fill 327, space-between: units Fixed 72 × 60, padding 12 / 4, gap 2, lavender; digits Lorimer Semibold 36 / 1.0, −0.36px, navy; separators Lato Bold 24, white;</li><li>button Fill 327 × 52, padding 14 / 18, label Gotham Medium 14;</li><li>legal 12 / 1.4, −0.6px, white, Fill, no text-align set (left).</li></ul>
+<p><strong>Mobile, Centered</strong> (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47030" target="_blank" rel="noopener"><code>21268:47030</code></a>): the same panel with no image, on lavender: pre-heading, heading and legal navy; units navy with white digits; separators white.</p>
+<p><strong>Expired, mobile.</strong> Fallback Fill 327, gap 4: With image (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47044" target="_blank" rel="noopener"><code>21268:47044</code></a>, fallback <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21503-35926" target="_blank" rel="noopener"><code>21503:35926</code></a>) padding 16 / 32, fill #8A87D74D, 82 tall; Centered (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-48044" target="_blank" rel="noopener"><code>21268:48044</code></a>) padding 12 / 32, fill #212c64, 74 tall. Line 1 Gotham Medium 18 / 1.4, −0.9px, white; line 2 Lorimer Medium 14 / 1.5, −0.7px, lime. Button and legal stay.</p>
+<p><strong>Child order.</strong> With image, both widths: pre-heading, heading, countdown, button, legal, then the image (right on desktop, below on mobile). Centered mobile: the same five, no image. Centered desktop moves the legal line up under the heading, beside the countdown and button.</p></section>
+<section id="user-requirement"><p class="eyebrow">06 — User requirement</p><h2>User requirement</h2><ol><li>User can view the offer: pre-heading, heading, and legal message.</li><li>User can view a live countdown (days, hours, minutes, seconds) that updates every second until the offer end time.</li><li>User can click the CTA to navigate to the promo destination.</li><li>After the offer ends, user sees the fallback message, or the module is hidden (per admin setting).</li></ol></section>
+<section id="admin-requirement"><p class="eyebrow">07 — Admin requirement</p><h2>Admin requirement</h2><div class="scroll"><table><thead><tr><th>Content Type</th><th>Functional Requirement</th><th>Character Count</th><th>Asset/Copy Requirement</th><th>Responsive &amp; Content Behavior</th></tr></thead><tbody><tr><td>Layout (Required)</td><td>- Admin can select layout: With image or Centered. / - Admin can select layout: Image on the left/right or clock left/right.</td><td></td><td>Default: With image.</td><td>With image, desktop: text and timer left (~47%), image right (~53%). / With image, mobile: text and timer stack above the image. / Centered: all content center aligned on desktop and mobile.</td></tr><tr><td>Offer End Date/Time (Required)</td><td>- Admin can set the offer end date and time (ET). / - The countdown is driven by this single fixed moment for all users, and counts down to it in each user's local time. / - Example: if the end date is 11/1 at 12:00 AM ET (midnight at the end of 10/31), a user in Pacific time will see &quot;This offer has ended&quot; at or after 10/31 at 9:00 PM PT. / - Timer must never reset or loop.</td><td></td><td>Must match the offer's actual end date.</td><td></td></tr><tr><td>Pre-Heading (Optional)</td><td>- Admin can input a short urgency label (e.g., &quot;Ends soon&quot;).</td><td>&lt;20</td><td></td><td>Single line, uppercase. If empty, spacing collapses.</td></tr><tr><td>Heading (Required)</td><td>- Admin can input the offer (e.g., &quot;BOGO 50% off Pre-Workout&quot;).</td><td>15-35</td><td>Live text; do not bake offer copy into the image.</td><td>Wraps to 2 lines; section expands vertically rather than truncating.</td></tr><tr><td>Description (Optional)</td><td>- Admin can input supporting offer details.</td><td>40-120</td><td></td><td>Displays below the heading. Not shown in current design; if empty, spacing collapses.</td></tr><tr><td>Countdown (System-generated)</td><td>- Generated from the Offer End Date/Time as DD : HH : MM : SS; not editable.</td><td></td><td></td><td>Four units on a single row with colon separators on desktop and mobile; units scale down on mobile. / Days shows &quot;00&quot; in the final 24 hours.</td></tr><tr><td>CTA (Required)</td><td>- Admin can edit the CTA label (e.g., &quot;Shop the Deal&quot;) and destination URL. / - Admin can override button color from page level.</td><td>&lt;20</td><td></td><td>Desktop: matches timer width, centered under the timer. / Mobile: full container width.</td></tr><tr><td>Legal Message (Optional)</td><td>- Admin can input legal copy (e.g., <code>*Exclusions apply. Offer ends 11/1 at 12:00 AM ET. See details.</code>). / - Admin can link &quot;See details&quot; to the promotion details page.</td><td>&lt;100</td><td></td><td>Small body text below the CTA; wraps rather than truncates.</td></tr><tr><td>Image (Required for &quot;With image&quot; layout)</td><td>- Admin can upload separate desktop and mobile images. / - Admin can input alt text.</td><td>Alt text: &lt;125</td><td>Aspect ratio: / Desktop: 2:1 (e.g. 1608 x 804px) / Mobile: 3:2 (e.g. 750 x 500px) / Supported format: jpg, jpeg, png. / No text in image.</td><td>Desktop: fills the right column edge to edge, cropped to cover. / Mobile: full bleed below the CTA/legal message. / Ignored in Centered layout.</td></tr><tr><td>Background (Optional)</td><td>- Admin can set the section background color. / - Admin can set the countdown unit background color.</td><td></td><td>Default (With image): navy background, lavender units. / Default (Centered): lavender background, navy units.</td><td>Full-bleed background on desktop and mobile.</td></tr><tr><td>Expiry Behavior (Required)</td><td>- Admin can choose what happens when the timer hits zero: / - Hide module automatically / - Show fallback message / - Admin can input the fallback message (e.g., &quot;This offer has ended&quot;).</td><td>Fallback: &lt;60</td><td>Default: Hide module.</td><td>Fallback: replaces the countdown and CTA; heading and image remain. / Hide: module is removed with no visible gap. Applies on page load as well as in-session.</td></tr></tbody></table></div></section>
+<section id="other-requirements"><p class="eyebrow">08 — Other requirements</p><h2>Other requirements</h2><ol><li><strong>Analytics:</strong> Component supports automated impression tracking (viewport entry) and click tracking via the standard <code>raiseEvent</code> handler; CTA clicks pass the offer heading and end date. Expired-state impressions are tracked separately.</li><li><strong>Accessibility:</strong> Countdown units carry visually hidden labels (days, hours, minutes, seconds). The per-second update is not announced to screen readers (<code>aria-live=&quot;off&quot;</code>); the remaining time is read on focus.</li><li><strong>Structured Data:</strong> Not applicable. Offer validity (<code>priceValidUntil</code>) belongs in Product/Offer markup on the PDP, not on this promotional module.</li></ol></section>
+<section id="open-comments"><p class="eyebrow">09 — Open comments</p><h2>Open comments</h2><div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Expiry Behavior row says that in the fallback state the countdown and CTA are replaced and &quot;heading and image remain&quot;. It names only the heading and the image as remaining, and says nothing about the pre-heading, the description or the legal message.</p>
+<p>Proposed reading (Platter): the pre-heading, the description and the legal line stay too. Only the countdown and the CTA are replaced, by the fallback message. Note that all four expired designs keep the CTA under the fallback box; we follow the FSD and remove it, unless you want it kept.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The end moment is entered in ET, which is Eastern Standard Time in winter and Eastern Daylight Time in summer. The FSD does not say whether the admin enters a wall-clock time in New York or a fixed UTC offset, so the same entry means a different instant on either side of a daylight-saving change.</p>
+<p>Proposed reading (Platter): the entry is New York wall-clock time. The admin picks a date and a time, and the module applies New York's offset for that date, so EST or EDT follows the date entered.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The countdown is specified as counting down &quot;in each user's local time&quot; to a single fixed moment, and the module is hidden or replaced &quot;on page load as well as in-session&quot;. The FSD names no server-time source, so the remaining time is computed from the shopper's own device clock, and a shopper whose clock is wrong sees a wrong countdown and a wrong expiry.</p>
+<p>Proposed reading (Platter): the device clock is trusted, as the FSD implies; there is no server-time request. State this to the client so the risk is accepted knowingly.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The CTA row says the admin can override the button colour &quot;from page level&quot;. There is no page-level setting in the content-type model we author.</p>
+<p>Proposed reading (Platter): the button colour override lives on each module.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Offer End Date/Time example reads &quot;12:00 AM ET (midnight at the end of 10/31)&quot;, and the legal-message example reads &quot;Offer ends 11/1 at 12:00 AM ET&quot;. The date shown in the copy is the admin's own text and is not generated from the end moment.</p>
+<p>Proposed reading (Platter): the legal message stays free text; the module does not derive or check the date inside it.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The CTA row says the button &quot;matches timer width&quot; on desktop. The Centered design draws it so (460 against a 459 timer), but the With image design draws a 338 button under the same 459 timer, and a 372 fallback box in the expired state.</p>
+<p>Proposed reading (Platter): the countdown, the fallback box and the button share one width on desktop in both layouts, the timer's, as the FSD says, so nothing shifts sideways when the offer ends.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>Every expired design draws two lines in the fallback box: &quot;This offer has ended&quot; and a smaller lime line, &quot;Check back soon for new deals.&quot; The FSD has one fallback message.</p>
+<p>Proposed reading (Platter): a second, optional fallback line, shown only when filled in.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Legal Message row lets the admin link &quot;See details&quot; to the promotion details page, but a plain text field cannot carry a link inside it.</p>
+<p>Proposed reading (Platter): the legal line is free text followed by an optional link, with its own label (default &quot;See details&quot;) and link field; the link shows only when both are filled in.</p>
+<p>Built 2026-12-15: the link shows whenever the link field is filled in, and an empty label reads &quot;See details&quot;. A text field cannot carry a default value in our schema, so the default lives in the module.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The FSD caps nothing about how far away the end date may be. Days are drawn as two digits, and a tile is sized for two.</p>
+<p>Proposed reading (Platter): set the end date within 99 days of the module going live; a longer countdown still runs, with three digits in the days tile.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The heading is drawn at a different size in each layout: 40px desktop / 36px phone in With image, 54px / 36px in Centered. The FSD has no heading-size setting, and 40px is not a step on the new branding's heading scale.</p>
+<p>Proposed reading (Platter): pending an internal decision — either the layout sets the size on its own (40 / 36 or 54 / 36, no dropdown), or the module offers the shared heading-size dropdown with one default for both layouts.</p>
+<p>Decided internally 2026-12-15: the shared heading-size dropdown, default 40px / 36px (With image is the default layout); its description tells the merchandiser to pick 54px / 36px for Centered.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>Figma comments on the earlier countdown frames ask for the text colour to be editable and for the ability to flip the image and the clock. The FSD asks for neither: it lists the section background and the unit colour only.</p>
+<p>Proposed reading (Platter): built to the FSD. The text colour follows the layout (white and lime on the navy With image ground, navy on the lavender Centered ground), the image is always on the right on desktop, and the colour field descriptions say which colours keep the text readable.</p>
+<p>Built 2026-12-17: the FSD update now asks for the flip, so With image takes an Image position, right (the default, as drawn) or left, from 1024px. The text colour still follows the layout, as proposed; the update's other changes are not built in this pass.</p></div>
+<div class="card"><h3 id="the-click-payload-s-end-date-key-unanswered-2026-12-16">The click payload's end-date key — unanswered 2026-12-16</h3><p><span class="badge open">unanswered 2026-12-16</span></p><p>Other requirement 1 asks that CTA clicks pass the offer heading and end date. The standard <code>ItemClick</code> payload has no key for an end date.</p>
+<p>Proposed reading (Platter): the button and the &quot;See details&quot; link send <code>raiseEvent('ItemClick', { ctaLabel, destinationUrl, moduleTitle, offerEndDate }, 'Countdown Timer')</code>, where <code>offerEndDate</code> is the date and time as entered, e.g. <code>2027-03-01 12:00 AM ET</code>. Please confirm the key name, or give the one your reporting expects.</p></div></section>
+<section id="deviations"><p class="eyebrow">10 — Deviations</p><h2>Deviations</h2><div class="card"><h3 id="end-date-and-time-entered-as-a-date-and-an-et-time">End date and time entered as a date and an ET time</h3><p><span class="badge built">Built</span> decided at Gate 1, 2026-12-15</p><p>A date picker (<code>2026-11-01</code>) and a time dropdown labelled ET, read as New York wall-clock time and turned into one instant in the browser, so EST or EDT follows the date and the merchandiser's own computer zone plays no part. See the second Open comment.</p>
+<p>The fields are <code>offerEndDate</code> (format <code>date</code>) and <code>offerEndTime</code>, a dropdown of 48 half-hour values from <code>12:00 AM ET</code> to <code>11:30 PM ET</code>, default <code>12:00 AM ET</code>. Amplience's own date-time picker was not used: which zone it shows the editor, and what it stores, is unverified.</p></div>
+<div class="card"><h3 id="desktop-centered-is-a-two-column-slim-banner">Desktop Centered is a two-column slim banner</h3><p><span class="badge built">Built</span> as drawn from 1280px, stacked below</p><p>The FSD says Centered is &quot;all content center aligned&quot;. The desktop design (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-2727" target="_blank" rel="noopener"><code>21451:2727</code></a>) is a 193-tall band: the pre-heading, heading and legal line centred in a left group, the countdown and button in a right column, the row centred as a whole (Figma comment: &quot;make the banner shorter. Just web.&quot;). The legal line therefore sits under the heading on desktop, not under the button. The row needs about 1093px with the drawn 24-character heading; at the FSD's 35-character maximum the heading alone is about 700px on one line, so the left group gets a maximum width and the heading wraps to two lines inside it (the FSD's &quot;wraps to 2 lines&quot;) rather than widening the row. Below 1280 the section uses the stacked, centred composition the mobile frame draws.</p></div>
+<div class="card"><h3 id="with-image-flips-at-1024-desktop-tile-sizes-from-1280">With image flips at 1024, desktop tile sizes from 1280</h3><p><span class="badge built">Built</span> breakpoints are ours</p><p>The text column is 46.8% of the width (708 of 1512) with no padding. At 768 that is about 359px against a 459px timer row, so the side-by-side layout starts at 1024 (about 479px) with the mobile tile sizes (72px units, 327px row), and the drawn 96px units from 1280. Below 1024 it is the mobile composition: text panel above, 3:2 image below. The 2:1 image ratio is a minimum: when the text column is taller, the image keeps covering the full row height.</p></div>
+<div class="card"><h3 id="image-on-the-left-is-a-mirror-of-the-drawn-right">Image on the left is a mirror of the drawn right</h3><p><span class="badge built">Built</span> 2026-12-17, no frame draws it</p><p>The FSD update of 2026-12-17 lets the admin put the image on the left or the right; every With image frame draws it on the right. A separate Image position field (<code>imagePosition</code>, <code>right</code> by default, or <code>left</code>) carries the choice, named and worded as the Product Spotlight's, rather than two more Layout values, so Centered keeps its single meaning. Left swaps the two columns from 1024px: the image takes the 804 share and the text the 708, with every size, gap and colour unchanged. Nothing else in the With image composition is side-specific (no corner radius, symmetric padding, the glow belongs to Centered). Below 1024 the image stays below the button whatever is set, and Centered ignores the field. An item saved before the field existed has no value and shows the image on the right.</p></div>
+<div class="card"><h3 id="separators-on-lavender-are-navy">Separators on lavender are navy</h3><p><span class="badge built">Built</span></p><p>The mobile Centered frame (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47030" target="_blank" rel="noopener"><code>21268:47030</code></a>) draws white &quot;:&quot; separators on the lavender ground; the desktop Centered frame draws them #212c64. Built navy at both widths, per the Figma comment that white text on the lighter background should be the darker blue for ADA compliance.</p></div>
+<div class="card"><h3 id="the-fallback-box-is-coloured-by-the-layout">The fallback box is coloured by the layout</h3><p><span class="badge built">Built</span></p><p>Translucent lavender (#8A87D74D) on the navy With image ground, solid #212c64 on the lavender Centered ground, as drawn. It does not follow the unit colour field: a lavender box under the white fallback line would not reach contrast.</p></div>
+<div class="card"><h3 id="the-button-is-the-shared-v2-lime-button">The button is the shared v2 lime button</h3><p><span class="badge built">Built</span></p><p>The design fills the button #dce56e at 16 / 14px; every v2 section uses the shared lime button (<code>button--v2</code>, #d3e06a, its own sizes), which this section reuses so the new branding keeps one button.</p></div>
+<div class="card"><h3 id="expired-state-removes-the-button">Expired state removes the button</h3><p><span class="badge built">Built</span> per the FSD and the 2026-12-15 decision; the designs keep it</p><p>All four expired frames keep the button under the fallback box. Built to the FSD (&quot;replaces the countdown and CTA&quot;): a button into an ended offer is a dead end.</p></div>
+<div class="card"><h3 id="description-is-not-drawn">Description is not drawn</h3><p><span class="badge built">Built</span> the type is ours</p><p>The FSD's optional description has no frame. It sits under the heading in the body face at the pre-heading's size, in the ground's text colour.</p></div>
+<div class="card"><h3 id="impression-tracking">Impression tracking</h3><p><span class="badge missing">Not built</span></p><p>Click tracking is built. Viewport-entry and expired-state impressions wait on the open analytics decision for every Platter section.</p></div>
+<div class="card"><h3 id="heading-size-and-font-are-the-shared-dropdowns">Heading size and font are the shared dropdowns</h3><p><span class="badge built">Built</span></p><p>The FSD has no heading-size or heading-font setting. The module carries the new branding's shared pair, <code>headingSizeV2</code> (default <code>40px / 36px</code>, the With image design; Centered draws <code>54px / 36px</code>) and <code>headingFontV2</code> (Lorimer No 2 Condensed by default), plus the shared heading level (default h2). The heading does not advertise the lime <code>==accent==</code> mark: Centered sets it on lavender, where lime does not read.</p></div>
+<div class="card"><h3 id="the-image-is-optional-in-the-form">The image is optional in the form</h3><p><span class="badge built">Built</span></p><p>The FSD makes the image required for With image only. A schema field cannot be required for one layout, so the image and its alt text are optional and their descriptions carry the rule. With image and no image set, the text and clock take the full width.</p></div>
+<div class="card"><h3 id="three-fields-the-fsd-does-not-list">Three fields the FSD does not list</h3><p><span class="badge built">Built</span></p><p><code>fallbackSubline</code> (the expired designs' second line), <code>detailsLabel</code> and <code>detailsUrl</code> (the legal row's &quot;See details&quot; link), each proposed in an Open comment above. Every link reaches the page through the shared link allowlist.</p></div>
+<div class="card"><h3 id="an-empty-fallback-message-reads-this-offer-has-ended">An empty fallback message reads &quot;This offer has ended&quot;</h3><p><span class="badge built">Built</span></p><p>The FSD gives &quot;This offer has ended&quot; as an example and no default. With Show fallback message chosen and the message left empty, the box shows the FSD's example rather than an empty box or a hidden module (2026-12-15 decision).</p></div>
+<div class="card"><h3 id="a-custom-background-colour-removes-the-centered-glow">A custom background colour removes the Centered glow</h3><p><span class="badge built">Built</span></p><p>The Centered band draws a soft <code>#8a87d7</code> glow over the lavender (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21451-2966" target="_blank" rel="noopener"><code>21451:2966</code></a>, an ellipse of 573 × 124 radii, solid to 65%), from 1280px where the band is drawn. A merchandiser background colour replaces the whole ground, glow included, so a lavender blob never sits on an unrelated colour. Phones and tablets draw no glow.</p>
+<p>Both colour fields are used only when the browser reads them as a colour and they do not reach for a <code>var()</code>. Anything else is ignored, so the drawn panel, band, tiles and glow stay, rather than the panel turning transparent. The button's focus ring is white on the With image panel, where the shared navy ring would vanish against <code>#212c64</code>, and stays navy on the Centered lavender.</p></div>
+<div class="card"><h3 id="the-legal-line-is-centred-on-phones">The legal line is centred on phones</h3><p><span class="badge built">Built</span></p><p>Both mobile frames (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-48071" target="_blank" rel="noopener"><code>21268:48071</code></a>, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-47030" target="_blank" rel="noopener"><code>21268:47030</code></a>) leave the legal line with no alignment, so it sits left under a centred column; every desktop frame centres it. Built centred at every width, so the column reads as one block.</p></div>
+<div class="card"><h3 id="the-new-branding-faces-render-as-fallbacks">The new-branding faces render as fallbacks</h3><p><span class="badge built">Built</span></p><p>Lorimer No 2 Condensed renders as Arial Narrow and Gotham as Lato until TVS host them. Arial Narrow runs wider than Lorimer, so the drawn one-line headings wrap in the captures (the With image heading on phones, the Centered heading at 54px), and Gotham's −5% tracking on the pre-heading and legal line is not applied, because drawn for Gotham it sets Lato too tight. The heading's −1% and every size and leading are as drawn.</p></div>
+<div class="card"><h3 id="the-clock-is-a-focusable-timer-and-the-end-is-announced-once">The clock is a focusable timer and the end is announced once</h3><p><span class="badge built">Built</span></p><p>The FSD asks for hidden unit labels, <code>aria-live=&quot;off&quot;</code> and the time read on focus. The clock is <code>role=&quot;timer&quot;</code>, named &quot;Time left in this offer&quot;, reachable by Tab with a visible focus ring, and described by its own digits and unit labels (&quot;02 days 14 hours 36 minutes 09 seconds&quot;); the colons are hidden from screen readers. The &quot;See details&quot; link carries the same ring, white on the With image panel and navy on the Centered band (13:1 and 6:1).</p>
+<p>When the offer ends while the page is open in fallback mode, the fallback message is said once. If the clock or the button had keyboard focus, both of which go, focus moves to the fallback box (focusable by script only, with the clock's ring), and the box is read on focus; otherwise a polite live region says it, and focus anywhere else is left alone. A page opened after the end says nothing.</p>
+<p>Hide module is silent and moves focus nowhere. Nothing in the module survives to take it, and anything outside it is TVS markup we do not own; focusing it would scroll the page and read unrelated content. Focus falls to the page, and Chrome's next Tab lands on the first control after the section. Measured in Chrome's accessibility tree; how each screen reader voices a focused timer's description, and the focused fallback box, is not verified.</p></div>
+<div class="card"><h3 id="hide-module-leaves-an-empty-section-element">Hide module leaves an empty section element</h3><p><span class="badge built">Built</span></p><p>When the module hides itself, its content goes and the <code>&lt;section&gt;</code> stays in the page at zero height, so no gap appears in the preview. It is not a landmark while hidden: the section itself is <code>aria-hidden</code>, so screen readers list no empty region named after the hidden heading. That holds in session, for an offer already past on load and for a missing or unreadable date. Whether TVS's <code>tvs-cms-component</code> wrapper adds margins of its own around an empty section is not verifiable outside a live landing page.</p></div>
+<div class="card"><h3 id="captures-use-a-pinned-clock-and-a-stand-in-photograph">Captures use a pinned clock and a stand-in photograph</h3><p><span class="badge built">Built</span></p><p>Screenshots are taken with the browser clock fixed at 2027-02-26 14:23:51 UTC, 2 days 14:36:09 before the sample's end (2027-03-01 12:00 AM ET), so every capture shows the drawn <code>02 : 14 : 36 : 09</code>. The preview itself counts down in real time and shows the fallback message once that date passes. The sample photograph is the repo's BodyTech tub shot, not the drawn product group, which is not in the repo's preview assets.</p></div></section>
+</main>
+</div>
+<script>
+(function () {
+  var burger = document.querySelector(".burger");
+  var sidenav = document.querySelector(".sidenav");
+  var scrim = document.querySelector(".scrim");
+  if (!burger || !sidenav || !scrim) return;
+
+  var setOpen = function (open) {
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
+
+  burger.addEventListener("click", function () {
+    setOpen(!document.body.classList.contains("nav-open"));
+  });
+  scrim.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
+  // An in-page anchor scrolls behind the drawer and a sibling link leaves the
+  // page entirely; neither wants the drawer left standing.
+  sidenav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  // The drawer is a mobile state, so a resize past the breakpoint must clear it
+  // rather than leave <body> locked at overflow: hidden on a desktop layout.
+  addEventListener("resize", function () {
+    if (innerWidth > 980) setOpen(false);
+  });
+})();
+</script>
+<script>(() => {
+  const clamp = (value) => Math.max(0, Math.min(100, value));
+
+  document.querySelectorAll("[data-compare]").forEach((compare) => {
+    const sources = JSON.parse(compare.dataset.compare);
+    const stage = compare.querySelector("[data-stage]");
+    const frame = compare.querySelector("[data-frame]");
+    const design = compare.querySelector("[data-design]");
+    const build = compare.querySelector("[data-build]");
+    const viewButtons = compare.querySelectorAll("[data-view]");
+    const fadeButton = compare.querySelector("[data-fade]");
+    const actualButton = compare.querySelector("[data-actual]");
+
+    /**
+     * The frame is rendered with the taller of the two ratios already measured
+     * at build time. This re-derives it from what actually loaded, so a capture
+     * that has been recaptured since still gets the room it needs rather than
+     * being clipped exactly where the drift is.
+     */
+    const fit = () => {
+      if (!design.naturalWidth || !build.naturalWidth) return;
+      const ratio = Math.max(design.naturalHeight / design.naturalWidth, build.naturalHeight / build.naturalWidth);
+      frame.style.aspectRatio = "1/" + ratio.toFixed(4);
+    };
+    design.addEventListener("load", fit);
+    build.addEventListener("load", fit);
+    fit();
+
+    const show = (view) => {
+      const source = sources[view];
+      if (!source) return;
+      frame.style.aspectRatio = "1/" + source.ratio;
+      design.src = source.design;
+      build.src = source.build;
+      design.alt = "Figma design, " + view;
+      build.alt = "Captured build, " + view;
+      compare.style.setProperty("--compare-width", source.width + "px");
+      viewButtons.forEach((button) => button.classList.toggle("on", button.dataset.view === view));
+
+      // The column, not the stage: 1:1 widens the block past its parent, so
+      // measuring the stage would ask whether the frame fits the space it was
+      // just given. The parent section keeps the column's true width.
+      // A mobile frame fits it either way, so the toggle has nothing to do.
+      actualButton.disabled = source.width <= compare.parentElement.clientWidth;
+      if (actualButton.disabled) {
+        compare.classList.remove("actual");
+        actualButton.classList.remove("on");
+      }
+      fit();
+    };
+
+    let position = 50;
+    const move = (value) => {
+      position = clamp(value);
+      frame.style.setProperty("--p", position);
+      frame.setAttribute("aria-valuenow", Math.round(position));
+    };
+    const moveTo = (clientX) => {
+      const box = frame.getBoundingClientRect();
+      move(((clientX - box.left) / box.width) * 100);
+    };
+
+    let dragging = false;
+    frame.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      frame.setPointerCapture(event.pointerId);
+      moveTo(event.clientX);
+      event.preventDefault();
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (dragging) moveTo(event.clientX);
+    });
+    frame.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+    frame.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+    const STEPS = { ArrowLeft: -2, ArrowRight: 2, PageDown: -10, PageUp: 10 };
+    frame.addEventListener("keydown", (event) => {
+      if (event.key === "Home") move(0);
+      else if (event.key === "End") move(100);
+      else if (STEPS[event.key] !== undefined) move(position + STEPS[event.key]);
+      else return;
+      event.preventDefault();
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!button.disabled) show(button.dataset.view);
+      });
+    });
+    fadeButton.addEventListener("click", () => {
+      fadeButton.classList.toggle("on", frame.classList.toggle("fade"));
+    });
+    actualButton.addEventListener("click", () => {
+      if (!actualButton.disabled) actualButton.classList.toggle("on", compare.classList.toggle("actual"));
+    });
+
+    show(sources.desktop ? "desktop" : "mobile");
+    move(50);
+  });
+})();</script>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Product Spotlight — Platter × TVS</title>
+<meta name="description" content="Reference page for the Product Spotlight section: spec, screenshots, fields and sample content." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --page: #f1f1f1;
+  --page-deep: #e7e7e7;
+  --surface: #ffffff;
+  --surface-sub: #f7f7f7;
+  --ink: #303030;
+  --ink-soft: #616161;
+  --ink-faint: #8a8a8a;
+  --rule: #e3e3e3;
+  --rule-strong: #d1d1d1;
+  --brand: #0458AD;
+  --brand-deep: #012169;
+  --brand-tint: #e8f1fa;
+  --brand-line: #c3ddf3;
+  --success: #1A9E48;
+  --success-deep: #0E7A36;
+  --success-tint: #eafbf1;
+  --critical: #EE2737;
+  --critical-tint: #fdeaec;
+  --display: "Lato", sans-serif;
+  --body: "Lato", sans-serif;
+  --mono: "Geist Mono", Consolas, ui-monospace, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.shell { display: flex; min-height: 100vh; }
+.sidenav { width: 244px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--rule); padding: 28px 0 28px 26px; display: flex; flex-direction: column; gap: 3px; overflow-y: auto; background: linear-gradient(180deg, var(--page) 0%, var(--page-deep) 100%); }
+.sidenav .brand { font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: -0.02em; }
+.sidenav .brand em { font-style: italic; color: var(--brand); }
+.sidenav .brand-sub { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 4px 0 24px; }
+.sidenav a { display: flex; align-items: baseline; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-decoration: none; padding: 7px 14px 7px 10px; border-radius: 6px 0 0 6px; border-right: 2px solid transparent; }
+.sidenav a .n { font-family: var(--mono); font-size: 10px; color: var(--ink-faint); width: 16px; flex-shrink: 0; }
+.sidenav a:hover { color: var(--ink); background: rgba(4,88,173,0.08); }
+.sidenav .group { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-faint); margin: 22px 0 6px; padding-right: 20px; }
+.sidenav a[aria-current] { color: var(--brand-deep); background: rgba(4,88,173,0.10); border-right-color: var(--brand); }
+.sidenav a[aria-current] .n { color: var(--brand); }
+.sidenav a.up { font-weight: 400; font-family: var(--mono); font-size: 11px; margin-top: 10px; }
+.sidenav .foot { margin-top: auto; padding-top: 24px; padding-right: 20px; font-family: var(--mono); font-size: 10px; color: var(--ink-faint); line-height: 1.8; }
+
+main { flex: 1; min-width: 0; max-width: 1080px; padding: 0 52px 120px; }
+section { padding-top: 68px; }
+
+/* The drawer. Above 980 the burger and the scrim are simply absent and the
+   sidenav is the sticky column it has always been; below it the same nav slides
+   in over the page. Two states on <body> rather than :target or a checkbox,
+   because a link inside the drawer has to close it and CSS alone cannot. */
+.burger { display: none; position: fixed; top: 12px; left: 12px; z-index: 45; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.12); cursor: pointer; transition: left 220ms ease; }
+.burger:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.burger span { position: relative; display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 16px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 220ms ease, top 220ms ease; }
+.burger span::before { top: -5px; }
+.burger span::after { top: 5px; }
+body.nav-open .burger span { background: transparent; }
+body.nav-open .burger span::before { top: 0; transform: rotate(45deg); }
+body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
+.scrim { display: none; position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+
+@media (max-width: 980px) {
+  main { padding: 0 20px 80px; }
+  .burger, .scrim { display: block; }
+  .burger { display: flex; }
+  /* 100dvh, not the inherited 100vh: on iOS the toolbar covers the last ~60px,
+     which is where the switcher's tail and the gallery link sit. */
+  .sidenav { position: fixed; top: 0; left: 0; z-index: 40; width: 280px; max-width: 86vw; height: 100dvh; padding-right: 12px; transform: translateX(-100%); transition: transform 220ms ease; box-shadow: 0 0 40px rgba(0,0,0,0.25); }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .sidenav { transform: none; }
+  body.nav-open .scrim { opacity: 1; pointer-events: auto; }
+  /* Clear of the drawer's own edge, so the close affordance is never under it. */
+  body.nav-open .burger { left: min(292px, calc(86vw + 12px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav, .scrim, .burger, .burger span::before, .burger span::after { transition: none; }
+}
+
+h1 { font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1.05; letter-spacing: -0.028em; }
+h2 { font-family: var(--display); font-weight: 900; font-size: 30px; letter-spacing: -0.022em; line-height: 1.15; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; margin: 34px 0 10px; }
+p { color: var(--ink-soft); max-width: 74ch; }
+p + p { margin-top: 12px; }
+p strong { color: var(--ink); font-weight: 700; }
+ul, ol { color: var(--ink-soft); max-width: 74ch; padding-left: 22px; margin-top: 10px; }
+li + li { margin-top: 6px; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-sub); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+a { color: var(--brand); }
+blockquote { border-left: 3px solid var(--brand-line); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--brand); font-weight: 600; margin-bottom: 12px; }
+.lede { font-size: 17px; line-height: 1.62; color: var(--ink-soft); max-width: 68ch; margin-top: 16px; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 18px 20px; margin-top: 14px; }
+.card h3 { margin-top: 0; }
+.badge { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.badge.built { background: var(--success-tint); color: var(--success-deep); }
+.badge.missing { background: var(--critical-tint); color: var(--critical); }
+.badge.corrected { background: var(--brand-tint); color: var(--brand-deep); }
+.badge.open { background: var(--critical-tint); color: var(--critical); }
+.badge.closed { background: var(--success-tint); color: var(--success-deep); }
+
+.scroll { overflow-x: auto; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--surface); }
+th, td { border: 1px solid var(--rule); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--surface-sub); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 600; }
+td.req { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+
+.compare { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin-top: 16px; }
+.compare-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--rule); background: var(--surface-sub); }
+.compare-bar button { font-family: var(--mono); font-size: 11px; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+.compare-bar button:hover:not(:disabled) { background: var(--page); }
+.compare-bar button.on { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.compare-bar button:disabled { opacity: 0.38; cursor: not-allowed; }
+.compare-bar .rule { width: 1px; height: 20px; background: var(--rule-strong); margin: 0 4px; }
+.compare-bar .hint { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-left: auto; }
+
+/* Sidenav plus main's two gutters — what 1:1 has to escape to reach 1512px.
+   The +2px is the block's own border, which box-sizing would otherwise take
+   out of the frame's width and leave it scrolling by two pixels. */
+.compare.actual { width: min(calc(100vw - 348px), calc(var(--compare-width) + 2px)); max-width: none; }
+.compare.actual .compare-stage { overflow-x: auto; }
+.compare.actual .compare-frame { width: var(--compare-width); max-width: none; margin: 0; }
+.compare-frame { position: relative; width: 100%; max-width: var(--compare-width); margin: 0 auto; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.compare-frame:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.compare-frame img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+.compare-build { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+.compare-frame.fade .compare-build { clip-path: none; opacity: calc((100 - var(--p)) / 100); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.compare-grip { position: absolute; top: 50%; left: calc(var(--p) * 1%); transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 13px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); pointer-events: none; }
+.compare-frame.fade .compare-line, .compare-frame.fade .compare-grip { display: none; }
+.compare-tag { position: absolute; top: 10px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; pointer-events: none; }
+.compare-tag.design { left: 10px; background: var(--brand-deep); }
+.compare-tag.build { right: 10px; background: var(--success-deep); }
+/* Must follow the base rule, not sit with the other 980px overrides above it:
+   same specificity, so source order decides. Below 980 the sidenav is out of
+   the flow and main's gutters are 20px. */
+@media (max-width: 980px) { .compare.actual { width: min(calc(100vw - 40px), calc(var(--compare-width) + 2px)); } }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 16px; }
+.shots figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.shots figcaption { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.shots img { display: block; width: 100%; height: auto; }
+
+.pending { color: var(--critical); font-family: var(--mono); font-size: 12px; }
+pre { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; margin-top: 14px; }
+</style>
+</head>
+<body>
+<button class="burger" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Sections menu"><span></span></button>
+<div class="scrim"></div>
+<div class="shell">
+<nav class="sidenav" id="sidenav">
+  <div class="brand">Platter <em>×</em> TVS</div>
+  <div class="brand-sub">product-spotlight</div>
+  <a href="#screenshots"><span class="n">01</span>Screenshots</a>
+  <a href="#fields"><span class="n">02</span>Fields</a>
+  <a href="#sample"><span class="n">03</span>Sample content</a>
+  <a href="#design-reference"><span class="n">04</span>Design reference</a>
+  <a href="#user-requirement"><span class="n">05</span>User requirement</a>
+  <a href="#admin-requirement"><span class="n">06</span>Admin requirement</a>
+  <a href="#other-requirements"><span class="n">07</span>Other requirements</a>
+  <a href="#open-comments"><span class="n">08</span>Open comments</a>
+  <a href="#deviations"><span class="n">09</span>Deviations</a>
+  <div class="group">All sections</div>
+  <a href="../benefits-highlights/"><span class="n">01</span>Benefits Highlight</a>
+  <a href="../benefits-highlights-v2/"><span class="n">02</span>Benefits Highlight (New Branding)</a>
+  <a href="../bundle-module/"><span class="n">03</span>Static Bundle</a>
+  <a href="../buy-box/"><span class="n">04</span>Main Buy Box and Sticky CTA Bar</a>
+  <a href="../collection-hero/"><span class="n">05</span>Collection Hero</a>
+  <a href="../comparison-table/"><span class="n">06</span>Comparison Table</a>
+  <a href="../comparison-table-v2/"><span class="n">07</span>Comparison Table (New Branding)</a>
+  <a href="../countdown-timer/"><span class="n">08</span>Countdown Timer</a>
+  <a href="../expert-module/"><span class="n">09</span>Expert Module</a>
+  <a href="../expert-module-v2/"><span class="n">10</span>Expert Module (New Branding)</a>
+  <a href="../faq/"><span class="n">11</span>Frequently Asked Question</a>
+  <a href="../faq-v2/"><span class="n">12</span>Frequently Asked Question (New Branding)</a>
+  <a href="../feature-tiles/"><span class="n">13</span>Feature Tiles</a>
+  <a href="../feature-tiles-v2/"><span class="n">14</span>Feature Tiles (New Branding)</a>
+  <a href="../global-seo/"><span class="n">15</span>&quot;FSD: Global SEO Rule&quot;</a>
+  <a href="../hero-banner/"><span class="n">16</span>Hero Banner</a>
+  <a href="../hero-banner-v2/"><span class="n">17</span>Hero Banner (New Branding)</a>
+  <a href="../marquee-bar/"><span class="n">18</span>Marquee Bar</a>
+  <a href="../marquee-bar-v2/"><span class="n">19</span>Marquee Bar (New Branding)</a>
+  <a href="../product-carousel/"><span class="n">20</span>Product Carousel</a>
+  <a href="../product-grid/"><span class="n">21</span>Product Grid</a>
+  <a href="../product-spotlight/" aria-current="page"><span class="n">22</span>Product Spotlight</a>
+  <a href="../results-timeline/"><span class="n">23</span>Results Timeline</a>
+  <a href="../shop-by-goal/"><span class="n">24</span>Shop By Goal</a>
+  <a href="../shop-by-goal-v2/"><span class="n">25</span>Shop By Goal (New Branding)</a>
+  <a href="../slim-hero-banner-a/"><span class="n">26</span>Slim Hero Banner A</a>
+  <a href="../slim-hero-banner-a-v2/"><span class="n">27</span>Slim Hero Banner A (New Branding)</a>
+  <a href="../stat-highlights/"><span class="n">28</span>Stat Highlights</a>
+  <a href="../stat-highlights-v2/"><span class="n">29</span>Stat Highlights (New Branding)</a>
+  <a href="../sticky-nav-bar/"><span class="n">30</span>Sticky Nav Bar</a>
+  <a href="../sticky-nav-bar-v2/"><span class="n">31</span>Sticky Nav Bar (New Branding)</a>
+  <a href="../testimonials/"><span class="n">32</span>Testimonials</a>
+  <a href="../testimonials-v2/"><span class="n">33</span>Testimonials (New Branding)</a>
+  <a href="../ugc-video-slider/"><span class="n">34</span>Shoppable UGC Module</a>
+  <a href="../video-banner/"><span class="n">35</span>Video Banner</a>
+  <a href="../video-banner-v2/"><span class="n">36</span>Video Banner (New Branding)</a>
+  <a class="up" href="../">&#8592; screenshots index</a>
+  <div class="foot">generated by pnpm build<br />spec transcribed 2026-12-15</div>
+</nav>
+<main>
+<header class="hero" style="padding-top:60px">
+  <p class="eyebrow">Platter component</p>
+  <h1>Product Spotlight</h1>
+  <p class="lede">Transcribed from Confluence (FSD: Product Spotlight, version 3, updated 2026-10-19 by Sarah Lee). It is the client's spec, reproduced verbatim in substance. Where our implementation deviates it is recorded under Deviations, not by editing the spec.</p>
+  <p class="lede">Spec: <a href="https://getplatter.atlassian.net/wiki/spaces/TVS/pages/1096155171" target="_blank" rel="noopener">https://getplatter.atlassian.net/wiki/spaces/TVS/pages/1096155171</a></p>
+  <p class="lede">Figma: <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback" target="_blank" rel="noopener">The Vitamin Shoppe External Consolidated Feedback</a></p>
+</header>
+
+<section id="screenshots"><p class="eyebrow">02 — Screenshots</p><h2>How it renders</h2>
+<p>Wipe the handle across the design to find where the build drifts from it. The Figma frame and the capture are exported at the same width, so anything that moves under the handle is a real difference. Every width is below as a plain capture.</p>
+<div class="compare" style="--compare-width:1512px" data-compare="{&quot;desktop&quot;:{&quot;design&quot;:&quot;./figma-desktop.jpg&quot;,&quot;build&quot;:&quot;./desktop-1512.png&quot;,&quot;width&quot;:1512,&quot;ratio&quot;:0.5615},&quot;mobile&quot;:{&quot;design&quot;:&quot;./figma-mobile.jpg&quot;,&quot;build&quot;:&quot;./mobile-375.png&quot;,&quot;width&quot;:375,&quot;ratio&quot;:2.216}}">
+  <div class="compare-bar"><button type="button" data-view="desktop" class="on">Desktop</button><button type="button" data-view="mobile">Mobile</button><span class="rule"></span>
+    <button type="button" data-fade>Fade</button><button type="button" data-actual>1:1</button>
+    <span class="hint">drag to wipe · arrow keys to nudge</span></div>
+  <div class="compare-stage" data-stage>
+    <div class="compare-frame" data-frame style="--p:50;aspect-ratio:1/0.5615" role="slider" tabindex="0"
+      aria-label="Figma design against the captured build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img data-design loading="lazy" src="./figma-desktop.jpg" alt="Figma design, desktop" />
+      <div class="compare-build"><img data-build loading="lazy" src="./desktop-1512.png" alt="Captured build, desktop" /></div>
+      <div class="compare-line"></div><div class="compare-grip">&#8646;</div>
+      <span class="compare-tag design">Figma</span><span class="compare-tag build">Build</span>
+    </div>
+  </div>
+</div>
+<div class="shots"><figure><figcaption>desktop — 1512px</figcaption>
+<img src="./desktop-1512.png" alt="product-spotlight rendered at 1512px" loading="lazy" /></figure>
+<figure><figcaption>mobile — 375px</figcaption>
+<img src="./mobile-375.png" alt="product-spotlight rendered at 375px" loading="lazy" /></figure>
+<figure><figcaption>tablet — 768px</figcaption>
+<img src="./tablet-768.png" alt="product-spotlight rendered at 768px" loading="lazy" /></figure>
+<figure><figcaption>wide — 1920px</figcaption>
+<img src="./wide-1920.png" alt="product-spotlight rendered at 1920px" loading="lazy" /></figure></div></section>
+<section id="fields"><p class="eyebrow">03 — Fields</p><h2>What a merchandiser fills in</h2>
+<p>Generated from <code>_schema.ts</code>, in the order Amplience shows them.</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th></th><th>Constraints</th><th>Description</th></tr></thead>
+<tbody><tr><td><code>imagePosition</code><br /><strong>Image position</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td><code>left</code> · <code>right</code><br />default <code>&quot;left&quot;</code></td>
+<td>Which side of the card the product image sits on, on screens 1024px and wider. Alternate Left and Right when you place several spotlights one after another. Phones and tablets always show the image above the card, whatever you pick here.</td></tr><tr><td><code>sku</code><br /><strong>Product (SKU id)</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 32<br /><code>^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$</code></td>
+<td>The one product this module features. Enter the TVS SKU id exactly as it appears on the product page, e.g. VS-4612. The button and the image link to this product's page, and when the product image or pre-heading below is left empty, it is filled from the product record. Nothing else is pulled in: the headline, description, figures and quote are what you write here. A SKU the storefront does not carry shows no error — the button is hidden unless you set a button link below, and without an uploaded image the image space is removed and the card fills the row — so open the page after saving.</td></tr><tr><td><code>image</code><br /><strong>Product image</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500</td>
+<td>Full URL of the product image. jpg, jpeg or png, square (1:1), e.g. 1200 × 1200. A transparent png is best, so the background shows around the product. It is 600 × 600 beside the card on wide screens, a little smaller on laptops, and about 60% of the screen width above the card on phones. Leave empty to use the product's own photo from the SKU above.</td></tr><tr><td><code>imageAlt</code><br /><strong>Product image alt text</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 300</td>
+<td>Describe what the image shows, e.g. &quot;BodyTech Elite Muscle Growth Peptide tub on a stack of weight plates&quot;. The image is a link to the product, so screen readers announce this as the link's name. Leave empty to use the product's name from the SKU, which is also what is used when the image itself comes from the SKU.</td></tr><tr><td><code>eyebrow</code><br /><strong>Pre-heading</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 30</td>
+<td>A short lime label above the headline, e.g. &quot;New from BodyTech Elite&quot;. It displays in condensed capitals automatically, at every screen size. Capped at 30 characters so it stays on one line. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting. Leave empty to show the product's own promotion message from the SKU instead; if the product has none either, the line is removed and the headline moves up.</td></tr><tr><td><code>heading</code><br /><strong>Heading</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 50<br />min 1</td>
+<td>The product's promise, e.g. &quot;Peptide science, ==built for size==&quot;. It displays in capitals automatically. Wrap words in <code>_underscores_</code> for italic and <code>**double asterisks**</code> for bold. Write <code>~12~</code> for subscript; a registered mark (®) is raised automatically, and a plain asterisk is never formatting. Wrap the words to colour lime in double equals signs, <code>==like this==</code>; don't use <code>==</code> anywhere else in the field, or the words between two of them turn lime too. Aim for 20 to 45 characters: it wraps to a second line rather than shrinking, and the card grows taller to fit.</td></tr><tr><td><code>headingLevel</code><br /><strong>Heading level</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>h1</code> · <code>h2</code> · <code>h3</code><br />default <code>&quot;h2&quot;</code></td>
+<td>Choose h1 only if this module is the first thing on the page and no other h1 exists. Otherwise leave it as h2 — two h1s on one page hurts SEO. Choose h3 when the module sits underneath a section that already has an h2, so the page's heading order stays unbroken. This changes nothing you can see: the size is set separately below.</td></tr><tr><td><code>headingSizeV2</code><br /><strong>Heading size (desktop / mobile)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>96px / 64px</code> · <code>92px / 40px</code> · <code>64px / 40px</code> · <code>54px / 36px</code> · <code>48px / 36px</code> · <code>42px / 24px</code> · <code>40px / 36px</code><br />default <code>&quot;64px / 40px&quot;</code></td>
+<td>A fixed pair from the new branding's type scale — the first size applies on larger screens, the second on phones. 64px / 40px is the design. A larger pair wraps the headline onto more lines beside the image; a smaller one stops it reading as the product's headline over the 16px description.</td></tr><tr><td><code>headingFontV2</code><br /><strong>Heading font</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>Lorimer No 2 Condensed</code> · <code>Gotham</code><br />default <code>&quot;Lorimer No 2 Condensed&quot;</code></td>
+<td>Lorimer No 2 Condensed is the tall, narrow face the new branding draws its headings in, and is the default. Gotham is the new branding's body face — pick it for a quieter heading that sits closer to the copy around it. Neither is installed on vitaminshoppe.com yet, so until TVS add them the heading falls back to Arial Narrow (or the device's plain sans-serif) in place of Lorimer, and to Lato in place of Gotham, and will not look exactly like the design.</td></tr><tr><td><code>body</code><br /><strong>Description</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 250<br />min 1</td>
+<td>What is new about the product, in two or three sentences under the headline. Aim for 150 to 250 characters; it wraps rather than truncating, and the card grows taller to fit. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting, so a footnote marker like <code>20%*</code> is safe.</td></tr><tr><td><code>claims</code><br /><strong>Key figures</strong></td>
+<td>array</td>
+<td class="req"></td>
+<td></td>
+<td>Two or three key figures, each a number in a lime circle with a short label under it, in one row in the order you list them. Drag a row to reorder it. The row stays one line on every screen size, phones included, with the figures spread evenly across it. Leave the list empty to hide the row; the quote and button move up.</td></tr><tr><td><code>quote</code><br /><strong>Expert quote</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 150</td>
+<td>What an expert said about the product, in their words. Do not type quotation marks — the module adds them. Aim for 60 to 150 characters; the quote card grows taller to fit. Leave empty to hide the whole quote card, name and photo included, and the button moves up with no gap. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting.</td></tr><tr><td><code>quoteAuthor</code><br /><strong>Expert name and title</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 40</td>
+<td>Who is quoted and why they count, in one line above the quote, e.g. &quot;Marcus Delgado, strength coach&quot;. Shown only when a quote is set. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting.</td></tr><tr><td><code>quotePhoto</code><br /><strong>Expert photo</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500</td>
+<td>Full URL of a square headshot, at least 160 × 160. jpg, jpeg or png. It is cropped to a circle beside the name. The name next to it already says who it is, so it needs no alt text. Leave empty and the name and quote take the full width of the quote card. Shown only when a quote is set.</td></tr><tr><td><code>quoteCardColor</code><br /><strong>Quote card colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td></td>
+<td>The colour behind the expert quote. Dark blue #212C64 is the design; leave empty to keep it. The name and quote are always white, so pick a dark colour: a light one leaves the quote unreadable and fails the accessibility standard this page is held to. A hex typed without its # is read with one.</td></tr><tr><td><code>ctaLabel</code><br /><strong>Button label</strong></td>
+<td>string</td>
+<td class="req">required</td>
+<td>max 20<br />min 1<br />default <code>&quot;Shop now&quot;</code></td>
+<td>The button text. &quot;Shop now&quot; is the design. An arrow follows it, and the button spans the full width of the card. It shows whenever the product is found or a button link is set below. Formatting: <code>**bold**</code>, <code>_italic_</code>, and <code>~12~</code> for subscript. A registered mark (®) is raised automatically, and a plain asterisk is never formatting.</td></tr><tr><td><code>ctaUrl</code><br /><strong>Button link</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500<br /><code>^(#\S*|/([^/\\\s]\S*)?|https://\S+)?$</code></td>
+<td>Leave empty to send shoppers to the product's own page, from the SKU above — the usual choice, and the page where they pick a size and flavour. Set a link only to send them somewhere else; the product image then links there too. A link must start with / for a page on vitaminshoppe.com, # for a section on this page, or https:// for anywhere else; anything else, including http://, is refused on save.</td></tr><tr><td><code>ctaStyle</code><br /><strong>Button colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td><code>dark</code> · <code>light</code> · <code>outline</code><br />default <code>&quot;light&quot;</code></td>
+<td>Light is lime #D3E06A with navy text and an arrow, and is the design: on the navy card it is the one thing that stands out. Dark is blue #222D65 with white text, which on the navy card is blue on blue and hard to see. Outline is transparent with a black edge and black text, which on navy is close to invisible. Change it only if you have also changed the card colour below.</td></tr><tr><td><code>cardColor</code><br /><strong>Card colour</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td></td>
+<td>The colour of the card holding the text. Navy #05083A is the design; leave empty to keep it. The headline, description and labels are always white, and the pre-heading, circles and button are lime, all drawn for a dark card — so pick a dark colour: a light one leaves the text unreadable and fails the accessibility standard this page is held to. A hex typed without its # is read with one.</td></tr><tr><td><code>backgroundImage</code><br /><strong>Background pattern</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500</td>
+<td>Full URL of a pattern behind the whole module, around the image and the card. Landscape, 15:8, e.g. 1440 × 768; svg, jpg or png. Low contrast only. It is scaled to cover the module and grows with it, so it never tiles or leaves a gap. It is decoration, so it needs no alt text — do not put anything readable in it. Leave empty for the design's plain warm off-white.</td></tr><tr><td><code>backgroundImageMobile</code><br /><strong>Background pattern (mobile)</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 500</td>
+<td>Full URL of the phone version, portrait, e.g. 375 × 810. Falls back to the desktop pattern when empty, which is usually right: covering the module already scales it.</td></tr><tr><td><code>priority</code><br /><strong>Prioritise image loading</strong></td>
+<td>boolean</td>
+<td class="req"></td>
+<td>default <code>false</code></td>
+<td>Switch on when this module is the first thing on the page, so the product image loads immediately instead of lazily. It only speeds up an uploaded image: one taken from the SKU waits for the product record either way.</td></tr><tr><td><code>sectionId</code><br /><strong>Section ID</strong></td>
+<td>string</td>
+<td class="req"></td>
+<td>max 50<br /><code>^[a-z][a-z0-9-]*$</code></td>
+<td>A name for this specific module, used for two things. A link anywhere on the site can jump straight to it by ending the URL with # and this name, e.g. #bodytech-elite-spotlight. Page-level CSS can also target this one module rather than every product spotlight. Use lowercase letters, numbers and hyphens, start with a letter, and make it unique on the page — two modules sharing an ID will break the jump link. Leave empty if you need neither.</td></tr></tbody></table></div></section>
+<section id="sample"><p class="eyebrow">04 — Sample content</p><h2>A filled-in example</h2>
+<p>From <code>_content.json</code>. This is what the screenshots above are rendering.</p>
+<pre>{
+  &quot;imagePosition&quot;: &quot;left&quot;,
+  &quot;sku&quot;: &quot;VS-8521&quot;,
+  &quot;image&quot;: &quot;../assets/spotlight-product-800.png&quot;,
+  &quot;imageAlt&quot;: &quot;BodyTech Elite Muscle Growth Peptide tub resting on a stack of weight plates&quot;,
+  &quot;eyebrow&quot;: &quot;New from BodyTech Elite&quot;,
+  &quot;heading&quot;: &quot;Peptide science, ==built for size==&quot;,
+  &quot;headingLevel&quot;: &quot;h2&quot;,
+  &quot;headingSizeV2&quot;: &quot;64px / 40px&quot;,
+  &quot;headingFontV2&quot;: &quot;Lorimer No 2 Condensed&quot;,
+  &quot;body&quot;: &quot;Our most advanced formula yet. DL185® peptides team up with myHMB® and vitamin D3 to support muscle growth, strength and recovery.&quot;,
+  &quot;claims&quot;: [
+    {
+      &quot;value&quot;: &quot;2g&quot;,
+      &quot;label&quot;: &quot;DL185® peptides per serving&quot;
+    },
+    {
+      &quot;value&quot;: &quot;3g&quot;,
+      &quot;label&quot;: &quot;myHMB® for strength and recovery&quot;
+    },
+    {
+      &quot;value&quot;: &quot;2000 IU&quot;,
+      &quot;label&quot;: &quot;vitamin D3 (50 mcg)&quot;
+    }
+  ],
+  &quot;quote&quot;: &quot;I added it to my post-lift shake and noticed I was bouncing back faster between sessions within 5 weeks.&quot;,
+  &quot;quoteAuthor&quot;: &quot;Marcus Delgado, strength coach&quot;,
+  &quot;quotePhoto&quot;: &quot;../assets/expert-demo-portrait-810.jpg&quot;,
+  &quot;ctaLabel&quot;: &quot;Shop now&quot;,
+  &quot;ctaStyle&quot;: &quot;light&quot;,
+  &quot;priority&quot;: false,
+  &quot;sectionId&quot;: &quot;bodytech-elite-spotlight&quot;
+}</pre></section>
+<section id="design-reference"><p class="eyebrow">05 — Design reference</p><h2>Design reference</h2><p>The FSD links <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20261-2131" target="_blank" rel="noopener"><code>20261:2131</code></a>, which is now the &quot;Product Highlight (New Branding)&quot; Figma section holding the two frames below. They are the authority for measurements, re-read 2026-12-15. The composed Template 3 page (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20236-26999" target="_blank" rel="noopener"><code>20236:26999</code></a>) shows <strong>one</strong> visible instance per width, <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20236-38692" target="_blank" rel="noopener"><code>20236:38692</code></a> (desktop, rendered byte-identical to <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-40867" target="_blank" rel="noopener"><code>21268:40867</code></a>) and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-39318" target="_blank" rel="noopener"><code>21268:39318</code></a> (mobile, same structure as <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-45728" target="_blank" rel="noopener"><code>21268:45728</code></a>); the ×3 alternating run is the FSD's, not drawn.</p>
+<div class="scroll"><table><thead><tr><th>View</th><th>Frame</th><th>Size</th></tr></thead><tbody><tr><td>Section — desktop</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-40867" target="_blank" rel="noopener"><code>21268:40867</code></a></td><td>1512 × 772</td></tr><tr><td>Section — mobile</td><td>Figma <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-45728" target="_blank" rel="noopener"><code>21268:45728</code></a></td><td>375 × 806</td></tr></tbody></table></div>
+<p>Rejected as references: <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20273-27212" target="_blank" rel="noopener"><code>20273:27212</code></a> (hidden on the page, 1512 × 600) and <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20295-80538" target="_blank" rel="noopener"><code>20295:80538</code></a> (hidden, 1512 × 803), both hidden on the composed page and read as earlier drafts. <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20273-27212" target="_blank" rel="noopener"><code>20273:27212</code></a> draws a translucent white card (<code>#ffffffcc</code>, 24px radius on its right corners), lavender <code>#898ec6</code> claim circles and a blue <code>#212c64</code> &quot;Shop Now&quot; button, and is the only drawing of a Right layout (text card left, 600px image right, same 64px padding and 40px gap); its pre-heading layer is hidden. <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20295-80538" target="_blank" rel="noopener"><code>20295:80538</code></a> carries the FSD's outlined pill (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20295-85351" target="_blank" rel="noopener"><code>20295:85351</code></a>: 2px <code>#05083a</code> border, radius 100, padding 4 / 16, Gotham Medium 14 uppercase navy) and the only unhidden pattern group (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20295-85108" target="_blank" rel="noopener"><code>20295:85108</code></a>); the rest of it was read from layer metadata only.</p>
+<p>Measurements, desktop / mobile. Hug means the box grows with its content.</p>
+<div class="scroll"><table><thead><tr><th>Element</th><th>Desktop (1512)</th><th>Mobile (375)</th></tr></thead><tbody><tr><td>Section ground</td><td><code>#f4f2ef</code> (v2-off-white-warm), 64px inline padding, content vertically centred</td><td><code>#f4f2ef</code>, 16px padding, column, gap 8, items centred</td></tr><tr><td>Composition</td><td>image left (x 64), card right (x 704), gap 40; both centred on the 772 height</td><td>image above card</td></tr><tr><td>Product image</td><td>600 × 600 fixed, 1:1; radius 24 top-left / 23 bottom-left, right corners 0; transparent PNG, so the radius is invisible on the drawn art</td><td>213 × 213 fixed (62% of the 343 content width), centred; same radii</td></tr><tr><td>Content card</td><td>744 wide (fills the space beside the image), 644 tall = exactly its content plus padding, so Hug height; <code>#05083a</code> (v2-navy), radius 0, padding 32 block / 48 inline, column, gap 20, items start, justify centre</td><td>343 wide, Hug height, <code>#05083a</code>, radius 0 as rendered (a 24px radius is declared on an unfilled inner frame), padding 16, gap 12</td></tr><tr><td>Pre-heading</td><td>plain text, no pill: Gotham Book 14 / 1.4, −0.7px, sentence case, <code>#dce56e</code> (v2-lime), Hug; drawn text reads &quot;SUB New from BodyTech Elite&quot;</td><td>Lorimer No 2 Condensed Medium 12 / 1.4, +0.6px, uppercase, <code>#dce56e</code></td></tr><tr><td>Heading</td><td>Lorimer No 2 Condensed Semibold 64 / 1.2, uppercase, white, left; fills the 648 column</td><td>Lorimer Medium 40 / 1.2, uppercase, white, <strong>left</strong> (hard break drawn after &quot;Peptide science,&quot;)</td></tr><tr><td>Heading → description</td><td>12</td><td>8</td></tr><tr><td>Description</td><td>Gotham Book 16 / 1.5, −0.8px, white, left</td><td>Gotham Book 14 / 1.5, −0.7px, white, left</td></tr><tr><td>Header → claims</td><td>20 (card gap)</td><td>12</td></tr><tr><td>Claims row</td><td>3 even columns (flex 1), gap 24, items start</td><td>3 even columns, gap 16</td></tr><tr><td>Claim circle</td><td>100 × 100 fixed, <code>#dce56e</code>, round, value Lorimer Semibold 34 / 1.3 uppercase <code>#05083a</code>, centred; &quot;2000 IU&quot; fits one line</td><td>60 × 60 fixed, value Lorimer Semibold 18 / 1.4, not uppercased (&quot;2g&quot;)</td></tr><tr><td>Circle → label</td><td>10</td><td>10</td></tr><tr><td>Claim label</td><td>Gotham Book 16 / 1.5, −0.8px, white, centred, Hug (1–2 lines)</td><td>Gotham Book 14 / 1.5, −0.7px, white, centred</td></tr><tr><td>Claim icon</td><td>slot present in the component, hidden</td><td>none</td></tr><tr><td>Quote card</td><td>fills the column, <code>#212c64</code> (v2-blue), radius 0, padding 16, Hug height; row gap 10, items centred</td><td>same, padding 16, gap 10</td></tr><tr><td>Headshot</td><td>97 × 97 circle, fixed</td><td>64 × 64 circle</td></tr><tr><td>Quote name line</td><td>Lorimer Medium 20 / 1.4, −0.2px, white, left</td><td>Lorimer Medium 18 / 1.4, −0.18px</td></tr><tr><td>Name → quote</td><td>10</td><td>4</td></tr><tr><td>Quote text</td><td>Gotham Book 14 / 1.4, −0.7px, white, wrapped in curly quotes</td><td>Gotham Book 12 / 1.4, −0.6px</td></tr><tr><td>CTA</td><td>full column width, 56 tall, <code>#d3e06a</code> (v2-lime-button) with <code>#05083a</code> label, radius 0, Gotham Medium 14 / 21, label &quot;Shop now&quot;, 24px ↗ arrow, label-to-arrow gap 32</td><td>full width, 44 tall, Gotham Medium 12 / 18, 20px arrow</td></tr><tr><td>Card child order</td><td>pre-heading, heading, description, claims, quote card, CTA</td><td>identical</td></tr><tr><td>Background pattern</td><td>four &quot;Untitled-1&quot; tiles and a 2969 × 2014 pattern group, both <strong>hidden</strong></td><td>pattern group hidden</td></tr><tr><td>States</td><td>none drawn; the only prototype interaction is a hover on the hidden &quot;actions&quot; button</td><td>none</td></tr></tbody></table></div>
+<p>No Figma comments on either frame or the Figma section. Browser-size tokens: not specified on either frame.</p></section>
+<section id="user-requirement"><p class="eyebrow">06 — User requirement</p><h2>User requirement</h2><ol><li>User can read the product story: pre-heading, heading, description, key claims, and expert quote.</li><li>User can click the 'Shop Now' CTA to navigate to the PDP to select variant and selling plan.</li><li>User can click the featured image to navigate to the same PDP.</li></ol></section>
+<section id="admin-requirement"><p class="eyebrow">07 — Admin requirement</p><h2>Admin requirement</h2><p>One section per featured product (×3 on page). Admin can add multiple instances and set image position per instance to create the alternating layout.</p>
+<div class="scroll"><table><thead><tr><th>Content Type</th><th>Functional Requirement</th><th>Character Count</th><th>Asset/Copy Requirement</th><th>Responsive &amp; Content Behavior</th></tr></thead><tbody><tr><td>Layout (Required)</td><td>- Admin can select image position: Left or Right (desktop).</td><td></td><td>Default: Left.</td><td>Mobile ignores the setting; see stacking order below.</td></tr><tr><td>Product (Required)</td><td>- Admin can select one SKU. Used for the CTA/image destination (PDP URL) and analytics only; all other content is manual.</td><td></td><td></td><td></td></tr><tr><td>Product Image (Required)</td><td>- Admin can upload a product image. / - When left empty, it will pull first image from selected SKU.</td><td></td><td>Aspect ratio: 1:1 (e.g. 1200 x 1200px) / Transparent png recommended so the background pattern shows through. / Supported format: jpg, jpeg, png.</td><td>Desktop: occupies ~50% width, vertically centered against content. / Mobile: scales to ~60% of container width, centered.</td></tr><tr><td>Pre-Heading (Optional)</td><td>- Admin can input a short label rendered as an outlined pill (e.g., &quot;New from BodyTech Elite&quot;). / - If left empty, pull the promotion message from selected SKU</td><td>&lt;30</td><td></td><td>Single line; pill width hugs text. If empty, spacing collapses.</td></tr><tr><td>Heading (Required)</td><td>- Admin can input the product-level promise (e.g., &quot;Peptide science, built for size&quot;)</td><td>20-45</td><td></td><td>Wraps to 2 lines; section expands vertically rather than truncating. / Desktop: left aligned. Mobile: center aligned.</td></tr><tr><td>Description (Required)</td><td>- Admin can input what's new about the product.</td><td>150-250</td><td></td><td>Wraps rather than truncates. / Desktop: left aligned. Mobile: center aligned.</td></tr><tr><td>Key Claims (Optional, 2–3)</td><td>- Admin can add 2–3 claims; each pairs a value with a label. / - Value (number + unit, e.g. &quot;2g&quot;, &quot;2000 IU&quot;) shown in a filled circle / - Icon (SVG or Jpeg) - optional / - Label (e.g. &quot;DL185® peptides per serving&quot;) / - Admin can reorder claims. / - Admin can change the background of circle from page level</td><td>Value: &lt;8 / Label: 15-40</td><td>Value should be a number + unit, not words. / Icon Spect: TBD</td><td>Claims sit in a single row on desktop and mobile; columns distribute evenly for 2 or 3. / Value wraps to 2 lines inside the circle (e.g. &quot;2000 / IU&quot;); circle size stays fixed.</td></tr><tr><td>Expert Quote (Optional)</td><td>- Admin can input: / - Photo (headshot) - optional, when left empty the space is removed / - Name + title (e.g. &quot;Marcus Delgado, strength coach&quot;) / - Quote / - Background color</td><td>Name + title: &lt;40 / Quote: 60-150</td><td>Photo: 1:1, min 160 x 160px, displayed as a circle crop.</td><td>Card expands vertically with quote length. / If input left empty CTA moves up with no visible gap.</td></tr><tr><td>Primary CTA (Required)</td><td>- Admin can edit the CTA label (default &quot;Shop Now&quot;). / - Destination defaults to the selected SKU's PDP; admin can override with a custom URL. / - Uses Primary button style (<code>#0458AD</code> with white text); admin can override from page level.</td><td>&lt;20</td><td></td><td>Full width of the content column on desktop; full container width on mobile.</td></tr><tr><td>Background (Optional)</td><td>- Admin can upload a background pattern image, with separate desktop and mobile crops. / - Admin can change the background color of flat card (default is white)</td><td></td><td>Aspect ratio: / Desktop: 15:8 (e.g. 1440 x 768px) / Mobile: 375 x 810px / Low-contrast pattern only; text sits directly on it. SVG or Jpeg / Default: white.</td><td>Image covers the section; if content grows, the section grows and the image covers (no tiling gaps).</td></tr></tbody></table></div></section>
+<section id="other-requirements"><p class="eyebrow">08 — Other requirements</p><h2>Other requirements</h2><ol><li><strong>Analytics:</strong> Component supports automated impression tracking (viewport entry) and click tracking via the standard <code>raiseEvent</code> handler; CTA and image clicks pass the SKU and the section's position on page (1–3).</li><li><strong>Structured Data:</strong> Not applicable.</li></ol></section>
+<section id="open-comments"><p class="eyebrow">09 — Open comments</p><h2>Open comments</h2><div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Pre-Heading row contradicts itself. It says that when left empty the module pulls the promotion message from the selected SKU, and also that when empty the spacing collapses.</p>
+<p>Proposed reading (Platter): the SKU fallback wins. The pre-heading shows the SKU's promotion message (<code>promoMessage</code> from TVS-Common) when the field is empty, and the spacing collapses only when both the field and the SKU's promotion message are empty.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>Product Image is labelled &quot;Required&quot;, but its own row says that when left empty it pulls the first image from the selected SKU, which is a fallback an optional field would have.</p>
+<p>Proposed reading (Platter): the field is optional in the schema and falls back to the selected SKU's first image. Only the Product field is required.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Key Claims row says &quot;Icon Spect: TBD&quot;. The icon is listed as optional (SVG or Jpeg) but its size, position and treatment inside or beside the circle are not specified.</p>
+<p>Proposed reading (Platter): none yet. The icon is built as an optional upload once the design shows where it sits; until then it is left out of the markup. Needs the client's answer.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The layout page says shoppers can buy in the section. This FSD sends the CTA and the featured image to the PDP, where the variant and selling plan are chosen, and has no add-to-cart control.</p>
+<p>Proposed reading (Platter): PDP link only, per this FSD. No add-to-cart in the section.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Key Claims row (&quot;change the background of circle from page level&quot;) and the Primary CTA row (&quot;override from page level&quot;) both say the admin can override a colour from page level. There is no page-level setting in the content-type model we author; a section is configured on its own module.</p>
+<p>Proposed reading (Platter): the page-level override already exists as page CSS. The button's colours are the <code>--plx-button--v2-*</code> custom properties every new-branding button reads, and the circle colour becomes one section token with the same kind of public custom property, so one page rule recolours every instance at once. The module itself carries the shared Button colour choice (Light, Dark, Outline) and no circle-colour field. The default button is the new design's lime with navy text, not <code>#0458AD</code> (see Deviations).</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The new design draws the pre-heading differently at the two widths: Gotham 14px in sentence case on desktop, the condensed heading face at 12px in tracked capitals on phones. The desktop text also reads &quot;SUB New from BodyTech Elite&quot;, which looks like a layer label left in the copy.</p>
+<p>Proposed reading (Platter): one treatment at both widths, the phone one (condensed, uppercase, lime), scaled to 14px on desktop, so the merchandiser's casing never decides how it looks. &quot;SUB&quot; is treated as a drafting leftover.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Heading and Description rows say mobile is centre aligned. The new design draws both left aligned on phones, matching desktop.</p>
+<p>Proposed reading (Platter): left aligned at every width, as drawn.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Layout row offers image Left or Right. The new design draws only Left; the one Right drawing is the earlier, white-card design (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20273-27212" target="_blank" rel="noopener"><code>20273:27212</code></a>, hidden).</p>
+<p>Proposed reading (Platter): Right is the exact mirror of Left: card on the left, image on the right, same sizes and spacing. Phones ignore the setting.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Background row asks for a pattern image (desktop and mobile crops) and a flat card colour defaulting to white. The new design draws no pattern (its pattern layers are hidden) and a navy card with white text. The Expert Quote row asks for a background colour too, drawn dark blue.</p>
+<p>Proposed reading (Platter): all three fields stay and are empty by default. Empty is the new design (no pattern, navy card, dark-blue quote card); a value overrides it. Because the text is white, the card and quote colours need a dark colour, and the field descriptions say so.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>Analytics asks for click events carrying the SKU and the module's position on the page (1–3), plus viewport impressions. The standard click payload our modules send TVS's handler is the CTA label, the destination and a module title; it has no key for a SKU or a position, and a module does not know how many others of its kind sit above it. No content module fires an impression today: only the product lists do (<code>view_item_list</code>, <code>view_item</code>), and the Stat Highlights spec records the same open question.</p>
+<p>Proposed reading (Platter): the CTA and the image send the standard click with the heading as module title, plus the SKU and the position under key names the client confirms. The position is counted when the page loads, from the order of Product Spotlight modules on the page. Impressions wait for an agreed event name and payload.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The CTA and the image link to the selected SKU's product page, and the image falls back to the SKU's first image. Neither is known until TVS-Common answers, and a discontinued or mistyped SKU never answers.</p>
+<p>Proposed reading (Platter): the text renders at once. The image area keeps its square space while the product loads. If the SKU never resolves, the button and image use the custom link when one is set; with no custom link the button is hidden and the image is not a link, and with no uploaded image the square space is removed so the card fills the row. A SKU that TVS marks as not web-eligible (<code>webEligible</code> set to <code>&quot;false&quot;</code>) is treated as one that never resolves: the authored content and a custom link still render. The switch that hides out-of-stock products in the product lists (off today) does not apply to this module yet; whether it should is still to be decided.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-15">Platter — unanswered 2026-12-15</h3><p><span class="badge open">unanswered 2026-12-15</span></p><p>The Key Claims row says a value like &quot;2000 IU&quot; wraps to two lines inside a circle of fixed size. The design fits &quot;2000 IU&quot; on one line at both widths.</p>
+<p>Proposed reading (Platter): one line when it fits, two lines when it does not, the circle never grows. The value is capped at 8 characters.</p></div>
+<div class="card"><h3 id="platter-unanswered-2026-12-16">Platter — unanswered 2026-12-16</h3><p><span class="badge open">unanswered 2026-12-16</span></p><p>The FSD does not list an image-loading priority. Every other module with a large image carries the shared &quot;Prioritise image loading&quot; switch, for the case where the module is the first thing on a page.</p>
+<p>Proposed reading (Platter): the switch is offered, off by default. It loads an uploaded product image eagerly; an image taken from the SKU waits for the product record either way, and the field description says so.</p></div></section>
+<section id="deviations"><p class="eyebrow">10 — Deviations</p><h2>Deviations</h2><p>Gate 1 draft, 2026-12-15: nothing is built yet. Each status below is the planned outcome and is re-confirmed when the section ships.</p>
+<p>Reconciled 2026-12-16 when the section was built: every status below is now what ships, and the Gate 2 calls are appended to the entries they changed.</p>
+<div class="card"><h3 id="pre-heading-is-plain-lime-text-not-an-outlined-pill">Pre-heading is plain lime text, not an outlined pill</h3><p><span class="badge missing">Not built</span> the new design draws no pill</p><p>The FSD's outlined pill belongs to the earlier design (<a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=20295-85351" target="_blank" rel="noopener"><code>20295:85351</code></a>). The new frames draw the pre-heading as plain <code>#dce56e</code> text on the navy card. One treatment at both widths is proposed in Open comments.</p>
+<p>Built 2026-12-16 as Felix decided at Gate 1: plain lime text in the condensed heading face, Medium, uppercase, tracked 0.05em, at 12px / 1.4 on phones and 14px / 1.4 from 768px, so the phone treatment holds at every width. It is fenced with <code>heading-accent-none</code>, because lime <code>==</code> words on lime text would change nothing.</p></div>
+<div class="card"><h3 id="mobile-text-stays-left-aligned">Mobile text stays left aligned</h3><p><span class="badge built">Built</span></p><p>Heading and description are left aligned on phones as drawn in <a href="https://www.figma.com/design/t9mARSHD1DlFyxMAxwBBPL/The-Vitamin-Shoppe-External-Consolidated-Feedback?node-id=21268-45728" target="_blank" rel="noopener"><code>21268:45728</code></a>, not centred as the FSD says.</p></div>
+<div class="card"><h3 id="the-button-is-the-new-branding-lime-not-0458ad">The button is the new-branding lime, not <code>#0458AD</code></h3><p><span class="badge built">Built</span></p><p><code>ctaStyle</code> defaults to Light, which in the new-branding sections is lime <code>#d3e06a</code> with navy text and a ↗ arrow, as drawn. Dark (blue <code>#222d65</code>) and Outline do not read on the navy card, and their description says so. The label defaults to &quot;Shop now&quot; as drawn; the link defaults to the product page.</p></div>
+<div class="card"><h3 id="claim-circles-are-lime-coloured-by-a-token-rather-than-a-field">Claim circles are lime, coloured by a token rather than a field</h3><p><span class="badge built">Built</span></p><p>Lime <code>#dce56e</code> with navy value text, as drawn. The FSD's page-level colour override is the token's public custom property, not a module field.</p>
+<p>The token is <code>v2-spotlight-claim</code>, reading <code>--plx-product-spotlight--claim</code> with v2 lime as its fallback, so one page rule recolours every circle on the page and a <code>#sectionId</code> rule one placement. The value text stays navy: a page that picks a dark circle colour has to accept navy on it.</p></div>
+<div class="card"><h3 id="card-is-navy-by-default">Card is navy by default</h3><p><span class="badge built">Built</span></p><p>The FSD's flat card defaults to white; the new design draws navy <code>#05083a</code> with white text, and the quote card dark blue <code>#212c64</code>. Empty colour fields render the design.</p>
+<p>The fields are <code>cardColor</code> and <code>quoteCardColor</code>, read through the colour scope's <code>cssColor</code> (a hex typed without its <code>#</code> still works) into the public knobs <code>--plx-product-spotlight--card</code> and <code>--plx-product-spotlight--quote</code>, which the <code>v2-spotlight-card</code> / <code>v2-spotlight-quote</code> tokens fall back from to v2 navy and v2 blue. The text stays white whatever is picked, and both descriptions say to choose a dark colour.</p>
+<p>Changed after the build review, 2026-12-16: a value is passed on only when <code>CSS.supports('color', …)</code> accepts it and it holds no <code>var(</code> or backslash, in any letter case. A typo such as <code>#05083</code> used to reach the knob, compute to nothing and leave the card transparent, white text on the off-white ground; it now leaves the knob unset and the card renders the drawn navy (the quote card its blue).</p></div>
+<div class="card"><h3 id="no-background-pattern-by-default">No background pattern by default</h3><p><span class="badge built">Built</span></p><p>The pattern fields are kept for the FSD, but the new design hides its pattern, so an empty field renders the plain off-white <code>#f4f2ef</code> ground.</p></div>
+<div class="card"><h3 id="right-layout-is-a-mirror-of-the-drawn-left">Right layout is a mirror of the drawn Left</h3><p><span class="badge built">Built</span></p><p>Only Left is drawn in the new design. Right swaps the two columns and keeps every size and gap.</p></div>
+<div class="card"><h3 id="product-image-keeps-the-drawn-left-corner-radius">Product image keeps the drawn left corner radius</h3><p><span class="badge built">Built</span></p><p>The image box carries a 24px radius on its two left corners in both frames, which the file's own <code>Layout/radius 0</code> variable contradicts. It is built as drawn; on the recommended transparent PNG it is invisible, and it only shows on an opaque photo.</p>
+<p>Changed after the build review, 2026-12-16: the radius mirrors with the layout. With Right, from 1024px where the image sits beside the card, the rounded corners are the top-right and bottom-right, the outer edge, as Left rounds its outer left edge; before this Right kept them on the left, against the card. Stacked, below 1024px, the left corners stay rounded in both layouts.</p></div>
+<div class="card"><h3 id="desktop-heading-leading-follows-the-size-pair">Desktop heading leading follows the size pair</h3><p><span class="badge corrected">Corrected</span>  2026-12-16</p><p>The heading is drawn at line height 1.2 at both widths (Semibold 64px desktop, Medium 40px phone); the shared 64px / 40px size pair sets 1, and the module heading carries no leading override of its own, so a page rule can still retune it. Each extra heading line sits about 13px closer on desktop (8px on phones) than drawn.</p>
+<p>Written at Gate 1 and no longer true: at Gate 2 Felix chose to build the drawn 1.2. <code>base.css</code> sets the internal <code>--_heading-line-height</code> to 1.2 for <code>.tvs-platter-cms-component-product-spotlight[data-plx-heading-size=&quot;64px / 40px&quot;]</code> only, after the shared pair rules, so the heading renders at 1.2 as drawn, another size pick keeps its own step's leading (54px / 36px measured at 1), and a page rule on <code>--plx-line-height--heading</code> still wins (0.9 measured). The weight follows the frames too: Medium on phones, Semibold from 768px.</p></div>
+<div class="card"><h3 id="claim-icon-is-left-out">Claim icon is left out</h3><p><span class="badge missing">Not built</span> Icon Spect is TBD</p><p>The icon slot exists in the design component but is hidden, and the FSD leaves its size and position TBD.</p></div>
+<div class="card"><h3 id="impression-tracking-is-not-built">Impression tracking is not built</h3><p><span class="badge missing">Not built</span> waiting on the client</p><p>See Open comments. Clicks are tracked; the viewport impression waits for an agreed event name and payload, as for Stat Highlights.</p></div>
+<div class="card"><h3 id="pre-heading-falls-back-to-the-sku-s-promotion-message">Pre-heading falls back to the SKU's promotion message</h3><p><span class="badge built">Built</span></p><p>The Pre-Heading row says both &quot;pull the promotion message from selected SKU&quot; and &quot;if empty, spacing collapses&quot;. The fallback wins: an empty field shows the SKU's <code>promoMessage</code>, and the space collapses only when both are empty (register, 2026-12-15).</p>
+<p>Two further calls, Felix at Gate 2 (2026-12-16). A promotion message that is auto-delivery copy is skipped, with the same test the product cards use, at the client's request that auto-delivery is not merchandised in these modules: without it, most SKUs would lead with &quot;Auto-Delivery Save 15%&quot;. And a promotion message longer than the field's 30 characters wraps onto a second line rather than being cut.</p></div>
+<div class="card"><h3 id="product-image-is-optional">Product image is optional</h3><p><span class="badge built">Built</span></p><p>Labelled Required, but its row describes a fallback. The field is optional and an empty one shows the selected SKU's first image (register, 2026-12-15).</p></div>
+<div class="card"><h3 id="product-image-alt-text">Product image alt text</h3><p><span class="badge built">Built</span> optional field, not in the spec</p><p>The image is a link to the product page, so its alt text is the link's name for screen readers. An alt field sits next to the image field; left empty, or when the image falls back to the SKU's, the alt is the product's name from TVS-Common.</p>
+<p>As built, the last fallback is the heading in plain text: an uploaded image with no alt text and a SKU that never resolves would otherwise leave a link with no name.</p></div>
+<div class="card"><h3 id="side-by-side-from-lg-design-sizes-from-xl">Side by side from <code>lg</code>, design sizes from <code>xl</code></h3><p><span class="badge built">Built</span></p><p>The 600px image, 40px gap and 128px of section padding leave the card 0px at 768 and 256px at 1024, so the module stacks like a phone below <code>lg</code> and steps the image down between <code>lg</code> and <code>xl</code>, as the Expert Module does. The 768–1279 band is undrawn.</p>
+<p>As built: below 768 the image is 62% of the content width (213px at 375, the drawn size), capped at 400px; from 768 to 1279 it is 400px, above the card until 1024 and beside it from 1024; from 1280 it is the drawn 600px. The type, the card's 32 / 48 padding and its 20px gap switch to the desktop values at 768, because the stacked card is already 688px wide there. At 1279 the card is 759px wide and at 1280, where the image grows to 600px, it is 512px, so the headline wraps one line more on a 1280 laptop than at 1279. Above 1512 the image and card stop growing at 1384px together and centre, so a 1920 screen shows the drawn 1512 composition with wider margins rather than a 1150px card.</p>
+<p>Changed after the build review, 2026-12-16: the image no longer steps from 400 to 600px at 1280. It grows with the screen from 400px at 1280 to 600px at 1440 (<code>clamp(400px, 125vw - 1200px, 600px)</code>) and holds 600 from there, so the card is 759px at 1279, 712 at 1280, 691 at 1366, 672 at 1440 and 744 at 1512. The fixture headline stays on two lines at every one of those widths in the Arial Narrow fallback, where the step had pushed it to three from 1280 to about 1400.</p></div>
+<div class="card"><h3 id="claim-values-are-shown-as-typed-at-every-width">Claim values are shown as typed at every width</h3><p><span class="badge built">Built</span></p><p>The desktop frame sets the values in capitals (&quot;2G&quot;, &quot;3G&quot;, &quot;2000 IU&quot;); the phone frame sets them as typed (&quot;2g&quot;). Felix chose as typed at every width (Gate 2, 2026-12-16): capitals would turn &quot;2g&quot; into &quot;2G&quot; and &quot;mg&quot; into &quot;MG&quot;, which reads as a different unit. The Figure field says to write the unit in its proper case. In the Arial Narrow fallback &quot;2000 IU&quot; breaks onto two lines in the 100px circle at 34px, where the drawn Lorimer fits one; the circle never grows.</p></div>
+<div class="card"><h3 id="the-quote-card-shows-only-when-a-quote-is-set">The quote card shows only when a quote is set</h3><p><span class="badge built">Built</span></p><p>The Expert Quote row lists a photo, a name and title, a quote and a colour, and says the space is removed when the input is empty without saying which input. The card renders only when <code>quote</code> is set (Felix, Gate 2): a name or photo with no quote is ignored, because a card with no quote has nothing to attribute. With no photo the name and quote take the full width of the card.</p></div>
+<div class="card"><h3 id="the-expert-headshot-has-no-alt-text">The expert headshot has no alt text</h3><p><span class="badge built">Built</span></p><p>The headshot sits directly beside the expert's name and title, so it renders with <code>alt=&quot;&quot;</code> and there is no alt field for it. A screen reader reads the name and quote; announcing the same person twice adds nothing.</p></div>
+<div class="card"><h3 id="clicks-carry-the-sku-and-the-page-position-under-provisional-keys">Clicks carry the SKU and the page position under provisional keys</h3><p><span class="badge built">Built</span></p><p>The CTA and the image both send TVS's standard <code>raiseEvent('ItemClick', …, 'Product Spotlight')</code> with <code>{ ctaLabel, destinationUrl, moduleTitle }</code>, the heading's marks stripped, plus <code>sku</code> and <code>position</code>. The image click's <code>ctaLabel</code> is &quot;Product image&quot;. <code>position</code> is the module's place among the Product Spotlights on the page, 1 for the first, counted once when the page loads from the order of the modules in the document. The two extra key names are ours until TVS confirm what their handler reads (Open comments).</p></div>
+<div class="card"><h3 id="prioritise-image-loading-is-offered">Prioritise image loading is offered</h3><p><span class="badge built">Built</span></p><p>Not in the FSD (Open comments). The shared switch, off by default, loads an uploaded product image eagerly with high fetch priority.</p></div>
+<div class="card"><h3 id="the-button-s-space-is-held-while-the-product-loads">The button's space is held while the product loads</h3><p><span class="badge built">Built</span></p><p>With no button link set, the button needs the product page from TVS-Common, which can take up to the 4-second readiness poll. Until it answers an empty box of the button's height (44px on phones, 56px from 768px) holds its place, so the card does not grow by 56px / 76px when the button appears (measured before this, 2026-12-16). If the SKU never resolves the box goes and the card shortens once, as before. An empty pre-heading's promotion fallback still adds its line when the product answers: 29px on phones, 39px on desktop.</p></div>
+<div class="card"><h3 id="without-an-image-the-copy-keeps-a-760px-measure">Without an image the copy keeps a 760px measure</h3><p><span class="badge built">Built</span></p><p>Not in the FSD, which draws only the layout with an image. When there is no image (none uploaded and none from the SKU) the card takes the whole row, up to 1384px wide, and the body would run to about 1290px a line. The copy is held to a 760px column centred in the card instead, still left aligned; below about 860px of card width the cap does not bite and nothing changes.</p></div></section>
+</main>
+</div>
+<script>
+(function () {
+  var burger = document.querySelector(".burger");
+  var sidenav = document.querySelector(".sidenav");
+  var scrim = document.querySelector(".scrim");
+  if (!burger || !sidenav || !scrim) return;
+
+  var setOpen = function (open) {
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
+
+  burger.addEventListener("click", function () {
+    setOpen(!document.body.classList.contains("nav-open"));
+  });
+  scrim.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setOpen(false);
+  });
+  // An in-page anchor scrolls behind the drawer and a sibling link leaves the
+  // page entirely; neither wants the drawer left standing.
+  sidenav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  // The drawer is a mobile state, so a resize past the breakpoint must clear it
+  // rather than leave <body> locked at overflow: hidden on a desktop layout.
+  addEventListener("resize", function () {
+    if (innerWidth > 980) setOpen(false);
+  });
+})();
+</script>
+<script>(() => {
+  const clamp = (value) => Math.max(0, Math.min(100, value));
+
+  document.querySelectorAll("[data-compare]").forEach((compare) => {
+    const sources = JSON.parse(compare.dataset.compare);
+    const stage = compare.querySelector("[data-stage]");
+    const frame = compare.querySelector("[data-frame]");
+    const design = compare.querySelector("[data-design]");
+    const build = compare.querySelector("[data-build]");
+    const viewButtons = compare.querySelectorAll("[data-view]");
+    const fadeButton = compare.querySelector("[data-fade]");
+    const actualButton = compare.querySelector("[data-actual]");
+
+    /**
+     * The frame is rendered with the taller of the two ratios already measured
+     * at build time. This re-derives it from what actually loaded, so a capture
+     * that has been recaptured since still gets the room it needs rather than
+     * being clipped exactly where the drift is.
+     */
+    const fit = () => {
+      if (!design.naturalWidth || !build.naturalWidth) return;
+      const ratio = Math.max(design.naturalHeight / design.naturalWidth, build.naturalHeight / build.naturalWidth);
+      frame.style.aspectRatio = "1/" + ratio.toFixed(4);
+    };
+    design.addEventListener("load", fit);
+    build.addEventListener("load", fit);
+    fit();
+
+    const show = (view) => {
+      const source = sources[view];
+      if (!source) return;
+      frame.style.aspectRatio = "1/" + source.ratio;
+      design.src = source.design;
+      build.src = source.build;
+      design.alt = "Figma design, " + view;
+      build.alt = "Captured build, " + view;
+      compare.style.setProperty("--compare-width", source.width + "px");
+      viewButtons.forEach((button) => button.classList.toggle("on", button.dataset.view === view));
+
+      // The column, not the stage: 1:1 widens the block past its parent, so
+      // measuring the stage would ask whether the frame fits the space it was
+      // just given. The parent section keeps the column's true width.
+      // A mobile frame fits it either way, so the toggle has nothing to do.
+      actualButton.disabled = source.width <= compare.parentElement.clientWidth;
+      if (actualButton.disabled) {
+        compare.classList.remove("actual");
+        actualButton.classList.remove("on");
+      }
+      fit();
+    };
+
+    let position = 50;
+    const move = (value) => {
+      position = clamp(value);
+      frame.style.setProperty("--p", position);
+      frame.setAttribute("aria-valuenow", Math.round(position));
+    };
+    const moveTo = (clientX) => {
+      const box = frame.getBoundingClientRect();
+      move(((clientX - box.left) / box.width) * 100);
+    };
+
+    let dragging = false;
+    frame.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      frame.setPointerCapture(event.pointerId);
+      moveTo(event.clientX);
+      event.preventDefault();
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (dragging) moveTo(event.clientX);
+    });
+    frame.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+    frame.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+    const STEPS = { ArrowLeft: -2, ArrowRight: 2, PageDown: -10, PageUp: 10 };
+    frame.addEventListener("keydown", (event) => {
+      if (event.key === "Home") move(0);
+      else if (event.key === "End") move(100);
+      else if (STEPS[event.key] !== undefined) move(position + STEPS[event.key]);
+      else return;
+      event.preventDefault();
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!button.disabled) show(button.dataset.view);
+      });
+    });
+    fadeButton.addEventListener("click", () => {
+      fadeButton.classList.toggle("on", frame.classList.toggle("fade"));
+    });
+    actualButton.addEventListener("click", () => {
+      if (!actualButton.disabled) actualButton.classList.toggle("on", compare.classList.toggle("actual"));
+    });
+
+    show(sources.desktop ? "desktop" : "mobile");
+    move(50);
+  });
+})();</script>
+</body>
+</html>

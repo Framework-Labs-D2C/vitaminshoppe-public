@@ -2,6 +2,14 @@
   "baseUrl": "https://framework-labs-d2c.github.io/vitaminshoppe-public",
   "scale": 2,
   "sections": {
+    "benefits-highlights-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights-v2/card.html"
+    },
     "benefits-highlights": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights/desktop-1512.png",
       "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/benefits-highlights/mobile-375.png",
@@ -26,6 +34,22 @@
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/buy-box/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/buy-box/card.html"
     },
+    "collection-hero": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/collection-hero/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/collection-hero/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/collection-hero/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/collection-hero/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/collection-hero/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/collection-hero/card.html"
+    },
+    "comparison-table-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table-v2/card.html"
+    },
     "comparison-table": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table/desktop-1512.png",
       "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table/mobile-375.png",
@@ -33,6 +57,22 @@
       "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table/wide-1920.png",
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/comparison-table/card.html"
+    },
+    "countdown-timer": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/countdown-timer/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/countdown-timer/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/countdown-timer/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/countdown-timer/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/countdown-timer/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/countdown-timer/card.html"
+    },
+    "expert-module-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module-v2/card.html"
     },
     "expert-module": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module/desktop-1512.png",
@@ -42,6 +82,14 @@
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/expert-module/card.html"
     },
+    "faq-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq-v2/card.html"
+    },
     "faq": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq/desktop-1512.png",
       "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq/mobile-375.png",
@@ -49,6 +97,14 @@
       "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq/wide-1920.png",
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/faq/card.html"
+    },
+    "feature-tiles-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles-v2/card.html"
     },
     "feature-tiles": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles/desktop-1512.png",
@@ -58,6 +114,14 @@
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/feature-tiles/card.html"
     },
+    "hero-banner-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner-v2/card.html"
+    },
     "hero-banner": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner/desktop-1512.png",
       "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner/mobile-375.png",
@@ -65,6 +129,14 @@
       "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner/wide-1920.png",
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/hero-banner/card.html"
+    },
+    "marquee-bar-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/marquee-bar-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/marquee-bar-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/marquee-bar-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/marquee-bar-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/marquee-bar-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/marquee-bar-v2/card.html"
     },
     "marquee-bar": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/marquee-bar/desktop-1512.png",
@@ -90,6 +162,30 @@
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-grid/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-grid/card.html"
     },
+    "product-spotlight": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-spotlight/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-spotlight/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-spotlight/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-spotlight/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-spotlight/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/product-spotlight/card.html"
+    },
+    "results-timeline": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/results-timeline/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/results-timeline/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/results-timeline/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/results-timeline/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/results-timeline/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/results-timeline/card.html"
+    },
+    "shop-by-goal-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal-v2/card.html"
+    },
     "shop-by-goal": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal/desktop-1512.png",
       "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal/mobile-375.png",
@@ -97,6 +193,14 @@
       "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal/wide-1920.png",
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/shop-by-goal/card.html"
+    },
+    "slim-hero-banner-a-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a-v2/card.html"
     },
     "slim-hero-banner-a": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a/desktop-1512.png",
@@ -106,6 +210,14 @@
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/slim-hero-banner-a/card.html"
     },
+    "stat-highlights-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights-v2/card.html"
+    },
     "stat-highlights": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights/desktop-1512.png",
       "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights/mobile-375.png",
@@ -114,6 +226,14 @@
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/stat-highlights/card.html"
     },
+    "sticky-nav-bar-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar-v2/card.html"
+    },
     "sticky-nav-bar": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar/desktop-1512.png",
       "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar/mobile-375.png",
@@ -121,6 +241,14 @@
       "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar/wide-1920.png",
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/sticky-nav-bar/card.html"
+    },
+    "testimonials-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/testimonials-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/testimonials-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/testimonials-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/testimonials-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/testimonials-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/testimonials-v2/card.html"
     },
     "testimonials": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/testimonials/desktop-1512.png",
@@ -137,6 +265,14 @@
       "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/ugc-video-slider/wide-1920.png",
       "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/ugc-video-slider/thumbnail-140.png",
       "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/ugc-video-slider/card.html"
+    },
+    "video-banner-v2": {
+      "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/video-banner-v2/desktop-1512.png",
+      "mobile": "https://framework-labs-d2c.github.io/vitaminshoppe-public/video-banner-v2/mobile-375.png",
+      "tablet": "https://framework-labs-d2c.github.io/vitaminshoppe-public/video-banner-v2/tablet-768.png",
+      "wide": "https://framework-labs-d2c.github.io/vitaminshoppe-public/video-banner-v2/wide-1920.png",
+      "thumbnail": "https://framework-labs-d2c.github.io/vitaminshoppe-public/video-banner-v2/thumbnail-140.png",
+      "card": "https://framework-labs-d2c.github.io/vitaminshoppe-public/video-banner-v2/card.html"
     },
     "video-banner": {
       "desktop": "https://framework-labs-d2c.github.io/vitaminshoppe-public/video-banner/desktop-1512.png",
@@ -162,9 +298,12 @@
     "goal-recovery-656.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/goal-recovery-656.jpg",
     "hero-a-desktop-2160.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/hero-a-desktop-2160.jpg",
     "hero-a-mobile-750.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/hero-a-mobile-750.jpg",
+    "hero-a-v2-desktop-1440.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/hero-a-v2-desktop-1440.jpg",
+    "hero-a-v2-mobile-750.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/hero-a-v2-mobile-750.jpg",
     "hero-b-desktop-1440.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/hero-b-desktop-1440.jpg",
     "hero-b-mobile-750.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/hero-b-mobile-750.jpg",
     "hero-split-4x3-1448.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/hero-split-4x3-1448.jpg",
+    "spotlight-product-800.png": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/spotlight-product-800.png",
     "stat-ribbon-tile-652.svg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/stat-ribbon-tile-652.svg",
     "testimonials-desktop-1717.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/testimonials-desktop-1717.jpg",
     "testimonials-mobile-853.jpg": "https://framework-labs-d2c.github.io/vitaminshoppe-public/assets/testimonials-mobile-853.jpg",
